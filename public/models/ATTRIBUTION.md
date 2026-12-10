@@ -255,3 +255,20 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 岩龍蝦 | `spiny-lobster.glb` | [spiny lobster](https://3dassets.dev/assets/underwater-reef-worlds-spiny-lobster-d5baa94c)（代表模型） | CC0 |
 | 黃鰭金槍魚 | `bluefin-tuna.glb` | [bluefin tuna](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-bluefin-tuna-bccc7e93)（代表模型） | CC0 |
 | 黑皮旗魚 | `marlin.glb` | [blue marlin](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-blue-marlin-89ff265c)（代表模型） | CC0 |
+
+## Low-poly ocean animals（第十三批 8 個無脊椎與鰻類）
+
+這批模型來自 [Poly Pizza](https://poly.pizza/)，作者為 **Poly by Google**，授權為 **CC-BY 3.0**（需保留署名）。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 歐洲烏賊 | `common-cuttlefish.glb` | [Cuttlefish](https://poly.pizza/m/9LEHkOtRl-q) | CC-BY 3.0 |
+| 藍蟹 | `blue-crab.glb` | [Crab](https://poly.pizza/m/2DgM36qZW2u) | CC-BY 3.0 |
+| 蝦 | `shrimp.glb` | [Shrimp](https://poly.pizza/m/fZwM-PXohV6) | CC-BY 3.0 |
+| 海鰻 | `moray-eel.glb` | [Eel](https://poly.pizza/m/eRb-GgLCnA7) | CC-BY 3.0 |
+| 螢火蟲烏賊 | `firefly-squid.glb` | [Squid](https://poly.pizza/m/7zWPX7vtBXO) | CC-BY 3.0 |
+| 歐洲鰻 | `moray-eel.glb` | [Eel](https://poly.pizza/m/eRb-GgLCnA7)（代表模型） | CC-BY 3.0 |
+| 康吉鰻 | `moray-eel.glb` | [Eel](https://poly.pizza/m/eRb-GgLCnA7)（代表模型） | CC-BY 3.0 |
+| 印度洋烏賊 | `firefly-squid.glb` | [Squid](https://poly.pizza/m/7zWPX7vtBXO)（代表模型） | CC-BY 3.0 |
+
+> 3D 檢視器會顯示 `Poly by Google · CC-BY 3.0 · 來源`，符合 CC-BY 署名要求。

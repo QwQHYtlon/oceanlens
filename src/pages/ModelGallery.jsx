@@ -82,7 +82,7 @@ const ModelGallery = () => {
           <div className="models-page__summary-divider" aria-hidden="true" />
           <p className="models-page__summary-copy">
             <Sparkles size={16} aria-hidden="true" />
-            4 個真實珊瑚掃描 + {modeledSpecies.length - 4} 個 CC0 低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
+            4 個真實珊瑚掃描 + {modeledSpecies.length - 4} 個 CC0 / CC-BY 低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
           </p>
         </div>
 

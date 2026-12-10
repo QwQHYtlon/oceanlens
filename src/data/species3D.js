@@ -42,6 +42,26 @@ const polyFish = (id, model, modelName, source) => ({
   placeholder: false,
 });
 
+const CCBY_CAMERA = {
+  position: [3.2, 1.0, 0.3],
+  target: [0, 0.65, 0],
+};
+
+const polyByGoogle = (id, model, modelName, source, camera = CCBY_CAMERA) => ({
+  id,
+  type: 'fish',
+  model,
+  modelName,
+  credit: 'Poly by Google / Poly Pizza',
+  license: 'CC-BY 3.0',
+  source,
+  scale: 1,
+  rotation: [0, 0, 0],
+  position: [0, 0, 0],
+  camera,
+  placeholder: false,
+});
+
 export const species3DData = {
   whale: lowpoly(
     'whale',
@@ -941,6 +961,55 @@ export const species3DData = {
     '/models/marlin.glb',
     'Blue Marlin (Black Marlin representative)',
     'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-blue-marlin-89ff265c',
+  ),
+  'common-cuttlefish': polyByGoogle(
+    'common-cuttlefish',
+    '/models/common-cuttlefish.glb',
+    'Common Cuttlefish',
+    'https://poly.pizza/m/9LEHkOtRl-q',
+    { position: [2.2, 0.9, 0.2], target: [0, 0.65, 0] },
+  ),
+  'blue-crab': polyByGoogle(
+    'blue-crab',
+    '/models/blue-crab.glb',
+    'Blue Crab',
+    'https://poly.pizza/m/2DgM36qZW2u',
+  ),
+  'shrimp': polyByGoogle(
+    'shrimp',
+    '/models/shrimp.glb',
+    'Shrimp',
+    'https://poly.pizza/m/fZwM-PXohV6',
+  ),
+  'moray-eel': polyByGoogle(
+    'moray-eel',
+    '/models/moray-eel.glb',
+    'Moray Eel',
+    'https://poly.pizza/m/eRb-GgLCnA7',
+  ),
+  'firefly-squid': polyByGoogle(
+    'firefly-squid',
+    '/models/firefly-squid.glb',
+    'Firefly Squid',
+    'https://poly.pizza/m/7zWPX7vtBXO',
+  ),
+  'european-eel': polyByGoogle(
+    'european-eel',
+    '/models/moray-eel.glb',
+    'Moray Eel (European Eel representative)',
+    'https://poly.pizza/m/eRb-GgLCnA7',
+  ),
+  'conger-eel': polyByGoogle(
+    'conger-eel',
+    '/models/moray-eel.glb',
+    'Moray Eel (Conger Eel representative)',
+    'https://poly.pizza/m/eRb-GgLCnA7',
+  ),
+  'indian-ocean-squid': polyByGoogle(
+    'indian-ocean-squid',
+    '/models/firefly-squid.glb',
+    'Firefly Squid (Indian Ocean Squid representative)',
+    'https://poly.pizza/m/7zWPX7vtBXO',
   ),
   coral: {
     id: 'coral',
