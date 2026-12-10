@@ -1,10 +1,11 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { ArrowDown, LayoutGrid, RotateCcw, Search, SlidersHorizontal, Waves, X } from 'lucide-react';
+import { ArrowDown, Box, LayoutGrid, RotateCcw, Search, SlidersHorizontal, Waves, X } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle/SectionTitle';
 import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Button from '../components/Button/Button';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData, speciesCategories } from '../data/speciesData';
+import { getSpecies3DModel } from '../data/species3D';
 import { OCEAN_TAGS, speciesMatchesOcean } from '../data/oceanTags';
 import { DEPTH_ZONES, getDepthZoneIds } from '../utils/depth.js';
 import { SORT_OPTIONS, filterSpecies, sortSpecies } from '../utils/species';
@@ -19,6 +20,7 @@ const Species = () => {
   const [selectedOcean, setSelectedOcean] = useState('all');
   const [selectedDepth, setSelectedDepth] = useState('all');
   const [sortBy, setSortBy] = useState('default');
+  const [modelOnly, setModelOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const deferredSearch = useDeferredValue(searchTerm);
@@ -48,6 +50,11 @@ const Species = () => {
     return counts;
   }, []);
 
+  const modeledCount = useMemo(
+    () => speciesData.filter((species) => getSpecies3DModel(species.id)).length,
+    [],
+  );
+
   const depthCounts = useMemo(() => {
     const counts = { all: speciesData.length };
     for (const zone of DEPTH_ZONES) {
@@ -58,16 +65,18 @@ const Species = () => {
     return counts;
   }, []);
 
-  const filteredSpecies = useMemo(
-    () =>
-      filterSpecies(speciesData, {
-        query: normalizedQuery,
-        category: categoryFilter,
-        ocean: selectedOcean,
-        depthZone: selectedDepth,
-      }),
-    [categoryFilter, normalizedQuery, selectedOcean, selectedDepth],
-  );
+  const filteredSpecies = useMemo(() => {
+    const matches = filterSpecies(speciesData, {
+      query: normalizedQuery,
+      category: categoryFilter,
+      ocean: selectedOcean,
+      depthZone: selectedDepth,
+    });
+
+    return modelOnly
+      ? matches.filter((species) => getSpecies3DModel(species.id))
+      : matches;
+  }, [categoryFilter, modelOnly, normalizedQuery, selectedOcean, selectedDepth]);
 
   const sortedSpecies = useMemo(
     () => sortSpecies(filteredSpecies, sortBy),
@@ -79,7 +88,8 @@ const Species = () => {
     searchTerm.trim() !== '' ||
     selectedCategory !== 'all' ||
     selectedOcean !== 'all' ||
-    selectedDepth !== 'all';
+    selectedDepth !== 'all' ||
+    modelOnly;
   const remainingCount = Math.max(sortedSpecies.length - visibleSpecies.length, 0);
 
   const handleSearchChange = (event) => {
@@ -102,6 +112,11 @@ const Species = () => {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const handleModelOnlyChange = () => {
+    setModelOnly((value) => !value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
   const handleSortChange = (event) => {
     setSortBy(event.target.value);
     setVisibleCount(PAGE_SIZE);
@@ -112,6 +127,7 @@ const Species = () => {
     setSelectedCategory('all');
     setSelectedOcean('all');
     setSelectedDepth('all');
+    setModelOnly(false);
     setSortBy('default');
     setVisibleCount(PAGE_SIZE);
   };
@@ -278,6 +294,31 @@ const Species = () => {
               </div>
             </div>
 
+            <div className="species__filter-row">
+              <span className="species__filter-label">
+                <Box size={15} aria-hidden="true" />
+                模型
+              </span>
+              <div
+                className="species__filter-options species__filter-options--models"
+                role="group"
+                aria-label="依 3D 模型篩選"
+              >
+                <button
+                  type="button"
+                  className={`species__model-filter ${
+                    modelOnly ? 'species__model-filter--active' : ''
+                  }`}
+                  onClick={handleModelOnlyChange}
+                  aria-pressed={modelOnly}
+                >
+                  <span className="species__model-spark" aria-hidden="true">3D</span>
+                  <span className="species__chip-label">有 3D 模型</span>
+                  <span className="species__model-count">{modeledCount}</span>
+                </button>
+              </div>
+            </div>
+
             <p className="species__filter-note">
               同一物種可能跨越多個海域與深度帶；標籤數量代表符合該條件的物種數。
             </p>
@@ -289,6 +330,7 @@ const Species = () => {
           <span aria-live="polite">
             共 <strong>{filteredSpecies.length}</strong> 種海洋生物
             {normalizedQuery && ` · 搜尋「${deferredSearch.trim()}」`}
+            {modelOnly && ` · 僅顯示 3D 模型`}
           </span>
           <div className="species__meta-actions">
             <label className="species__sort" htmlFor="species-sort">
