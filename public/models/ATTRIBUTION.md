@@ -198,3 +198,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 蘇眉魚 | `humphead-wrasse.glb` | [Humphead](https://poly.pizza/m/iawvpwugzX) | CC0 |
 
 > 關刀魚使用蝶魚模型、箱魨使用 Cowfish 模型作為代表；皆為 CC0，來源與代表關係已標示。
+
+## Low-poly ocean animals（第十批 12 個珊瑚礁與遠洋魚類）
+
+來自 [Poly Pizza](https://poly.pizza/) 的 **Quaternius** CC0 低多邊形魚類模型。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 天竺鯛 | `cardinalfish.glb` | [Cardinal Fish](https://poly.pizza/m/YyZyVhg2Jq) | CC0 |
+| 紅笛鯛 | `red-snapper.glb` | [Red Snapper](https://poly.pizza/m/BRKfDKwPTv) | CC0 |
+| 笛鯛 | `red-snapper.glb` | [Red Snapper](https://poly.pizza/m/BRKfDKwPTv)（代表模型） | CC0 |
+| 鯖魚 | `mackerel.glb` | [Fish Mackerel](https://poly.pizza/m/uassUTYYae) | CC0 |
+| 大西洋馬鲛 | `mackerel.glb` | [Fish Mackerel](https://poly.pizza/m/uassUTYYae)（代表模型） | CC0 |
+| 大比目魚 | `flatfish.glb` | [Flatfish](https://poly.pizza/m/X5EjEA6fMF)（代表模型） | CC0 |
+| 龍膽石斑 | `coral-grouper.glb` | [Coral Grouper](https://poly.pizza/m/Q2GNw9TRzF)（代表模型） | CC0 |
+| 綠鸚哥魚 | `parrotfish.glb` | [Parrot Fish](https://poly.pizza/m/lj0WFfJkbb)（代表模型） | CC0 |
+| 大帆倒吊 | `tang.glb` | [Tang](https://poly.pizza/m/D36zsP5ESu)（代表模型） | CC0 |
+| 粉藍倒吊 | `tang.glb` | [Tang](https://poly.pizza/m/D36zsP5ESu)（代表模型） | CC0 |
+| 雙色草莓魚 | `royal-gramma.glb` | [Royal Gramma](https://poly.pizza/m/e8u2OQ9Quz)（代表模型） | CC0 |
+| 神仙魚 | `butterflyfish.glb` | [Butterfly Fish](https://poly.pizza/m/s2MkBeSzGy)（代表模型） | CC0 |
+
+> 部分物種使用相近魚類模型代表，代表關係已在 UI 與表格中標示。
