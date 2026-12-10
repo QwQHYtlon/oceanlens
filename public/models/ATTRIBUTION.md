@@ -80,3 +80,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 海參 | `sea-cucumber.glb` | [Sea cucumber](https://3dassets.dev/assets/underwater-reef-worlds-sea-cucumber-8921002a) | CC0 |
 | 龍蝦 | `spiny-lobster.glb` | [Spiny lobster in a crevice](https://3dassets.dev/assets/underwater-reef-worlds-spiny-lobster-d5baa94c) | CC0 |
 | 石斑魚 | `grouper.glb` | [Grouper study](https://3dassets.dev/assets/underwater-reef-worlds-grouper-a2217959) | CC0 |
+
+## Low-poly ocean animals（第四批 12 個魚類與鯊魟）
+
+來自 3D Assets 的 CC0 海洋動物 pack。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 大西洋黑鮪 | `bluefin-tuna.glb` | [bluefin tuna](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-bluefin-tuna-bccc7e93) | CC0 |
+| 劍魚 | `swordfish.glb` | [swordfish](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-swordfish-99498cb7) | CC0 |
+| 梭魚 | `barracuda.glb` | [barracuda](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-barracuda-6583ed54) | CC0 |
+| 飛魚 | `flying-fish.glb` | [flying fish](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-flying-fish-ddebc6f7) | CC0 |
+| 翻車魚 | `ocean-sunfish.glb` | [ocean sunfish](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-ocean-sunfish-ad65cc8b) | CC0 |
+| 象鯊／姥鯊 | `basking-shark.glb` | [basking shark](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-basking-shark-89a00fe1) | CC0 |
+| 鼬鯊／虎鯊 | `tiger-shark.glb` | [tiger shark](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-tiger-shark-0de97360) | CC0 |
+| 雙髻鯊 | `hammerhead-shark.glb` | [scalloped hammerhead](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-scalloped-hammerhead-5ec42bda) | CC0 |
+| 鷹魟 | `eagle-ray.glb` | [eagle ray](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-eagle-ray-c5cabcdb) | CC0 |
+| 魟魚 | `stingray.glb` | [southern stingray](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-southern-stingray-a3bd4c7a) | CC0 |
+| 護士鯊 | `nurse-shark.glb` | [nurse shark](https://3dassets.dev/assets/ocean-giants-kit-nurse-shark-4b188028) | CC0 |
+| 檸檬鯊 | `lemon-shark.glb` | [lemon shark](https://3dassets.dev/assets/ocean-giants-kit-lemon-shark-d16e8edd) | CC0 |
