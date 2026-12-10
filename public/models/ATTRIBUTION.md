@@ -287,3 +287,18 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 帝王蟹 | `blue-crab.glb` | [Crab](https://poly.pizza/m/2DgM36qZW2u)（代表模型） | CC-BY 3.0 |
 
 > 鸚鵡螺使用外殼模型，龍蝦與帝王蟹使用相近物種模型代表；詳情頁會明確標示。
+
+## Low-poly coastal birds（第十五批 6 個鳥類）
+
+海鷗與鵜鶘、大白鷺、魚鷹使用 Poly by Google 的比對模型（CC-BY 3.0）；大紅鸛、蒼鷺使用 3D Assets（CC0）。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 鵜鶘 | `pelican.glb` | [Brown pelican](https://poly.pizza/m/2oAiRa4fave) | CC-BY 3.0 |
+| 海鷗 | `seagull.glb` | [Seagull](https://poly.pizza/m/0WRzrtCIIRp) | CC-BY 3.0 |
+| 大紅鸛 | `greater-flamingo.glb` | [Greater flamingo](https://3dassets.dev/assets/birds-and-reptiles-hd-greater-flamingo-81f0f935) | CC0 |
+| 蒼鷺 | `grey-heron.glb` | [Grey heron](https://3dassets.dev/assets/birds-and-reptiles-hd-grey-heron-ef83b2bc) | CC0 |
+| 大白鷺 | `great-egret.glb` | [Great egret](https://poly.pizza/m/4GacWAa1lit) | CC-BY 3.0 |
+| 魚鷹 | `osprey.glb` | [Osprey](https://poly.pizza/m/fBqPJ_8L3H5) | CC-BY 3.0 |
+
+> 這些是海岸與河口鳥類，並非完全生活在海中；已標示為鳥類分類。

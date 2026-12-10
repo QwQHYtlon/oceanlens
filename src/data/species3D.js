@@ -1047,6 +1047,42 @@ export const species3DData = {
     'Blue Crab (King Crab representative)',
     'https://poly.pizza/m/2DgM36qZW2u',
   ),
+  pelican: polyByGoogle(
+    'pelican',
+    '/models/pelican.glb',
+    'Brown Pelican',
+    'https://poly.pizza/m/2oAiRa4fave',
+  ),
+  seagull: polyByGoogle(
+    'seagull',
+    '/models/seagull.glb',
+    'Seagull',
+    'https://poly.pizza/m/0WRzrtCIIRp',
+  ),
+  'greater-flamingo': lowpoly(
+    'greater-flamingo',
+    '/models/greater-flamingo.glb',
+    'Greater Flamingo',
+    'https://3dassets.dev/assets/birds-and-reptiles-hd-greater-flamingo-81f0f935',
+  ),
+  'grey-heron': lowpoly(
+    'grey-heron',
+    '/models/grey-heron.glb',
+    'Grey Heron',
+    'https://3dassets.dev/assets/birds-and-reptiles-hd-grey-heron-ef83b2bc',
+  ),
+  'great-egret': polyByGoogle(
+    'great-egret',
+    '/models/great-egret.glb',
+    'Great Egret',
+    'https://poly.pizza/m/4GacWAa1lit',
+  ),
+  osprey: polyByGoogle(
+    'osprey',
+    '/models/osprey.glb',
+    'Osprey',
+    'https://poly.pizza/m/fBqPJ_8L3H5',
+  ),
   coral: {
     id: 'coral',
     type: 'coral',
