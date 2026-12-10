@@ -323,3 +323,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 布氏鯨 | `fin-whale.glb` | [Fin whale](https://3dassets.dev/assets/ocean-giants-kit-fin-whale-80318f37)（代表模型） | CC0 |
 
 > 後六個物種使用相近物種模型代表；詳情頁與本表皆已標示。
+
+## Low-poly ocean animals（第十七批 10 個代表性物種）
+
+這批全部使用既有模型作為相近物種代表，已在詳情頁與本表標示。
+
+| 網站物種 | 使用模型 | 原始授權 |
+|---|---|---|
+| 遠洋白鰭鯊 | `whitetip-reef-shark.glb` | 3D Assets CC0 |
+| 大青鯊 | `mako-shark.glb` | 3D Assets CC0 |
+| 人字蝶 | `butterflyfish.glb` | Poly by Google CC-BY 3.0 |
+| 八帶蝶魚 | `butterflyfish.glb` | Poly by Google CC-BY 3.0 |
+| 北極燕鷗 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 燕鷗 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 北大西洋露脊鯨 | `bowhead-whale.glb` | 3D Assets CC0 |
+| 北極露脊鯨 | `bowhead-whale.glb` | 3D Assets CC0 |
+| 夏威夷僧海豹 | `harbor-seal.glb` | 3D Assets CC0 |
+| 髯海豹 | `grey-seal.glb` | 3D Assets CC0 |
+
+> 這批沒有新增獨立 GLB，全部以相近物種模型代表；來源連結可參考前幾批的 attribution 條目。
