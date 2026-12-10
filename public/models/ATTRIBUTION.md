@@ -61,3 +61,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 灰礁鯊 | `grey-reef-shark.glb` | [grey reef shark](https://3dassets.dev/assets/ocean-giants-kit-grey-reef-shark-852affb2) | CC0 |
 | 黑尾礁鯊 | `blacktip-reef-shark.glb` | [blacktip reef shark](https://3dassets.dev/assets/ocean-giants-kit-blacktip-reef-shark-8d095121) | CC0 |
 | 赤蠵龜 | `loggerhead-turtle.glb` | [loggerhead turtle](https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1) | CC0 |
+
+## Low-poly ocean animals（第三批 12 個珊瑚礁物種）
+
+來自 3D Assets 的 [Coral Reef and Underwater Scenery](https://3dassets.dev/packs/underwater-reef-worlds) CC0 pack。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 鹿角珊瑚 | `staghorn-coral.glb` | [Staghorn coral](https://3dassets.dev/assets/underwater-reef-worlds-staghorn-coral-e5544335) | CC0 |
+| 腦珊瑚 | `brain-coral.glb` | [Brain coral](https://3dassets.dev/assets/underwater-reef-worlds-brain-coral-97992b75) | CC0 |
+| 桌形珊瑚 | `table-coral.glb` | [Table coral](https://3dassets.dev/assets/underwater-reef-worlds-table-coral-3098a08a) | CC0 |
+| 海扇珊瑚 | `sea-fan-coral.glb` | [Sea fan](https://3dassets.dev/assets/underwater-reef-worlds-sea-fan-b04ba116) | CC0 |
+| 蘑菇珊瑚 | `mushroom-coral.glb` | [Mushroom coral](https://3dassets.dev/assets/underwater-reef-worlds-mushroom-coral-b0a689fd) | CC0 |
+| 氣泡珊瑚 | `bubble-coral.glb` | [Bubble coral](https://3dassets.dev/assets/underwater-reef-worlds-bubble-coral-decc40e3) | CC0 |
+| 巨硨磲蛤 | `giant-clam.glb` | [Giant clam](https://3dassets.dev/assets/underwater-reef-worlds-giant-clam-5797f506) | CC0 |
+| 海膽 | `sea-urchin.glb` | [Sea urchin](https://3dassets.dev/assets/underwater-reef-worlds-sea-urchin-44b44c12) | CC0 |
+| 海蛞蝓 | `nudibranch.glb` | [Nudibranch study](https://3dassets.dev/assets/underwater-reef-worlds-nudibranch-e11ba8aa) | CC0 |
+| 海參 | `sea-cucumber.glb` | [Sea cucumber](https://3dassets.dev/assets/underwater-reef-worlds-sea-cucumber-8921002a) | CC0 |
+| 龍蝦 | `spiny-lobster.glb` | [Spiny lobster in a crevice](https://3dassets.dev/assets/underwater-reef-worlds-spiny-lobster-d5baa94c) | CC0 |
+| 石斑魚 | `grouper.glb` | [Grouper study](https://3dassets.dev/assets/underwater-reef-worlds-grouper-a2217959) | CC0 |
