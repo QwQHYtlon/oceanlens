@@ -2,69 +2,76 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: var(--radius-md);
-  font-weight: 600;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 590;
   font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
   cursor: pointer;
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base),
     background var(--transition-base),
     border-color var(--transition-base),
-    color var(--transition-base);
-  border: none;
+    color var(--transition-base),
+    filter var(--transition-base);
+  border: 1px solid transparent;
   text-decoration: none;
   position: relative;
   overflow: hidden;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-secondary);
   outline-offset: 3px;
 }
 
 /* Variants */
 .button--primary {
-  background: linear-gradient(120deg, var(--color-accent) 0%, #5df7e2 28%, var(--color-ocean-light) 62%, var(--color-accent) 100%);
-  background-size: 220% 100%;
-  color: var(--color-deep-dark);
+  background: linear-gradient(135deg, #0a84ff 0%, #5ac8fa 100%);
+  color: #ffffff;
   box-shadow:
-    0 6px 20px rgba(0, 245, 212, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 10px 28px rgba(10, 132, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .button--primary:hover:not(:disabled) {
-  background-position: 100% 0;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
   box-shadow:
-    0 10px 30px rgba(0, 245, 212, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transform: translateY(-2px);
+    0 16px 38px rgba(10, 132, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .button--secondary {
-  background: rgba(0, 245, 212, 0.03);
-  color: var(--color-accent);
-  border: 1px solid rgba(0, 245, 212, 0.55);
-  box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.03);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 .button--secondary:hover:not(:disabled) {
-  background: rgba(0, 245, 212, 0.09);
-  border-color: var(--color-accent);
-  box-shadow: 0 8px 24px rgba(0, 245, 212, 0.12);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
 }
 
 .button--ghost {
@@ -74,29 +81,29 @@
 }
 
 .button--ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Sizes */
 .button--small {
-  padding: var(--spacing-xs) var(--spacing-md);
+  padding: 0.52rem 1rem;
   font-size: 0.875rem;
 }
 
 .button--medium {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding: 0.8rem 1.45rem;
   font-size: 1rem;
 }
 
 .button--large {
-  padding: var(--spacing-md) var(--spacing-xl);
+  padding: 0.98rem 1.85rem;
   font-size: 1.0625rem;
 }
 
 @media (max-width: 480px) {
   .button--large {
-    padding: var(--spacing-sm) var(--spacing-lg);
+    padding: 0.85rem 1.4rem;
     font-size: 1rem;
   }
 }

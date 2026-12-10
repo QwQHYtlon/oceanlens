@@ -21,14 +21,14 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(10, 25, 47, 0.9);
-  color: #00f5d4;
+  background: rgba(12, 17, 26, 0.9);
+  color: #0a84ff;
   padding: 1rem 2rem;
   border-radius: 0.5rem;
   text-align: center;
   z-index: 10;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 245, 212, 0.3);
+  border: 1px solid rgba(10, 132, 255, 0.3);
 }
 
 .mindar-controller__loading-step {
@@ -67,7 +67,7 @@
 
 .mindar-controller__error-debug-title {
   font-weight: bold;
-  color: #00f5d4;
+  color: #0a84ff;
   margin: 0 0 0.5rem 0;
 }
 
@@ -83,7 +83,7 @@
 
 .mindar-controller__error-debug-stack summary {
   cursor: pointer;
-  color: #00b4d8;
+  color: #5ac8fa;
   margin-bottom: 0.25rem;
 }
 
@@ -104,8 +104,8 @@
 
 .mindar-controller__status {
   top: 10%;
-  background: rgba(0, 245, 212, 0.2);
-  border-color: #00f5d4;
+  background: rgba(10, 132, 255, 0.2);
+  border-color: #0a84ff;
 }
 
 @media (max-width: 768px) {

@@ -5,11 +5,11 @@
   right: 0;
   z-index: var(--z-fixed);
   height: var(--navbar-height);
-  background: linear-gradient(180deg, rgba(2, 12, 27, 0.96), rgba(2, 12, 27, 0.82));
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-bottom: 1px solid rgba(100, 255, 218, 0.1);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18);
+  background: rgba(4, 6, 11, 0.64);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .navbar__container {
@@ -18,7 +18,7 @@
   max-width: var(--container-max);
   height: 100%;
   margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  padding: 0 clamp(var(--spacing-sm), 3vw, var(--spacing-lg));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   line-height: 1;
   text-decoration: none;
   color: var(--color-text);
@@ -37,38 +37,41 @@
 }
 
 .navbar__logo-text {
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-ocean-light));
+  font-size: 1.36rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  background: linear-gradient(135deg, #ffffff 0%, #9fdcff 55%, #5ac8fa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 16px rgba(0, 245, 212, 0.16));
+  filter: drop-shadow(0 0 18px rgba(90, 200, 250, 0.16));
 }
 
 .navbar__logo-subtitle {
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
-  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.14em;
 }
 
 .navbar__toggle {
   display: none;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.05);
   color: var(--color-text);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  padding: var(--spacing-xs);
-  min-width: 44px;
-  min-height: 44px;
+  padding: 0.45rem;
+  min-width: 42px;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
+  transition: background var(--transition-base), border-color var(--transition-base);
 }
 
 .navbar__toggle:hover {
-  border-color: var(--glass-border);
-  color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
 .navbar__backdrop {
@@ -78,7 +81,7 @@
 .navbar__menu {
   display: flex;
   align-items: center;
-  gap: clamp(var(--spacing-sm), 2vw, var(--spacing-lg));
+  gap: 0.2rem;
 }
 
 .navbar__link {
@@ -86,9 +89,10 @@
   color: var(--color-text-secondary);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.9375rem;
-  padding: 0.5rem 0.72rem;
-  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   transition:
     color var(--transition-base),
@@ -97,27 +101,20 @@
 
 .navbar__link:hover {
   color: var(--color-text);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .navbar__link--active {
-  color: var(--color-accent);
-  background: rgba(0, 245, 212, 0.08);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .navbar__link--active::after {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  left: 0.72rem;
-  right: 0.72rem;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
-  border-radius: 2px;
+  display: none;
 }
 
 .navbar__cta {
-  margin-left: var(--spacing-sm);
+  margin-left: 0.75rem;
 }
 
 @media (max-width: 900px) {
@@ -126,7 +123,7 @@
   }
 
   .navbar__menu {
-    gap: var(--spacing-sm);
+    gap: 0.1rem;
   }
 }
 
@@ -147,9 +144,9 @@
     right: 0;
     bottom: 0;
     z-index: 1;
-    background: rgba(2, 12, 27, 0.62);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    background: rgba(0, 0, 0, 0.66);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 0;
     cursor: default;
   }
@@ -157,54 +154,53 @@
   .navbar__menu {
     position: fixed;
     top: var(--navbar-height);
-    left: 0;
-    right: 0;
+    left: 0.75rem;
+    right: 0.75rem;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--glass-border);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    max-height: calc(100dvh - var(--navbar-height));
+    gap: 0.25rem;
+    padding: 0.75rem;
+    background: rgba(10, 14, 22, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    max-height: calc(100dvh - var(--navbar-height) - 1rem);
     overflow-y: auto;
-    transform: translateY(-10px);
+    transform: translateY(-8px) scale(0.99);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    transform-origin: top center;
     transition:
       transform var(--transition-base),
       opacity var(--transition-base),
       visibility var(--transition-base);
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
   }
 
   .navbar__menu--open {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
   }
 
   .navbar__link {
-    padding: 0.75rem 0.9rem;
+    padding: 0.78rem 0.9rem;
     border-radius: var(--radius-md);
     font-size: 1rem;
   }
 
-  .navbar__link--active::after {
-    display: none;
-  }
-
-  .navbar__link:hover,
   .navbar__link--active {
-    background: rgba(0, 245, 212, 0.08);
+    background: rgba(255, 255, 255, 0.09);
   }
 
   .navbar__cta {
     margin-left: 0;
-    margin-top: var(--spacing-sm);
+    margin-top: 0.5rem;
     width: 100%;
   }
 
@@ -215,10 +211,10 @@
 
 @media (max-width: 380px) {
   .navbar__logo-text {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 
   .navbar__logo-subtitle {
-    font-size: 0.6875rem;
+    font-size: 0.62rem;
   }
 }

@@ -18,7 +18,7 @@ const ModelLoading = () => {
   return (
     <mesh ref={ref}>
       <icosahedronGeometry args={[0.65, 1]} />
-      <meshBasicMaterial color="#00f5d4" wireframe transparent opacity={0.3} />
+      <meshBasicMaterial color="#64d2ff" wireframe transparent opacity={0.3} />
     </mesh>
   );
 };

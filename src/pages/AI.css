@@ -12,8 +12,8 @@
   height: 520px;
   transform: translateX(-50%);
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(0, 180, 216, 0.12), transparent 62%),
-    radial-gradient(ellipse at 70% 50%, rgba(0, 245, 212, 0.06), transparent 60%);
+    radial-gradient(ellipse at 50% 30%, rgba(90, 200, 250, 0.12), transparent 62%),
+    radial-gradient(ellipse at 70% 50%, rgba(10, 132, 255, 0.06), transparent 60%);
   pointer-events: none;
   z-index: -1;
 }
@@ -29,7 +29,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: 0.6rem;
-  filter: drop-shadow(0 12px 30px rgba(0, 245, 212, 0.18));
+  filter: drop-shadow(0 12px 30px rgba(10, 132, 255, 0.18));
 }
 
 .ai__layout {
@@ -49,8 +49,8 @@
 .ai__sidebar-card {
   padding: 1.1rem;
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 212, 0.08), transparent 46%),
-    linear-gradient(160deg, rgba(17, 34, 64, 0.9), rgba(8, 21, 40, 0.82));
+    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.08), transparent 46%),
+    linear-gradient(160deg, rgba(24, 31, 43, 0.9), rgba(10, 15, 24, 0.82));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 22px 55px rgba(0, 0, 0, 0.22);
@@ -93,15 +93,15 @@
 }
 
 .ai__status-pill--online {
-  color: #7dffdf;
-  background: rgba(0, 245, 212, 0.09);
-  border-color: rgba(0, 245, 212, 0.22);
+  color: #64d2ff;
+  background: rgba(10, 132, 255, 0.09);
+  border-color: rgba(10, 132, 255, 0.22);
 }
 
 .ai__status-pill--demo {
-  color: #90e0ef;
-  background: rgba(0, 180, 216, 0.1);
-  border-color: rgba(144, 224, 239, 0.2);
+  color: #a8dcff;
+  background: rgba(90, 200, 250, 0.1);
+  border-color: rgba(174, 220, 255, 0.2);
 }
 
 .ai__status-pill--checking {
@@ -144,9 +144,9 @@
   gap: 0.55rem;
   margin-top: 0.9rem;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(0, 245, 212, 0.18);
+  border: 1px solid rgba(10, 132, 255, 0.18);
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(0, 245, 212, 0.075), rgba(0, 180, 216, 0.035));
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.075), rgba(90, 200, 250, 0.035));
 }
 
 .ai__scope-card svg {
@@ -219,9 +219,9 @@
 }
 
 .ai__suggested-btn:hover:not(:disabled) {
-  border-color: rgba(0, 245, 212, 0.4);
+  border-color: rgba(10, 132, 255, 0.4);
   color: var(--color-text);
-  background: rgba(0, 245, 212, 0.06);
+  background: rgba(10, 132, 255, 0.06);
   transform: translateX(2px);
 }
 
@@ -237,7 +237,7 @@
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  background: rgba(0, 180, 216, 0.12);
+  background: rgba(90, 200, 250, 0.12);
   color: var(--color-accent-secondary);
   font-size: 0.58rem;
   font-variant-numeric: tabular-nums;
@@ -291,13 +291,13 @@
 }
 
 .ai__api-note--online {
-  border-color: rgba(0, 245, 212, 0.24);
-  background: rgba(0, 245, 212, 0.05);
+  border-color: rgba(10, 132, 255, 0.24);
+  background: rgba(10, 132, 255, 0.05);
 }
 
 .ai__api-note--demo {
-  border-color: rgba(0, 180, 216, 0.22);
-  background: rgba(0, 180, 216, 0.05);
+  border-color: rgba(90, 200, 250, 0.22);
+  background: rgba(90, 200, 250, 0.05);
 }
 
 .ai__api-note--offline {
@@ -345,8 +345,8 @@
   padding: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 212, 0.045), transparent 42%),
-    linear-gradient(160deg, rgba(17, 34, 64, 0.82), rgba(8, 21, 40, 0.76));
+    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.045), transparent 42%),
+    linear-gradient(160deg, rgba(24, 31, 43, 0.82), rgba(10, 15, 24, 0.76));
 }
 
 .ai__chat-card::before {
@@ -356,7 +356,7 @@
   left: 8%;
   right: 8%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 245, 212, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(10, 132, 255, 0.45), transparent);
   z-index: 2;
 }
 
@@ -367,7 +367,7 @@
   gap: var(--spacing-md);
   padding: 0.7rem 1.25rem;
   border-bottom: 1px solid var(--glass-border);
-  background: rgba(2, 12, 27, 0.22);
+  background: rgba(4, 7, 12, 0.22);
 }
 
 .ai__chat-heading {
@@ -476,7 +476,7 @@
   display: flex;
   gap: 0.55rem;
   align-items: flex-end;
-  background: rgba(2, 12, 27, 0.35);
+  background: rgba(4, 7, 12, 0.35);
 }
 
 .ai__input-wrap {
@@ -503,7 +503,7 @@
 
 .ai__input:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.1);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
 }
 
 .ai__input::placeholder {
@@ -538,7 +538,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 22px rgba(0, 245, 212, 0.18);
+  box-shadow: 0 8px 22px rgba(10, 132, 255, 0.18);
   transition:
     background var(--transition-base),
     transform var(--transition-base),

@@ -2,20 +2,20 @@
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: clamp(1.75rem, 4vw, 2.5rem);
+  padding: clamp(1.9rem, 4vw, 2.6rem);
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 212, 0.1), transparent 52%),
-    linear-gradient(160deg, rgba(17, 34, 64, 0.86), rgba(10, 25, 47, 0.7));
+    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.12), transparent 54%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.026));
 }
 
 .metric-card::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 20%;
-  right: 20%;
+  left: 26%;
+  right: 26%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 245, 212, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(100, 210, 255, 0.45), transparent);
 }
 
 .metric-card__icon {
@@ -24,23 +24,25 @@
 }
 
 .metric-card__value {
-  font-size: clamp(2.75rem, 6vw, 3.75rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  background: linear-gradient(120deg, var(--color-accent), var(--color-ocean-light));
+  font-size: clamp(2.85rem, 6vw, 3.9rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  background: linear-gradient(180deg, #ffffff 8%, #7cc9ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 28px rgba(0, 245, 212, 0.18));
-  margin-bottom: var(--spacing-xs);
-  line-height: 1.05;
+  filter: none;
+  margin-bottom: 0.4rem;
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-card__label {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--color-text);
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 0.35rem;
 }
 
 .metric-card__description {
@@ -53,7 +55,7 @@
 
 @media (max-width: 768px) {
   .metric-card__value {
-    font-size: 2.75rem;
+    font-size: 2.85rem;
   }
 
   .metric-card__label {

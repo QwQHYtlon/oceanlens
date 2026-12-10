@@ -2,63 +2,52 @@
   margin-bottom: var(--spacing-xl);
 }
 
-.section-title--left {
-  text-align: left;
-}
-
-.section-title--center {
-  text-align: center;
-}
-
-.section-title--right {
-  text-align: right;
-}
+.section-title--left { text-align: left; }
+.section-title--center { text-align: center; }
+.section-title--right { text-align: right; }
 
 .section-title__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  color: var(--color-ocean-light);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-.section-title__eyebrow::before {
-  content: '';
-  width: 26px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-ocean-light));
-}
-
-.section-title--center .section-title__eyebrow {
-  justify-content: center;
-}
-
-.section-title--center .section-title__eyebrow::after {
-  content: '';
-  width: 26px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--color-ocean-light), transparent);
+.section-title__eyebrow::before,
+.section-title__eyebrow::after {
+  display: none;
 }
 
 .section-title__title {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  margin-bottom: var(--spacing-sm);
-  background: linear-gradient(120deg, var(--color-text) 20%, var(--color-accent) 75%, var(--color-ocean-light));
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.15rem, 4.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  background: linear-gradient(180deg, #ffffff 8%, #b9d6e8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 4px 24px rgba(0, 245, 212, 0.08));
+  filter: none;
 }
 
 .section-title__subtitle {
-  font-size: 1.0625rem;
+  max-width: 620px;
   color: var(--color-text-secondary);
-  max-width: 640px;
-  line-height: 1.75;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
 }
 
 .section-title--center .section-title__subtitle {
@@ -71,7 +60,7 @@
   }
 
   .section-title__title {
-    font-size: 2rem;
+    font-size: 2.15rem;
   }
 
   .section-title__subtitle {
@@ -79,6 +68,6 @@
   }
 
   .section-title__eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.64rem;
   }
 }

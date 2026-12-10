@@ -11,7 +11,7 @@
   height: 12px;
   padding: 2px;
   border-radius: 999px;
-  background: rgba(2, 12, 27, 0.55);
+  background: rgba(4, 7, 12, 0.55);
   border: 1px solid var(--glass-border);
   overflow: hidden;
 }
@@ -29,7 +29,7 @@
 .depth-gauge__segment--active {
   background: var(--zone-color);
   opacity: 1;
-  box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+  box-shadow: 0 0 12px rgba(10, 132, 255, 0.25);
 }
 
 .depth-gauge__ticks {
@@ -101,12 +101,12 @@
 
 @supports not (background: color-mix(in srgb, white 50%, black)) {
   .depth-gauge__segment--active {
-    box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    box-shadow: 0 0 12px rgba(10, 132, 255, 0.25);
   }
 
   .depth-gauge__tag {
     border-color: var(--glass-border);
-    background: rgba(0, 180, 216, 0.12);
+    background: rgba(90, 200, 250, 0.12);
     color: var(--color-accent-secondary);
   }
 }

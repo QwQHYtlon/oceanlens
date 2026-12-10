@@ -11,7 +11,7 @@
   width: min(720px, 100vw);
   height: 380px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(0, 119, 182, 0.1), transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(10, 132, 255, 0.1), transparent 68%);
   pointer-events: none;
   z-index: -1;
 }
@@ -33,8 +33,8 @@
 .simulation__card {
   padding: var(--spacing-lg);
   background:
-    radial-gradient(circle at 0% 0%, rgba(0, 245, 212, 0.06), transparent 45%),
-    linear-gradient(160deg, rgba(17, 34, 64, 0.86), rgba(10, 25, 47, 0.72));
+    radial-gradient(circle at 0% 0%, rgba(10, 132, 255, 0.08), transparent 45%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
 }
 
 .simulation__card-header {
@@ -72,7 +72,7 @@
 .simulation__reset:hover {
   color: var(--color-accent);
   border-color: var(--color-accent);
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(10, 132, 255, 0.08);
 }
 
 .simulation__live {
@@ -83,8 +83,8 @@
   margin-top: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-md);
-  background: rgba(0, 245, 212, 0.08);
-  border: 1px solid rgba(0, 245, 212, 0.2);
+  background: rgba(10, 132, 255, 0.08);
+  border: 1px solid rgba(10, 132, 255, 0.2);
   font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
@@ -118,8 +118,8 @@
   gap: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-lg);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--glass-border);
-  background: linear-gradient(120deg, rgba(0, 245, 212, 0.08), rgba(0, 119, 182, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(120deg, rgba(10, 132, 255, 0.11), rgba(90, 200, 250, 0.05));
 }
 
 .simulation__summary--warning {
@@ -138,7 +138,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(0, 245, 212, 0.12);
+  background: rgba(10, 132, 255, 0.12);
   color: var(--color-accent);
   flex-shrink: 0;
 }
@@ -209,8 +209,8 @@
   text-align: center;
   padding: var(--spacing-md) var(--spacing-sm);
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 212, 0.08), transparent 55%),
-    linear-gradient(160deg, rgba(17, 34, 64, 0.86), rgba(10, 25, 47, 0.72));
+    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.08), transparent 55%),
+    linear-gradient(160deg, rgba(24, 31, 43, 0.86), rgba(12, 17, 26, 0.72));
 }
 
 .simulation__metric-label {

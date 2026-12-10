@@ -20,7 +20,7 @@
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(0, 245, 212, 0.16), rgba(0, 119, 182, 0.08) 60%, transparent 70%);
+  background: radial-gradient(circle at 30% 30%, rgba(10, 132, 255, 0.16), rgba(10, 132, 255, 0.08) 60%, transparent 70%);
   border: 1px solid var(--glass-border);
 }
 

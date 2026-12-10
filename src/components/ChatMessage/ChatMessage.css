@@ -29,13 +29,13 @@
 .chat-message--user .chat-message__avatar {
   background: linear-gradient(135deg, var(--color-ocean), var(--color-deep-light));
   color: var(--color-text);
-  box-shadow: 0 6px 16px rgba(0, 119, 182, 0.25);
+  box-shadow: 0 6px 16px rgba(10, 132, 255, 0.25);
 }
 
 .chat-message--ai .chat-message__avatar {
   background: linear-gradient(135deg, var(--color-accent), var(--color-ocean-light));
   color: var(--color-deep-dark);
-  box-shadow: 0 6px 18px rgba(0, 245, 212, 0.2);
+  box-shadow: 0 6px 18px rgba(10, 132, 255, 0.2);
 }
 
 .chat-message__content {
@@ -51,19 +51,19 @@
 }
 
 .chat-message--user .chat-message__bubble {
-  background: linear-gradient(135deg, rgba(0, 119, 182, 0.42), rgba(2, 62, 138, 0.36));
-  border: 1px solid rgba(144, 224, 239, 0.18);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.42), rgba(0, 64, 221, 0.36));
+  border: 1px solid rgba(174, 220, 255, 0.18);
   color: var(--color-text);
   margin-left: auto;
   max-width: 70%;
 }
 
 .chat-message--ai .chat-message__bubble {
-  background: linear-gradient(150deg, rgba(17, 34, 64, 0.82), rgba(10, 25, 47, 0.7));
-  border: 1px solid rgba(100, 255, 218, 0.14);
+  background: linear-gradient(150deg, rgba(24, 31, 43, 0.82), rgba(12, 17, 26, 0.7));
+  border: 1px solid rgba(100, 210, 255, 0.14);
   color: var(--color-text);
   max-width: 80%;
-  box-shadow: inset 2px 0 0 rgba(0, 245, 212, 0.28);
+  box-shadow: inset 2px 0 0 rgba(10, 132, 255, 0.28);
 }
 
 
@@ -139,8 +139,8 @@
 .chat-message__rich code {
   padding: 0.1rem 0.32rem;
   border-radius: 0.3rem;
-  background: rgba(0, 180, 216, 0.14);
-  color: #a7fff4;
+  background: rgba(90, 200, 250, 0.14);
+  color: #d9f2ff;
   font-size: 0.9em;
 }
 
@@ -164,8 +164,8 @@
 
 .chat-message__badge--demo {
   color: var(--color-ocean-light);
-  background: rgba(0, 180, 216, 0.12);
-  border: 1px solid rgba(144, 224, 239, 0.18);
+  background: rgba(90, 200, 250, 0.12);
+  border: 1px solid rgba(174, 220, 255, 0.18);
 }
 
 .chat-message__badge--guardrail {
@@ -175,7 +175,7 @@
 }
 
 .chat-message--guardrail .chat-message__bubble {
-  background: linear-gradient(150deg, rgba(52, 42, 22, 0.55), rgba(10, 25, 47, 0.72));
+  background: linear-gradient(150deg, rgba(52, 42, 22, 0.55), rgba(12, 17, 26, 0.72));
   border-color: rgba(255, 209, 102, 0.24);
   box-shadow: inset 2px 0 0 rgba(255, 209, 102, 0.35);
 }

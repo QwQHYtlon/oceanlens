@@ -39,10 +39,10 @@ const Simulation = () => {
   const chartConfig = simulationData.charts;
 
   const metricCards = [
-    { label: '珊瑚健康度', value: metrics.coralHealth, color: '#00f5d4' },
-    { label: '生物多樣性', value: metrics.biodiversity, color: '#00b4d8' },
-    { label: '魚群數量', value: metrics.fishPopulation, color: '#90e0ef' },
-    { label: '生態系統健康度', value: metrics.ecosystemHealth, color: '#64ffda' },
+    { label: '珊瑚健康度', value: metrics.coralHealth, color: '#30d158' },
+    { label: '生物多樣性', value: metrics.biodiversity, color: '#64d2ff' },
+    { label: '魚群數量', value: metrics.fishPopulation, color: '#0a84ff' },
+    { label: '生態系統健康度', value: metrics.ecosystemHealth, color: '#5ac8fa' },
   ];
 
   const handleReset = () => {
@@ -79,7 +79,7 @@ const Simulation = () => {
                 max={simulationData.ranges.temperature.max}
                 unit={simulationData.ranges.temperature.unit}
                 onChange={setTemperature}
-                color="#ff8a8a"
+                color="#ff453a"
               />
 
               <SliderControl
@@ -89,7 +89,7 @@ const Simulation = () => {
                 max={simulationData.ranges.pollution.max}
                 unit={simulationData.ranges.pollution.unit}
                 onChange={setPollution}
-                color="#ffd93d"
+                color="#ffd60a"
               />
 
               <SliderControl
@@ -99,7 +99,7 @@ const Simulation = () => {
                 max={simulationData.ranges.plastic.max}
                 unit={simulationData.ranges.plastic.unit}
                 onChange={setPlastic}
-                color="#ff9f43"
+                color="#ff9f0a"
               />
 
               <div className="simulation__live" aria-live="polite">

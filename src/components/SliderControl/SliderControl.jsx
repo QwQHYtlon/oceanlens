@@ -9,7 +9,7 @@ const SliderControl = ({
   unit = '',
   step = 1,
   onChange,
-  color = '#00f5d4',
+  color = '#0a84ff',
 }) => {
   const inputId = useId();
   const percentage = ((value - min) / (max - min)) * 100;

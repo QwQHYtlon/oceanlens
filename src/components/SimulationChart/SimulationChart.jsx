@@ -12,10 +12,11 @@ import ChartCard from '../ChartCard/ChartCard';
 import './SimulationChart.css';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: 'rgba(10, 25, 47, 0.95)',
-  border: '1px solid rgba(100, 255, 218, 0.3)',
-  borderRadius: '8px',
-  color: '#e6f1ff',
+  backgroundColor: 'rgba(16, 22, 32, 0.96)',
+  border: '1px solid rgba(255, 255, 255, 0.12)',
+  borderRadius: '14px',
+  color: '#f5f5f7',
+  boxShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
 };
 
 const SimulationChart = ({
@@ -63,7 +64,7 @@ const SimulationChart = ({
               type="number"
               domain={['dataMin', 'dataMax']}
               tickCount={6}
-              stroke="#8892b0"
+              stroke="#8e8e93"
               tick={{ fontSize: 12 }}
               tickLine={false}
               axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
@@ -71,7 +72,7 @@ const SimulationChart = ({
                 value: xLabel,
                 position: 'insideBottom',
                 offset: -14,
-                fill: '#8892b0',
+                fill: '#8e8e93',
                 fontSize: 12,
               }}
             />
@@ -79,7 +80,7 @@ const SimulationChart = ({
               domain={[0, 100]}
               tickCount={5}
               width={48}
-              stroke="#8892b0"
+              stroke="#8e8e93"
               tick={{ fontSize: 12 }}
               tickLine={false}
               axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
@@ -87,8 +88,8 @@ const SimulationChart = ({
             />
             <Tooltip
               contentStyle={TOOLTIP_STYLE}
-              itemStyle={{ color: '#e6f1ff' }}
-              labelStyle={{ color: '#8892b0' }}
+              itemStyle={{ color: '#f5f5f7' }}
+              labelStyle={{ color: '#8e8e93' }}
               formatter={(value) => [`${value}%`, lineName]}
               labelFormatter={(value) => `${xLabel}: ${value}`}
             />
@@ -100,7 +101,7 @@ const SimulationChart = ({
                 label={{
                   value: referenceLabel || '目前',
                   position: 'insideTopRight',
-                  fill: '#e6f1ff',
+                  fill: '#f5f5f7',
                   fontSize: 11,
                 }}
               />

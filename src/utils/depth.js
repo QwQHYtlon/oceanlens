@@ -6,7 +6,7 @@ export const DEPTH_ZONES = [
     subtitle: '陽光帶',
     min: 0,
     max: 200,
-    color: '#00b4d8',
+    color: '#64d2ff',
   },
   {
     id: 'mesopelagic',
@@ -15,7 +15,7 @@ export const DEPTH_ZONES = [
     subtitle: '微光帶',
     min: 200,
     max: 1000,
-    color: '#0096d6',
+    color: '#0a84ff',
   },
   {
     id: 'bathypelagic',
@@ -24,7 +24,7 @@ export const DEPTH_ZONES = [
     subtitle: '無光帶',
     min: 1000,
     max: 4000,
-    color: '#0077b6',
+    color: '#0040dd',
   },
   {
     id: 'abyssopelagic',
@@ -33,7 +33,7 @@ export const DEPTH_ZONES = [
     subtitle: '深淵',
     min: 4000,
     max: 6000,
-    color: '#023e8a',
+    color: '#002a8a',
   },
   {
     id: 'hadalpelagic',
@@ -42,7 +42,7 @@ export const DEPTH_ZONES = [
     subtitle: '海溝帶',
     min: 6000,
     max: Number.POSITIVE_INFINITY,
-    color: '#03045e',
+    color: '#001a4d',
   },
 ];
 
