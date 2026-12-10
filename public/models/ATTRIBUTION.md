@@ -139,3 +139,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 石蓴 | `sea-lettuce.glb` | [Sea lettuce clump](https://3dassets.dev/assets/underwater-reef-worlds-sea-lettuce-9e95e4af) | CC0 |
 | 珊瑚藻 | `coralline-algae.glb` | [Coralline algae crust](https://3dassets.dev/assets/underwater-reef-worlds-coralline-crust-0fad2e51) | CC0 |
 | 海帶 | `kelp.glb` | [Giant kelp stalk](https://3dassets.dev/assets/underwater-reef-worlds-giant-kelp-b66c1422) | CC0 |
+
+## Low-poly ocean animals（第七批 12 個深海與極地物種）
+
+來自 3D Assets 的 CC0 海洋與極地動物 pack。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 吸血魷魚 | `vampire-squid.glb` | [vampire squid](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-vampire-squid-b6524bb7) | CC0 |
+| 僧帽水母 | `portuguese-man-of-war.glb` | [portuguese man o war](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-portuguese-man-o-war-6b94147a) | CC0 |
+| 蝰魚 | `viperfish.glb` | [viperfish](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-viperfish-5d0b8a68) | CC0 |
+| 吞噬鰻 | `gulper-eel.glb` | [gulper eel](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-gulper-eel-6f1ab7d8) | CC0 |
+| 巨型等足蟲 | `giant-isopod.glb` | [giant isopod](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-giant-isopod-024a92ce) | CC0 |
+| 長鬚鯨 | `fin-whale.glb` | [fin whale](https://3dassets.dev/assets/ocean-giants-kit-fin-whale-80318f37) | CC0 |
+| 灰鯨 | `gray-whale.glb` | [grey whale](https://3dassets.dev/assets/ocean-giants-kit-grey-whale-ef7c1f90) | CC0 |
+| 葉海龍 | `leafy-seadragon.glb` | [leafy seadragon](https://3dassets.dev/assets/ocean-giants-kit-leafy-seadragon-cfed69e6) | CC0 |
+| 獅鬃水母 | `lions-mane-jellyfish.glb` | [lions mane jellyfish](https://3dassets.dev/assets/ocean-giants-kit-lions-mane-jellyfish-71cdb2df) | CC0 |
+| 海象 | `walrus.glb` | [walrus](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-walrus-aa4c47bd) | CC0 |
+| 豹海豹 | `leopard-seal.glb` | [leopard seal](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-leopard-seal-1ee2d907) | CC0 |
+| 弓頭鯨 | `bowhead-whale.glb` | [bowhead whale](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-bowhead-whale-372a29cb) | CC0 |
