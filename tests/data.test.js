@@ -78,7 +78,7 @@ test('simulation calculate clamps values to 0–100', () => {
 
 test('navigation active state supports nested routes', () => {
   assert.deepEqual(validateNavigationData(), []);
-  assert.equal(navItems.length, 5);
+  assert.equal(navItems.length, 6);
 });
 
 test('all validation checks pass together', () => {

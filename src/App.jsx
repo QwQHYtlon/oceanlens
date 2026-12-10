@@ -10,6 +10,7 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 const Explore = lazy(() => import('./pages/Explore'));
 const Species = lazy(() => import('./pages/Species'));
 const SpeciesDetail = lazy(() => import('./pages/SpeciesDetail'));
+const ModelGallery = lazy(() => import('./pages/ModelGallery'));
 const Simulation = lazy(() => import('./pages/Simulation'));
 const AI = lazy(() => import('./pages/AI'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -25,6 +26,7 @@ function AppRoutes() {
           <Route path="/explore" element={<Explore />} />
           <Route path="/species" element={<Species />} />
           <Route path="/species/:id" element={<SpeciesDetail />} />
+          <Route path="/models" element={<ModelGallery />} />
           <Route path="/simulation" element={<Simulation />} />
           <Route path="/ai" element={<AI />} />
           <Route path="*" element={<NotFound />} />
