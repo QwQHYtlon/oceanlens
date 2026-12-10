@@ -219,3 +219,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 神仙魚 | `butterflyfish.glb` | [Butterfly Fish](https://poly.pizza/m/s2MkBeSzGy)（代表模型） | CC0 |
 
 > 部分物種使用相近魚類模型代表，代表關係已在 UI 與表格中標示。
+
+## Low-poly ocean animals（第十一批 12 個新物種）
+
+這批新增 11 個物種資料，並為既有的大菱鮃補上模型；Poly Pizza 魚類為 Quaternius CC0，其餘為 3D Assets CC0。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 哥布林鯊 | `goblin-shark.glb` | [Goblin Shark](https://poly.pizza/m/JQrBevTzgD) | CC0 |
+| 曼陀羅魚 | `mandarin-fish.glb` | [Mandarin Fish](https://poly.pizza/m/h6M5zlF5Yx) | CC0 |
+| 珊瑚石斑 | `coral-grouper.glb` | [Coral Grouper](https://poly.pizza/m/Q2GNw9TRzF) | CC0 |
+| 皇家絲鱸 | `royal-gramma.glb` | [Royal Gramma](https://poly.pizza/m/e8u2OQ9Quz) | CC0 |
+| 大菱鮃 | `turbot.glb` | [Turbot](https://poly.pizza/m/E8NjhhdvSU) | CC0 |
+| 尖吻鯖鯊 | `mako-shark.glb` | [mako shark](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-mako-shark-225df98d) | CC0 |
+| 牛鼻魟 | `cownose-ray.glb` | [cownose ray](https://3dassets.dev/assets/ocean-giants-kit-cownose-ray-f53e982f) | CC0 |
+| 藍斑條尾魟 | `bluespotted-stingray.glb` | [bluespotted stingray](https://3dassets.dev/assets/ocean-giants-kit-bluespotted-stingray-644f6373) | CC0 |
+| 白鰭礁鯊 | `whitetip-reef-shark.glb` | [whitetip reef shark](https://3dassets.dev/assets/ocean-giants-kit-whitetip-reef-shark-2c2586f4) | CC0 |
+| 港灣鼠海豚 | `harbor-porpoise.glb` | [harbour porpoise](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-harbour-porpoise-52f8c317) | CC0 |
+| 斑點潟湖水母 | `spotted-lagoon-jellyfish.glb` | [spotted lagoon jellyfish](https://3dassets.dev/assets/ocean-giants-kit-spotted-lagoon-jellyfish-ce22e3fc) | CC0 |
+| 豎琴海豹 | `harp-seal.glb` | [harp seal](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-harp-seal-4c19a3da) | CC0 |
