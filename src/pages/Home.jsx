@@ -52,12 +52,6 @@ const Home = () => {
     <div className="home">
       <section className="home__hero">
         <div className="home__hero-glow" aria-hidden="true" />
-        <div className="home__bubbles" aria-hidden="true">
-          {Array.from({ length: 9 }).map((_, index) => (
-            <span key={index} className="home__bubble" />
-          ))}
-        </div>
-
         <div className="home__hero-content">
           <motion.span className="home__eyebrow" {...fadeIn(0)}>
             <Waves size={14} />
