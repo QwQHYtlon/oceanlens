@@ -120,3 +120,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 綠海龜 | `green-sea-turtle.glb` | [green sea turtle](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-green-sea-turtle-6b07ba8e) | CC0 |
 
 > 「企鵝」條目使用 Gentoo Penguin 作為代表模型。
+
+## Low-poly ocean animals（第六批 12 個珊瑚礁無脊椎與海藻）
+
+來自 3D Assets 的 [Coral Reef and Underwater Scenery](https://3dassets.dev/packs/underwater-reef-worlds) CC0 pack。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 海星 | `starfish.glb` | [Five-arm starfish](https://3dassets.dev/assets/underwater-reef-worlds-five-arm-star-c2c49894) | CC0 |
+| 海葵 | `sea-anemone.glb` | [Giant anemone](https://3dassets.dev/assets/underwater-reef-worlds-giant-anemone-0b05ecbd) | CC0 |
+| 脆海星 | `brittle-star.glb` | [Brittle star](https://3dassets.dev/assets/underwater-reef-worlds-brittle-star-00cf07c3) | CC0 |
+| 海鞘 | `sea-squirt.glb` | [Sea squirt cluster](https://3dassets.dev/assets/underwater-reef-worlds-sea-squirts-4a41bb5e) | CC0 |
+| 寄居蟹 | `hermit-crab.glb` | [Hermit crab on sand](https://3dassets.dev/assets/underwater-reef-worlds-hermit-crab-176540c1) | CC0 |
+| 海綿 | `sponge.glb` | [Barrel sponge](https://3dassets.dev/assets/underwater-reef-worlds-barrel-sponge-c7fea4e1) | CC0 |
+| 巨型管蟲 | `giant-tube-worm.glb` | [Tube worm cluster](https://3dassets.dev/assets/underwater-reef-worlds-tube-worms-096f75c2) | CC0 |
+| 羽毛管蟲 | `feather-duster-worm.glb` | [Feather duster worms](https://3dassets.dev/assets/underwater-reef-worlds-feather-duster-worms-5c81acb7) | CC0 |
+| 海筆 | `sea-pen.glb` | [Sea pen](https://3dassets.dev/assets/underwater-reef-worlds-sea-pen-6b51a06f) | CC0 |
+| 石蓴 | `sea-lettuce.glb` | [Sea lettuce clump](https://3dassets.dev/assets/underwater-reef-worlds-sea-lettuce-9e95e4af) | CC0 |
+| 珊瑚藻 | `coralline-algae.glb` | [Coralline algae crust](https://3dassets.dev/assets/underwater-reef-worlds-coralline-crust-0fad2e51) | CC0 |
+| 海帶 | `kelp.glb` | [Giant kelp stalk](https://3dassets.dev/assets/underwater-reef-worlds-giant-kelp-b66c1422) | CC0 |
