@@ -158,3 +158,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 海象 | `walrus.glb` | [walrus](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-walrus-aa4c47bd) | CC0 |
 | 豹海豹 | `leopard-seal.glb` | [leopard seal](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-leopard-seal-1ee2d907) | CC0 |
 | 弓頭鯨 | `bowhead-whale.glb` | [bowhead whale](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-bowhead-whale-372a29cb) | CC0 |
+
+## Low-poly ocean animals（第八批 12 個植物、極地與代表性物種）
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 巨藻 | `kelp.glb` | [Giant kelp stalk](https://3dassets.dev/assets/underwater-reef-worlds-giant-kelp-b66c1422) | CC0 |
+| 管海綿 | `tube-sponge.glb` | [Tall tube sponge cluster](https://3dassets.dev/assets/underwater-reef-worlds-tube-sponges-1e428d22) | CC0 |
+| 海草 | `seagrass.glb` | [Seagrass patch](https://3dassets.dev/assets/underwater-reef-worlds-seagrass-patch-751962dd) | CC0 |
+| 馬尾藻 | `sargassum.glb` | [Sargassum clump](https://3dassets.dev/assets/underwater-reef-worlds-sargassum-107ab5cd) | CC0 |
+| 北極熊 | `polar-bear.glb` | [Polar bear](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-polar-bear-5e6deeb2) | CC0 |
+| 威德爾海豹 | `weddell-seal.glb` | [Weddell seal](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-weddell-seal-b3b439e6) | CC0 |
+| 小鬚鯨 | `fin-whale.glb` | [Fin whale](https://3dassets.dev/assets/ocean-giants-kit-fin-whale-80318f37)（代表模型） | CC0 |
+| 草海龍 | `leafy-seadragon.glb` | [Leafy seadragon](https://3dassets.dev/assets/ocean-giants-kit-leafy-seadragon-cfed69e6)（代表模型） | CC0 |
+| 豆丁海馬 | `seahorse.glb` | [Big belly seahorse](https://3dassets.dev/assets/ocean-giants-kit-big-belly-seahorse-684786b9)（代表模型） | CC0 |
+| 平背海龜 | `green-sea-turtle.glb` | [Green sea turtle](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-green-sea-turtle-6b07ba8e)（代表模型） | CC0 |
+| 欖蠵龜 | `loggerhead-turtle.glb` | [Loggerhead turtle](https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1)（代表模型） | CC0 |
+| 肯氏龜 | `loggerhead-turtle.glb` | [Loggerhead turtle](https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1)（代表模型） | CC0 |
+
+> 小鬚鯨、草海龍、豆丁海馬、平背海龜、欖蠵龜、肯氏龜目前使用相近物種模型作為代表。
