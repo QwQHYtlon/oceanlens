@@ -272,3 +272,18 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 印度洋烏賊 | `firefly-squid.glb` | [Squid](https://poly.pizza/m/7zWPX7vtBXO)（代表模型） | CC-BY 3.0 |
 
 > 3D 檢視器會顯示 `Poly by Google · CC-BY 3.0 · 來源`，符合 CC-BY 署名要求。
+
+## Low-poly ocean animals（第十四批 6 個大型無脊椎動物）
+
+棘冠海星來自 3D Assets（CC0）；鸚鵡螺、三種龍蝦與帝王蟹使用 Poly by Google 的模型（CC-BY 3.0）。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 棘冠海星 | `crown-of-thorns-starfish.glb` | [Crown-of-thorns](https://3dassets.dev/assets/underwater-reef-worlds-crown-of-thorns-008c221d) | CC0 |
+| 鸚鵡螺 | `nautilus.glb` | [Nautilus shell](https://poly.pizza/m/bceVxKNzLaJ)（殼模型） | CC-BY 3.0 |
+| 歐洲龍蝦 | `lobster.glb` | [Lobster](https://poly.pizza/m/7JIU-w5So3a)（代表模型） | CC-BY 3.0 |
+| 美洲龍蝦 | `lobster.glb` | [Lobster](https://poly.pizza/m/7JIU-w5So3a)（代表模型） | CC-BY 3.0 |
+| 挪威海螯蝦 | `lobster.glb` | [Lobster](https://poly.pizza/m/7JIU-w5So3a)（代表模型） | CC-BY 3.0 |
+| 帝王蟹 | `blue-crab.glb` | [Crab](https://poly.pizza/m/2DgM36qZW2u)（代表模型） | CC-BY 3.0 |
+
+> 鸚鵡螺使用外殼模型，龍蝦與帝王蟹使用相近物種模型代表；詳情頁會明確標示。

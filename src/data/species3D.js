@@ -1011,6 +1011,42 @@ export const species3DData = {
     'Firefly Squid (Indian Ocean Squid representative)',
     'https://poly.pizza/m/7zWPX7vtBXO',
   ),
+  'crown-of-thorns-starfish': lowpoly(
+    'crown-of-thorns-starfish',
+    '/models/crown-of-thorns-starfish.glb',
+    'Crown-of-thorns Starfish',
+    'https://3dassets.dev/assets/underwater-reef-worlds-crown-of-thorns-008c221d',
+  ),
+  nautilus: polyByGoogle(
+    'nautilus',
+    '/models/nautilus.glb',
+    'Nautilus Shell (representative)',
+    'https://poly.pizza/m/bceVxKNzLaJ',
+  ),
+  'european-lobster': polyByGoogle(
+    'european-lobster',
+    '/models/lobster.glb',
+    'Lobster (European Lobster representative)',
+    'https://poly.pizza/m/7JIU-w5So3a',
+  ),
+  'american-lobster': polyByGoogle(
+    'american-lobster',
+    '/models/lobster.glb',
+    'Lobster (American Lobster representative)',
+    'https://poly.pizza/m/7JIU-w5So3a',
+  ),
+  'norway-lobster': polyByGoogle(
+    'norway-lobster',
+    '/models/lobster.glb',
+    'Lobster (Norway Lobster representative)',
+    'https://poly.pizza/m/7JIU-w5So3a',
+  ),
+  'king-crab': polyByGoogle(
+    'king-crab',
+    '/models/blue-crab.glb',
+    'Blue Crab (King Crab representative)',
+    'https://poly.pizza/m/2DgM36qZW2u',
+  ),
   coral: {
     id: 'coral',
     type: 'coral',
