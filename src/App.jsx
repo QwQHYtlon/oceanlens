@@ -26,7 +26,7 @@ function AppRoutes() {
           <Route path="/explore" element={<Explore />} />
           <Route path="/species" element={<Species />} />
           <Route path="/species/:id" element={<SpeciesDetail />} />
-          <Route path="/models" element={<ModelGallery />} />
+          <Route path="/3d-models" element={<ModelGallery />} />
           <Route path="/simulation" element={<Simulation />} />
           <Route path="/ai" element={<AI />} />
           <Route path="*" element={<NotFound />} />
