@@ -99,3 +99,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 魟魚 | `stingray.glb` | [southern stingray](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-southern-stingray-a3bd4c7a) | CC0 |
 | 護士鯊 | `nurse-shark.glb` | [nurse shark](https://3dassets.dev/assets/ocean-giants-kit-nurse-shark-4b188028) | CC0 |
 | 檸檬鯊 | `lemon-shark.glb` | [lemon shark](https://3dassets.dev/assets/ocean-giants-kit-lemon-shark-d16e8edd) | CC0 |
+
+## Low-poly ocean animals（第五批 12 個海洋哺乳類、企鵝與海龜）
+
+來自 3D Assets 的 CC0 海洋動物 pack。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 領航鯨 | `pilot-whale.glb` | [pilot whale](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-pilot-whale-d80d7425) | CC0 |
+| 馬林魚 | `marlin.glb` | [blue marlin](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-blue-marlin-89ff265c) | CC0 |
+| 鯕鰍 | `dolphinfish.glb` | [mahi mahi](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-mahi-mahi-65ecf8f3) | CC0 |
+| 國王企鵝 | `king-penguin.glb` | [king penguin](https://3dassets.dev/assets/ocean-giants-kit-king-penguin-72eebae3) | CC0 |
+| 企鵝 | `penguin.glb` | [gentoo penguin](https://3dassets.dev/assets/ocean-giants-kit-gentoo-penguin-ae489c9e)（代表模型） | CC0 |
+| 灰海豹 | `grey-seal.glb` | [grey seal](https://3dassets.dev/assets/ocean-giants-kit-grey-seal-c5e1176b) | CC0 |
+| 象海豹 | `elephant-seal.glb` | [elephant seal](https://3dassets.dev/assets/ocean-giants-kit-elephant-seal-2563d33a) | CC0 |
+| 玳瑁海龜 | `hawksbill-turtle.glb` | [hawksbill turtle](https://3dassets.dev/assets/ocean-giants-kit-hawksbill-turtle-f09f91bd) | CC0 |
+| 革龜 | `leatherback-turtle.glb` | [leatherback turtle](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-leatherback-turtle-5a06e8a2) | CC0 |
+| 飛旋海豚 | `spinner-dolphin.glb` | [spinner dolphin](https://3dassets.dev/assets/ocean-giants-kit-spinner-dolphin-c9600d6b) | CC0 |
+| 瑞氏海豚 | `rissos-dolphin.glb` | [risso dolphin](https://3dassets.dev/assets/ocean-giants-kit-risso-dolphin-45072853) | CC0 |
+| 綠海龜 | `green-sea-turtle.glb` | [green sea turtle](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-green-sea-turtle-6b07ba8e) | CC0 |
+
+> 「企鵝」條目使用 Gentoo Penguin 作為代表模型。

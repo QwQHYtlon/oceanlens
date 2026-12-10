@@ -8,6 +8,21 @@ import { getSpecies3DModel, species3DData } from '../src/data/species3D.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const CORAL_IDS = ['coral', 'red-coral', 'cold-water-coral', 'indian-ocean-coral'];
+const BATCH5_IDS = [
+  'pilot-whale',
+  'marlin',
+  'dolphinfish',
+  'king-penguin',
+  'penguin',
+  'grey-seal',
+  'elephant-seal',
+  'hawksbill-turtle',
+  'leatherback-turtle',
+  'spinner-dolphin',
+  'rissos-dolphin',
+  'green-sea-turtle',
+];
+
 const BATCH4_IDS = [
   'bluefin-tuna',
   'swordfish',
@@ -182,6 +197,26 @@ test('third batch of reef species has dedicated 3D and AR GLBs', async () => {
 test('fourth batch of pelagic fish and rays has dedicated 3D and AR GLBs', async () => {
   const { getARModelData } = await import('../src/data/arModels.js');
   for (const id of BATCH4_IDS) {
+    const model = getSpecies3DModel(id);
+    const arModel = getARModelData(id);
+    assert.ok(model, `${id} should have a 3D model`);
+    assert.ok(arModel, `${id} should have an AR model`);
+    assert.equal(model.license, 'CC0 1.0');
+    assert.equal(arModel.placeholder, false);
+
+    for (const data of [model, arModel]) {
+      const modelPath = data.model || data.modelPath;
+      const file = path.join(root, 'public', modelPath.replace(/^\//, ''));
+      assert.ok(fs.existsSync(file), `${id} GLB should exist at ${file}`);
+      assert.ok(fs.statSync(file).size > 10_000);
+    }
+  }
+});
+
+
+test('fifth batch of marine mammals, penguins and turtles has 3D and AR GLBs', async () => {
+  const { getARModelData } = await import('../src/data/arModels.js');
+  for (const id of BATCH5_IDS) {
     const model = getSpecies3DModel(id);
     const arModel = getARModelData(id);
     assert.ok(model, `${id} should have a 3D model`);
