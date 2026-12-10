@@ -22,6 +22,26 @@ const lowpoly = (id, model, modelName, source, type = 'fish') => ({
   placeholder: false,
 });
 
+const POLY_CAMERA = {
+  position: [6.5, 1.1, 0.3],
+  target: [0, 0.65, 0],
+};
+
+const polyFish = (id, model, modelName, source) => ({
+  id,
+  type: 'fish',
+  model,
+  modelName,
+  credit: 'Quaternius / Poly Pizza',
+  license: 'CC0 1.0',
+  source,
+  scale: 1,
+  rotation: [0, 0, 0],
+  position: [0, 0, 0],
+  camera: POLY_CAMERA,
+  placeholder: false,
+});
+
 export const species3DData = {
   whale: lowpoly(
     'whale',
@@ -641,6 +661,78 @@ export const species3DData = {
     'Kemp’s Ridley (Loggerhead model)',
     'https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1',
     'turtle',
+  ),
+  'clownfish': polyFish(
+    'clownfish',
+    '/models/clownfish.glb',
+    'Clownfish',
+    'https://poly.pizza/m/769fHo3eEB',
+  ),
+  'lionfish': polyFish(
+    'lionfish',
+    '/models/lionfish.glb',
+    'Lionfish',
+    'https://poly.pizza/m/czsz9Baw86',
+  ),
+  'butterflyfish': polyFish(
+    'butterflyfish',
+    '/models/butterflyfish.glb',
+    'Butterfly Fish',
+    'https://poly.pizza/m/s2MkBeSzGy',
+  ),
+  'copperband-butterflyfish': polyFish(
+    'copperband-butterflyfish',
+    '/models/butterflyfish.glb',
+    'Butterfly Fish (representative)',
+    'https://poly.pizza/m/s2MkBeSzGy',
+  ),
+  'yellow-tang': polyFish(
+    'yellow-tang',
+    '/models/yellow-tang.glb',
+    'Yellow Tang',
+    'https://poly.pizza/m/CrDlkPLon0',
+  ),
+  'blue-tang': polyFish(
+    'blue-tang',
+    '/models/blue-tang.glb',
+    'Blue Tang',
+    'https://poly.pizza/m/TQaMo8GTJl',
+  ),
+  'pufferfish': polyFish(
+    'pufferfish',
+    '/models/pufferfish.glb',
+    'Puffer',
+    'https://poly.pizza/m/UKHtgpxTOk',
+  ),
+  'boxfish': polyFish(
+    'boxfish',
+    '/models/boxfish.glb',
+    'Cowfish (Boxfish representative)',
+    'https://poly.pizza/m/VMJluStc59',
+  ),
+  'blobfish': polyFish(
+    'blobfish',
+    '/models/blobfish.glb',
+    'Blobfish',
+    'https://poly.pizza/m/7Jh8vsARfN',
+  ),
+  'parrotfish': polyFish(
+    'parrotfish',
+    '/models/parrotfish.glb',
+    'Parrot Fish',
+    'https://poly.pizza/m/lj0WFfJkbb',
+  ),
+  'moorish-idol': polyFish(
+    'moorish-idol',
+    '/models/moorish-idol.glb',
+    'Moorish Idol',
+    'https://poly.pizza/m/M0UX3rVvNX',
+  ),
+  'humphead-wrasse': polyFish(
+    'humphead-wrasse',
+    '/models/humphead-wrasse.glb',
+    'Humphead',
+    'https://poly.pizza/m/iawvpwugzX',
   ),
   coral: {
     id: 'coral',

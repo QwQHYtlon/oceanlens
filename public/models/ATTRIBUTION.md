@@ -177,3 +177,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 肯氏龜 | `loggerhead-turtle.glb` | [Loggerhead turtle](https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1)（代表模型） | CC0 |
 
 > 小鬚鯨、草海龍、豆丁海馬、平背海龜、欖蠵龜、肯氏龜目前使用相近物種模型作為代表。
+
+## Low-poly ocean animals（第九批 12 個珊瑚礁魚類）
+
+來自 [Poly Pizza](https://poly.pizza/) 的 **Quaternius** CC0 低多邊形魚類模型。可直接下載，無需登入。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 小丑魚 | `clownfish.glb` | [Clownfish](https://poly.pizza/m/769fHo3eEB) | CC0 |
+| 獅子魚 | `lionfish.glb` | [Lionfish](https://poly.pizza/m/czsz9Baw86) | CC0 |
+| 蝶魚 | `butterflyfish.glb` | [Butterfly Fish](https://poly.pizza/m/s2MkBeSzGy) | CC0 |
+| 關刀魚 | `butterflyfish.glb` | [Butterfly Fish](https://poly.pizza/m/s2MkBeSzGy)（代表模型） | CC0 |
+| 黃三角倒吊 | `yellow-tang.glb` | [Yellow Tang](https://poly.pizza/m/CrDlkPLon0) | CC0 |
+| 藍倒吊 | `blue-tang.glb` | [Blue Tang](https://poly.pizza/m/TQaMo8GTJl) | CC0 |
+| 河豚 | `pufferfish.glb` | [Puffer](https://poly.pizza/m/UKHtgpxTOk) | CC0 |
+| 箱魨 | `boxfish.glb` | [Cowfish](https://poly.pizza/m/VMJluStc59)（代表模型） | CC0 |
+| 水滴魚 | `blobfish.glb` | [Blobfish](https://poly.pizza/m/7Jh8vsARfN) | CC0 |
+| 鸚哥魚 | `parrotfish.glb` | [Parrot Fish](https://poly.pizza/m/lj0WFfJkbb) | CC0 |
+| 摩里神仙魚 | `moorish-idol.glb` | [Moorish Idol](https://poly.pizza/m/M0UX3rVvNX) | CC0 |
+| 蘇眉魚 | `humphead-wrasse.glb` | [Humphead](https://poly.pizza/m/iawvpwugzX) | CC0 |
+
+> 關刀魚使用蝶魚模型、箱魨使用 Cowfish 模型作為代表；皆為 CC0，來源與代表關係已標示。
