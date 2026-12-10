@@ -201,7 +201,7 @@
 }
 
 .species__filter-options > .species__category--active {
-  background: linear-gradient(135deg, var(--color-ocean), #5ac8fa);
+  background: linear-gradient(135deg, #0071e3, var(--color-ocean));
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 8px 22px rgba(10, 132, 255, 0.24);
