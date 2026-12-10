@@ -8,6 +8,20 @@ import { getSpecies3DModel, species3DData } from '../src/data/species3D.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const CORAL_IDS = ['coral', 'red-coral', 'cold-water-coral', 'indian-ocean-coral'];
+const LOWPOLY_IDS = [
+  'whale',
+  'sperm-whale',
+  'orca',
+  'shark',
+  'whale-shark',
+  'manta-ray',
+  'turtle',
+  'jellyfish',
+  'anglerfish',
+  'colossal-squid',
+  'common-octopus',
+  'seahorse',
+];
 
 test('all four coral species point at dedicated GLB models', () => {
   for (const id of CORAL_IDS) {
@@ -26,15 +40,32 @@ test('all four coral species point at dedicated GLB models', () => {
   }
 });
 
-test('non-coral species still fall back to placeholder geometry', () => {
-  assert.equal(getSpecies3DModel('shark'), null);
+test('all 12 hero species point at dedicated CC0 low-poly GLBs', () => {
+  for (const id of LOWPOLY_IDS) {
+    const model = getSpecies3DModel(id);
+    assert.ok(model, `${id} should have a dedicated model`);
+    assert.equal(model.placeholder, false);
+    assert.equal(model.license, 'CC0 1.0');
+    assert.ok(model.modelName);
+    assert.ok(model.credit);
+    assert.ok(model.source.startsWith('https://3dassets.dev/'));
+
+    const file = path.join(root, 'public', model.model.replace(/^\//, ''));
+    assert.ok(fs.existsSync(file), `${id} GLB should exist at ${file}`);
+    assert.ok(fs.statSync(file).size > 10_000, `${id} GLB should not be empty`);
+  }
+});
+
+test('species without a dedicated asset still fall back to placeholder geometry', () => {
   assert.equal(getSpecies3DModel('fish'), null);
-  assert.equal(species3DData.shark.placeholder, true);
+  assert.equal(getSpecies3DModel('blue-ringed-octopus'), null);
+  assert.equal(species3DData.shark.placeholder, false);
 });
 
 test('coral model attribution files are shipped', () => {
   assert.ok(fs.existsSync(path.join(root, 'public', 'models', 'LICENSE-Dina3D.txt')));
   assert.ok(fs.existsSync(path.join(root, 'public', 'models', 'ATTRIBUTION.md')));
+  assert.ok(fs.existsSync(path.join(root, 'public', 'models', 'LICENSE-CC0.txt')));
 });
 
 test('all four coral AR entries point at the same dedicated GLBs', async () => {

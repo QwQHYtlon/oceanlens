@@ -27,18 +27,25 @@ const GltfModel = ({ url, scale = 1, rotation = [0, 0, 0] }) => {
   const { scene } = useGLTF(url);
   const cloned = useMemo(() => scene.clone(true), [scene]);
 
-  // The supplied models are already normalized, but recompute the offset so
-  // any future asset variant still sits centered on the floor.
-  const offset = useMemo(() => {
+  // Center every asset and normalize its longest side to 2 display units.
+  // Coral scans are already normalized (~2 units); low-poly pack assets use
+  // real-world metres and range from 0.3 m to 25 m.
+  const fit = useMemo(() => {
     const box = new Box3().setFromObject(cloned);
-    if (box.isEmpty()) return [0, 0, 0];
+    if (box.isEmpty()) return { offset: [0, 0, 0], normalize: 1 };
+
+    const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
-    return [-center.x, -box.min.y, -center.z];
+    const longest = Math.max(size.x, size.y, size.z);
+    return {
+      offset: [-center.x, -box.min.y, -center.z],
+      normalize: longest > 0 ? 2 / longest : 1,
+    };
   }, [cloned]);
 
   return (
-    <group scale={scale} rotation={rotation}>
-      <primitive object={cloned} position={offset} />
+    <group scale={scale * fit.normalize} rotation={rotation}>
+      <primitive object={cloned} position={fit.offset} />
     </group>
   );
 };

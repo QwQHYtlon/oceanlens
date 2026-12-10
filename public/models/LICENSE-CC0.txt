@@ -1,0 +1,7 @@
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+
+The low-poly ocean animal models listed in ATTRIBUTION.md are dedicated to the
+public domain under CC0 1.0 Universal. You may copy, modify, distribute and use
+them, including commercially, without attribution.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

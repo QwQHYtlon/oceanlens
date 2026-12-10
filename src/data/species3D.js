@@ -1,54 +1,109 @@
-// 3D Model Data Structure for Marine Creatures
-// TODO: Replace placeholder types with actual GLB/GLTF model paths
-// Future: Licensed 3D models from sources like Sketchfab, TurboSquid, etc.
+// 3D model configuration for the species detail viewer.
+// Coral entries use museum/scan GLBs. The 12 hero species below use the
+// CC0 low-poly ocean packs from 3dassets.dev.
+
+const LOWPOLY_CAMERA = {
+  position: [2.8, 1.0, 2.0],
+  target: [0, 0.65, 0],
+};
+
+const lowpoly = (id, model, modelName, source, type = 'fish') => ({
+  id,
+  type,
+  model,
+  modelName,
+  credit: '3D Assets',
+  license: 'CC0 1.0',
+  source,
+  scale: 1,
+  rotation: [0, 0, 0],
+  position: [0, 0, 0],
+  camera: LOWPOLY_CAMERA,
+  placeholder: false,
+});
 
 export const species3DData = {
-  anglerfish: {
-    id: 'anglerfish',
-    type: 'anglerfish',
-    model: '/models/anglerfish.glb', // TODO: Replace with actual model
-    scale: 1,
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    // TODO: Add actual model when licensed assets are acquired
-    placeholder: true
-  },
-  jellyfish: {
-    id: 'jellyfish',
-    type: 'jellyfish',
-    model: '/models/jellyfish.glb', // TODO: Replace with actual model
-    scale: 1,
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    placeholder: true
-  },
-  turtle: {
-    id: 'turtle',
-    type: 'turtle',
-    model: '/models/turtle.glb', // TODO: Replace with actual model
-    scale: 1,
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    placeholder: true
-  },
-  shark: {
-    id: 'shark',
-    type: 'shark',
-    model: '/models/shark.glb', // TODO: Replace with actual model
-    scale: 1,
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    placeholder: true
-  },
-  whale: {
-    id: 'whale',
-    type: 'whale',
-    model: '/models/whale.glb', // TODO: Replace with actual model
-    scale: 1,
-    rotation: [0, 0, 0],
-    position: [0, 0, 0],
-    placeholder: true
-  },
+  whale: lowpoly(
+    'whale',
+    '/models/whale.glb',
+    'Blue Whale',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-blue-whale-fe73dc4a',
+    'whale',
+  ),
+  'sperm-whale': lowpoly(
+    'sperm-whale',
+    '/models/sperm-whale.glb',
+    'Sperm Whale',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-sperm-whale-ba965812',
+    'whale',
+  ),
+  orca: lowpoly(
+    'orca',
+    '/models/orca.glb',
+    'Orca',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-orca-983c3514',
+    'whale',
+  ),
+  shark: lowpoly(
+    'shark',
+    '/models/shark.glb',
+    'Great White Shark',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-great-white-shark-3cb0a8f2',
+    'shark',
+  ),
+  'whale-shark': lowpoly(
+    'whale-shark',
+    '/models/whale-shark.glb',
+    'Whale Shark',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-whale-shark-4fb7587f',
+    'shark',
+  ),
+  'manta-ray': lowpoly(
+    'manta-ray',
+    '/models/manta-ray.glb',
+    'Manta Ray',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-manta-ray-fab4463c',
+  ),
+  turtle: lowpoly(
+    'turtle',
+    '/models/turtle.glb',
+    'Green Sea Turtle',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-green-sea-turtle-6b07ba8e',
+    'turtle',
+  ),
+  jellyfish: lowpoly(
+    'jellyfish',
+    '/models/jellyfish.glb',
+    'Moon Jellyfish',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-moon-jellyfish-cdc08d19',
+    'jellyfish',
+  ),
+  anglerfish: lowpoly(
+    'anglerfish',
+    '/models/anglerfish.glb',
+    'Anglerfish',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-anglerfish-b6ecb869',
+    'anglerfish',
+  ),
+  'colossal-squid': lowpoly(
+    'colossal-squid',
+    '/models/colossal-squid.glb',
+    'Giant Squid',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-giant-squid-54115d2b',
+  ),
+  'common-octopus': lowpoly(
+    'common-octopus',
+    '/models/common-octopus.glb',
+    'Common Octopus',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-common-octopus-eb5e58ed',
+  ),
+  seahorse: lowpoly(
+    'seahorse',
+    '/models/seahorse.glb',
+    'Big-belly Seahorse',
+    'https://3dassets.dev/assets/ocean-giants-kit-big-belly-seahorse-684786b9',
+  ),
+
   coral: {
     id: 'coral',
     type: 'coral',
@@ -61,7 +116,7 @@ export const species3DData = {
     rotation: [0, 0, 0],
     position: [0, 0, 0],
     camera: { position: [0, 0.9, 3.0], target: [0, 0.45, 0] },
-    placeholder: false
+    placeholder: false,
   },
   'red-coral': {
     id: 'red-coral',
@@ -76,7 +131,7 @@ export const species3DData = {
     rotation: [0, 0, 0],
     position: [0, 0, 0],
     camera: { position: [0, 1.3, 3.4], target: [0, 0.9, 0] },
-    placeholder: false
+    placeholder: false,
   },
   'cold-water-coral': {
     id: 'cold-water-coral',
@@ -91,7 +146,7 @@ export const species3DData = {
     rotation: [0, 0, 0],
     position: [0, 0, 0],
     camera: { position: [0, 1.4, 3.5], target: [0, 1.0, 0] },
-    placeholder: false
+    placeholder: false,
   },
   'indian-ocean-coral': {
     id: 'indian-ocean-coral',
@@ -105,8 +160,8 @@ export const species3DData = {
     rotation: [0, 0, 0],
     position: [0, 0, 0],
     camera: { position: [0, 1.0, 3.1], target: [0, 0.5, 0] },
-    placeholder: false
-  }
+    placeholder: false,
+  },
 };
 
 // Return a real GLB configuration only when the species has a dedicated asset.
