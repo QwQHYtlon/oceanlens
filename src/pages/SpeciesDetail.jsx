@@ -1,7 +1,7 @@
-import { useState, lazy, Suspense } from 'react';
-import { useParams } from 'react-router-dom';
+import { useMemo, useState, lazy, Suspense } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Ruler, Utensils, Shield, Smartphone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Box, Ruler, Utensils, Shield, Smartphone } from 'lucide-react';
 import Card from '../components/Card/Card';
 import Button from '../components/Button/Button';
 import Loading3D from '../components/3d/Loading3D';
@@ -11,7 +11,7 @@ import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData } from '../data/speciesData';
 import { getOceanLabels } from '../data/oceanTags';
-import { getCreatureTypeForSpecies } from '../data/species3D';
+import { getCreatureTypeForSpecies, getSpecies3DModel } from '../data/species3D';
 import { getARModelData } from '../data/arModels';
 import './SpeciesDetail.css';
 
@@ -24,6 +24,19 @@ const SpeciesDetail = () => {
   const species = speciesData.find((item) => item.id === id);
   const [showAR, setShowAR] = useState(false);
   const hasARModel = species ? Boolean(getARModelData(species.id)) : false;
+  const modelConfig = species ? getSpecies3DModel(species.id) : null;
+  const modeledSpecies = useMemo(
+    () => speciesData.filter((item) => getSpecies3DModel(item.id)),
+    [],
+  );
+  const modelIndex = species
+    ? modeledSpecies.findIndex((item) => item.id === species.id)
+    : -1;
+  const previousModel = modelIndex > 0 ? modeledSpecies[modelIndex - 1] : null;
+  const nextModel =
+    modelIndex >= 0 && modeledSpecies.length > 1
+      ? modeledSpecies[(modelIndex + 1) % modeledSpecies.length]
+      : null;
   useDocumentTitle(species ? species.name : '找不到海洋生物');
 
   if (!species) {
@@ -106,6 +119,48 @@ const SpeciesDetail = () => {
                   <Smartphone size={18} aria-hidden="true" />
                   {hasARModel ? 'AR 探索' : 'AR 示意'}
                 </Button>
+              </div>
+
+              <div className={`species-detail__model-nav ${modelConfig ? '' : 'species-detail__model-nav--placeholder'}`}>
+                {modelConfig ? (
+                  <>
+                    <Button
+                      to={`/species/${previousModel?.id}`}
+                      variant="secondary"
+                      size="small"
+                      className="species-detail__model-nav-button"
+                      disabled={!previousModel}
+                      aria-label={previousModel ? `上一個 3D 模型：${previousModel.name}` : '上一個 3D 模型'}
+                    >
+                      <ArrowLeft size={14} aria-hidden="true" />
+                      <span>{previousModel?.name ?? '上一個'}</span>
+                    </Button>
+                    <Link to="/3d-models" className="species-detail__model-nav-center">
+                      <Box size={15} aria-hidden="true" />
+                      <span>3D 圖鑑</span>
+                      <small>{modelIndex + 1} / {modeledSpecies.length}</small>
+                    </Link>
+                    <Button
+                      to={`/species/${nextModel?.id}`}
+                      variant="secondary"
+                      size="small"
+                      className="species-detail__model-nav-button"
+                      aria-label={nextModel ? `下一個 3D 模型：${nextModel.name}` : '下一個 3D 模型'}
+                    >
+                      <span>{nextModel?.name ?? '下一個'}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <span className="species-detail__model-nav-note">此物種尚未接入專屬 3D 模型</span>
+                    <Link to="/3d-models" className="species-detail__model-nav-center">
+                      <Box size={15} aria-hidden="true" />
+                      <span>瀏覽 3D 圖鑑</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </>
+                )}
               </div>
 
               <Card variant="glass" className="species-detail__card">

@@ -283,3 +283,85 @@
     padding: var(--spacing-lg);
   }
 }
+
+.species-detail__model-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: -0.2rem 0 var(--spacing-lg);
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.species-detail__model-nav-button {
+  max-width: 40%;
+  min-width: 0;
+}
+
+.species-detail__model-nav-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-detail__model-nav-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.species-detail__model-nav-center svg {
+  color: var(--color-ocean-light);
+}
+
+.species-detail__model-nav-center small {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.species-detail__model-nav-center:hover {
+  color: var(--color-accent);
+}
+
+.species-detail__model-nav--placeholder {
+  justify-content: space-between;
+}
+
+.species-detail__model-nav-note {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .species-detail__model-nav {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .species-detail__model-nav-center {
+    order: -1;
+    width: 100%;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .species-detail__model-nav-button {
+    flex: 1;
+    max-width: none;
+  }
+
+  .species-detail__model-nav--placeholder .species-detail__model-nav-note {
+    flex: 1;
+  }
+}
