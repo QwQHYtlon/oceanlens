@@ -80,3 +80,15 @@ test('all four coral AR entries point at the same dedicated GLBs', async () => {
     assert.ok(getARModelInfo(id));
   }
 });
+
+test('all 12 hero species have dedicated AR GLBs too', async () => {
+  const { getARModelData } = await import('../src/data/arModels.js');
+  for (const id of LOWPOLY_IDS) {
+    const data = getARModelData(id);
+    assert.ok(data, `${id} should have AR data`);
+    assert.equal(data.placeholder, false);
+    assert.ok(data.modelPath.includes(`${id}.glb`));
+    const file = path.join(root, 'public', data.modelPath.replace(/^\//, ''));
+    assert.ok(fs.existsSync(file), `${id} AR GLB should exist at ${file}`);
+  }
+});

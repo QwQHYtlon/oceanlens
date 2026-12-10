@@ -12,7 +12,7 @@
 - **生態系統模擬** - 即時模擬環境變化對海洋生態的影響
 - **AI 科普助手** - DeepSeek 驅動的海洋限定問答（含 Vercel Serverless 代理與無金鑰示範模式）
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 12 個 CC0 低多邊形明星物種
-- **WebAR 探索體驗** - 手機 AR 海洋生物觀察；四種珊瑚已接入專用 GLB（Phase 3 完成）
+- **WebAR 探索體驗** - 手機 AR 海洋生物觀察；4 個珊瑚 + 12 個低多邊形明星物種已接入專用 GLB（Phase 3 完成）
 
 ## 技術堆疊
 
@@ -191,7 +191,7 @@ npx vercel dev
 - 模型與授權明細：[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md)
 - Dina3D 模型：MIT，保留 `public/models/LICENSE-Dina3D.txt`
 - Smithsonian 模型：CC0
-- AR：同一個 GLB 由 `MindARController` 透過 GLTFLoader 載入；四種珊瑚以外的 AR 物種仍使用 placeholder
+- AR：4 個珊瑚 + 12 個低多邊形明星物種都由 `MindARController` 透過 GLTFLoader 載入；其他 AR 物種仍使用 placeholder
 
 ## 低多邊形明星物種模型
 
@@ -203,7 +203,7 @@ npx vercel dev
 - 模型採公尺單位、+Y 向上；檢視器會自動置中、對齊地面並正規化為 2 個展示單位
 - 來源與授權：[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md)
 - 12 個模型皆為 CC0 1.0，無須署名（仍保留來源紀錄）
-- 這批模型只接入 3D 檢視器，AR 後續再接
+- 這批模型同時接入 3D 檢視器與 AR；AR 載入時會自動正規化為 2 個展示單位
 
 ## HTTPS 部署注意事項
 
@@ -340,7 +340,7 @@ npm run dev
 - ✅ 步驟式載入訊息（初始化/相機/Marker/模型）
 - ✅ 增強錯誤處理（7 種錯誤類型）
 - ✅ 真實 QR Code 生成（qrcode.react）
-- ✅ AR 模型資料結構（四種珊瑚使用專用 GLB，其餘為 placeholder）
+- ✅ AR 模型資料結構（4 個珊瑚 + 12 個低多邊形 GLB，其餘為 placeholder）
 - ✅ 完整 AR 模型資料結構
 - ✅ Lazy loading 3D/AR 元件
 - ✅ HTTPS 部署說明文件
@@ -500,7 +500,7 @@ npm run dev
 ## 目前限制
 
 - **3D 模型**：4 個珊瑚使用真實掃描 GLB；藍鯨、抹香鯨、虎鯨、大白鯊、鯨鯊、蝠鱝、海龜、水母、鮟鱇魚、大王酸漿魷、普通章魚、海馬使用 3D Assets 的 CC0 低多邊形 GLB。其餘物種仍使用 placeholder。
-- **AR 模型**：目前只有 4 個珊瑚接入 GLB；12 個低多邊形明星物種的 AR 模型待後續接入。
+- **AR 模型**：4 個珊瑚 + 12 個低多邊形明星物種皆接入 GLB；其餘物種仍使用 placeholder。
 - **WebAR**：MindAR 流程、錯誤處理與桌面 QR fallback 已完成，但仍需在 iOS/Android 實機與 HTTPS 環境驗證相機與 marker 追蹤。
 - **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
 - **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。

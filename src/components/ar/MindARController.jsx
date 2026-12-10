@@ -135,7 +135,10 @@ const MindARController = ({
             const model = gltf.scene;
             const box = new window.THREE.Box3().setFromObject(model);
             const center = box.getCenter(new window.THREE.Vector3());
-            const scale = arModel.scale ?? 0.7;
+            const size = box.getSize(new window.THREE.Vector3());
+            const longest = Math.max(size.x, size.y, size.z);
+            const normalize = longest > 0 ? 2 / longest : 1;
+            const scale = (arModel.scale ?? 0.7) * normalize;
 
             model.scale.setScalar(scale);
             model.position.set(
