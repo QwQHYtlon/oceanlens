@@ -342,3 +342,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 髯海豹 | `grey-seal.glb` | 3D Assets CC0 |
 
 > 這批沒有新增獨立 GLB，全部以相近物種模型代表；來源連結可參考前幾批的 attribution 條目。
+
+## Low-poly ocean animals（第十八批 12 個代表性物種）
+
+這批全部使用既有模型，為 12 個既有物種補上相近物種代表。
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 海月水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 巨型魷魚 | `colossal-squid.glb` | 3D Assets CC0 |
+| 海兔 | `nudibranch.glb` | 3D Assets CC0 |
+| 聖誕樹管蟲 | `feather-duster-worm.glb` | 3D Assets CC0 |
+| 深海等足類 | `giant-isopod.glb` | 3D Assets CC0 |
+| 太平洋巨型章魚 | `common-octopus.glb` | 3D Assets CC0 |
+| 華麗墨魚 | `common-cuttlefish.glb` | Poly by Google CC-BY 3.0 |
+| 海牛 | `dugong.glb` | 3D Assets CC0 |
+| 北海獅 | `california-sea-lion.glb` | 3D Assets CC0 |
+| 海狗 | `harbor-seal.glb` | 3D Assets CC0 |
+| 躄魚 | `anglerfish.glb` | 3D Assets CC0 |
+| 旗魚 | `marlin.glb` | 3D Assets CC0 |
+
+> 海月水母與巨型魷魚使用同物種模型；其餘為相近物種代表，詳情頁會標示。
