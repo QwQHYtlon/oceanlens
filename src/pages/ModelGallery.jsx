@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Box, Sparkles } from 'lucide-react';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { Box, Search, Sparkles, X } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle/SectionTitle';
 import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Button from '../components/Button/Button';
@@ -13,7 +13,10 @@ const PAGE_SIZE = 24;
 const ModelGallery = () => {
   useDocumentTitle('3D 模型圖鑑');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const deferredSearch = useDeferredValue(searchTerm);
+  const normalizedQuery = deferredSearch.trim().toLowerCase();
 
   const modeledSpecies = useMemo(
     () => speciesData.filter((species) => getSpecies3DModel(species.id)),
@@ -30,10 +33,17 @@ const ModelGallery = () => {
 
   const filtered = useMemo(
     () =>
-      selectedCategory === 'all'
-        ? modeledSpecies
-        : modeledSpecies.filter((species) => species.category === selectedCategory),
-    [modeledSpecies, selectedCategory],
+      modeledSpecies.filter((species) => {
+        const matchesCategory =
+          selectedCategory === 'all' || species.category === selectedCategory;
+        const matchesQuery =
+          !normalizedQuery ||
+          `${species.name} ${species.englishName} ${species.category} ${species.habitat}`
+            .toLowerCase()
+            .includes(normalizedQuery);
+        return matchesCategory && matchesQuery;
+      }),
+    [modeledSpecies, normalizedQuery, selectedCategory],
   );
 
   const visible = filtered.slice(0, visibleCount);
@@ -41,6 +51,16 @@ const ModelGallery = () => {
 
   const selectCategory = (category) => {
     setSelectedCategory(category);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const clearSearch = () => {
+    setSearchTerm('');
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -64,6 +84,28 @@ const ModelGallery = () => {
             <Sparkles size={16} aria-hidden="true" />
             4 個真實珊瑚掃描 + {modeledSpecies.length - 4} 個 CC0 低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
           </p>
+        </div>
+
+        <div className="models-page__search">
+          <Search className="models-page__search-icon" size={20} aria-hidden="true" />
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={handleSearchChange}
+            placeholder="搜尋模型名稱、英文名、分類或棲息地…"
+            className="models-page__search-input"
+            aria-label="搜尋 3D 模型"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              className="models-page__search-clear"
+              onClick={clearSearch}
+              aria-label="清除模型搜尋"
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <div className="models-page__filters" role="group" aria-label="依分類篩選 3D 模型">
@@ -98,11 +140,29 @@ const ModelGallery = () => {
           <span className="models-page__meta-note">所有模型皆可在詳情頁以 3D 或 AR 開啟</span>
         </div>
 
-        <div className="models-page__grid">
-          {visible.map((species) => (
-            <SpeciesCard key={species.id} species={species} />
-          ))}
-        </div>
+        {filtered.length > 0 ? (
+          <div className="models-page__grid">
+            {visible.map((species) => (
+              <SpeciesCard key={species.id} species={species} />
+            ))}
+          </div>
+        ) : (
+          <div className="models-page__empty">
+            <Search size={40} aria-hidden="true" />
+            <h3>找不到符合條件的 3D 模型</h3>
+            <p>試試其他關鍵字，或切換分類。</p>
+            <Button
+              variant="secondary"
+              size="small"
+              onClick={() => {
+                clearSearch();
+                selectCategory('all');
+              }}
+            >
+              清除搜尋與分類
+            </Button>
+          </div>
+        )}
 
         {remaining > 0 && (
           <div className="models-page__footer">
