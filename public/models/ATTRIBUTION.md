@@ -363,3 +363,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 旗魚 | `marlin.glb` | 3D Assets CC0 |
 
 > 海月水母與巨型魷魚使用同物種模型；其餘為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第十九批 12 個代表性物種）
+
+這批使用既有模型，為 12 個既有物種補上相近物種代表。
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 鮃魚 | `flatfish.glb` | Quaternius CC0 |
+| 鰨魚 | `flatfish.glb` | Quaternius CC0 |
+| 鰈魚 | `flatfish.glb` | Quaternius CC0 |
+| 鰩魚 | `stingray.glb` | 3D Assets CC0 |
+| 吉他魟 | `stingray.glb` | 3D Assets CC0 |
+| 管口魚 | `seahorse.glb` | 3D Assets CC0 |
+| 䲗魚 | `mandarin-fish.glb` | Quaternius CC0 |
+| 單棘魨 | `boxfish.glb` | Quaternius CC0 |
+| 沙丁魚 | `mackerel.glb` | Quaternius CC0 |
+| 鯷魚 | `mackerel.glb` | Quaternius CC0 |
+| 鯡魚 | `mackerel.glb` | Quaternius CC0 |
+| 象牙鷗 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+
+> 全部為相近物種代表，詳情頁會標示。

@@ -27,7 +27,7 @@ const POLY_CAMERA = {
   target: [0, 0.65, 0],
 };
 
-const polyFish = (id, model, modelName, source) => ({
+const polyFish = (id, model, modelName, source, camera = POLY_CAMERA) => ({
   id,
   type: 'fish',
   model,
@@ -38,7 +38,7 @@ const polyFish = (id, model, modelName, source) => ({
   scale: 1,
   rotation: [0, 0, 0],
   position: [0, 0, 0],
-  camera: POLY_CAMERA,
+  camera,
   placeholder: false,
 });
 
@@ -1303,6 +1303,81 @@ export const species3DData = {
     'Common Cuttlefish (Flamboyant Cuttlefish representative)',
     'https://poly.pizza/m/9LEHkOtRl-q',
     { position: [2.2, 0.9, 0.2], target: [0, 0.65, 0] },
+  ),
+  'flounder': polyFish(
+    'flounder',
+    '/models/flatfish.glb',
+    'Flatfish (Flounder representative)',
+    'https://poly.pizza/m/X5EjEA6fMF',
+  ),
+  'sole': polyFish(
+    'sole',
+    '/models/flatfish.glb',
+    'Flatfish (Sole representative)',
+    'https://poly.pizza/m/X5EjEA6fMF',
+  ),
+  'plaice': polyFish(
+    'plaice',
+    '/models/flatfish.glb',
+    'Flatfish (Plaice representative)',
+    'https://poly.pizza/m/X5EjEA6fMF',
+  ),
+  'dragonet': polyFish(
+    'dragonet',
+    '/models/mandarin-fish.glb',
+    'Mandarin Fish (Dragonet representative)',
+    'https://poly.pizza/m/h6M5zlF5Yx',
+  ),
+  'filefish': polyFish(
+    'filefish',
+    '/models/boxfish.glb',
+    'Cowfish (Filefish representative)',
+    'https://poly.pizza/m/VMJluStc59',
+  ),
+  'sardine': polyFish(
+    'sardine',
+    '/models/mackerel.glb',
+    'Fish Mackerel (Sardine representative)',
+    'https://poly.pizza/m/uassUTYYae',
+    { position: [3.0, 0.9, 0.2], target: [0, 0.65, 0] },
+  ),
+  'anchovy': polyFish(
+    'anchovy',
+    '/models/mackerel.glb',
+    'Fish Mackerel (Anchovy representative)',
+    'https://poly.pizza/m/uassUTYYae',
+    { position: [3.0, 0.9, 0.2], target: [0, 0.65, 0] },
+  ),
+  'herring': polyFish(
+    'herring',
+    '/models/mackerel.glb',
+    'Fish Mackerel (Herring representative)',
+    'https://poly.pizza/m/uassUTYYae',
+    { position: [3.0, 0.9, 0.2], target: [0, 0.65, 0] },
+  ),
+  'skate': lowpoly(
+    'skate',
+    '/models/stingray.glb',
+    'Southern Stingray (Skate representative)',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-southern-stingray-a3bd4c7a',
+  ),
+  'guitarfish': lowpoly(
+    'guitarfish',
+    '/models/stingray.glb',
+    'Southern Stingray (Guitarfish representative)',
+    'https://3dassets.dev/assets/open-ocean-and-deep-sea-life-southern-stingray-a3bd4c7a',
+  ),
+  'pipefish': lowpoly(
+    'pipefish',
+    '/models/seahorse.glb',
+    'Big-belly Seahorse (Pipefish representative)',
+    'https://3dassets.dev/assets/ocean-giants-kit-big-belly-seahorse-684786b9',
+  ),
+  'ivory-gull': polyByGoogle(
+    'ivory-gull',
+    '/models/seagull.glb',
+    'Seagull (Ivory Gull representative)',
+    'https://poly.pizza/m/0WRzrtCIIRp',
   ),
   coral: {
     id: 'coral',
