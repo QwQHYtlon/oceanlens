@@ -302,3 +302,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 魚鷹 | `osprey.glb` | [Osprey](https://poly.pizza/m/fBqPJ_8L3H5) | CC-BY 3.0 |
 
 > 這些是海岸與河口鳥類，並非完全生活在海中；已標示為鳥類分類。
+
+## Low-poly ocean animals（第十六批 12 個珊瑚與代表性物種）
+
+新增 6 個珊瑚物種（3D Assets CC0），並為 6 個既有物種補上相近物種模型。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 麋角珊瑚 | `elkhorn-coral.glb` | [Elkhorn coral](https://3dassets.dev/assets/underwater-reef-worlds-elkhorn-coral-07088e0e) | CC0 |
+| 柱珊瑚 | `pillar-coral.glb` | [Pillar coral](https://3dassets.dev/assets/underwater-reef-worlds-pillar-coral-1c54bd62) | CC0 |
+| 指珊瑚 | `finger-coral.glb` | [Finger coral](https://3dassets.dev/assets/underwater-reef-worlds-finger-coral-a34c7485) | CC0 |
+| 萵苣珊瑚 | `lettuce-coral.glb` | [Lettuce coral](https://3dassets.dev/assets/underwater-reef-worlds-lettuce-coral-8df6754a) | CC0 |
+| 火珊瑚 | `fire-coral.glb` | [Fire coral](https://3dassets.dev/assets/underwater-reef-worlds-fire-coral-4fced0c1) | CC0 |
+| 海鞭 | `sea-whip.glb` | [Sea whip](https://3dassets.dev/assets/underwater-reef-worlds-sea-whips-63895a70) | CC0 |
+| 真海豚 | `spinner-dolphin.glb` | [Spinner dolphin](https://3dassets.dev/assets/ocean-giants-kit-spinner-dolphin-c9600d6b)（代表模型） | CC0 |
+| 條紋海豚 | `spinner-dolphin.glb` | [Spinner dolphin](https://3dassets.dev/assets/ocean-giants-kit-spinner-dolphin-c9600d6b)（代表模型） | CC0 |
+| 中華白海豚 | `bottlenose-dolphin.glb` | [Bottlenose dolphin](https://3dassets.dev/assets/ocean-giants-kit-bottlenose-dolphin-7c58b8e8)（代表模型） | CC0 |
+| 環斑海豹 | `harbor-seal.glb` | [Harbour seal](https://3dassets.dev/assets/ocean-giants-kit-harbour-seal-7ee4abc0)（代表模型） | CC0 |
+| 塞鯨 | `fin-whale.glb` | [Fin whale](https://3dassets.dev/assets/ocean-giants-kit-fin-whale-80318f37)（代表模型） | CC0 |
+| 布氏鯨 | `fin-whale.glb` | [Fin whale](https://3dassets.dev/assets/ocean-giants-kit-fin-whale-80318f37)（代表模型） | CC0 |
+
+> 後六個物種使用相近物種模型代表；詳情頁與本表皆已標示。
