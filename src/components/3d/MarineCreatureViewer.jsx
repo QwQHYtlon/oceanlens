@@ -108,9 +108,9 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
       <div className="creature-viewer__header">
         <div>
           <h3 className="creature-viewer__title">3D 模型</h3>
-          {modelConfig && (
-            <p className="creature-viewer__model">{modelConfig.modelName}</p>
-          )}
+          <p className="creature-viewer__model">
+            {modelConfig ? modelConfig.modelName : '示意模型'}
+          </p>
         </div>
         <button
           type="button"
@@ -139,7 +139,7 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
 
       <div className="creature-viewer__hints">
         <p className="creature-viewer__hint">💡 拖曳以旋轉 • 滾輪以縮放</p>
-        {modelConfig && (
+        {modelConfig ? (
           <p className="creature-viewer__credit">
             3D 模型：{modelConfig.modelName} · {modelConfig.credit} ·{' '}
             {modelConfig.license}
@@ -151,6 +151,10 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
                 </a>
               </>
             )}
+          </p>
+        ) : (
+          <p className="creature-viewer__credit creature-viewer__credit--placeholder">
+            此物種尚未接入專屬 3D 模型，目前以通用模型示意。
           </p>
         )}
       </div>

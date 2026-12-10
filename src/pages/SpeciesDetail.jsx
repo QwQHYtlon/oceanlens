@@ -12,6 +12,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData } from '../data/speciesData';
 import { getOceanLabels } from '../data/oceanTags';
 import { getCreatureTypeForSpecies } from '../data/species3D';
+import { getARModelData } from '../data/arModels';
 import './SpeciesDetail.css';
 
 // Lazy load heavy 3D and AR bundles only when a detail page needs them.
@@ -22,6 +23,7 @@ const SpeciesDetail = () => {
   const { id } = useParams();
   const species = speciesData.find((item) => item.id === id);
   const [showAR, setShowAR] = useState(false);
+  const hasARModel = species ? Boolean(getARModelData(species.id)) : false;
   useDocumentTitle(species ? species.name : '找不到海洋生物');
 
   if (!species) {
@@ -93,10 +95,16 @@ const SpeciesDetail = () => {
                   size="medium"
                   onClick={() => setShowAR(true)}
                   className="species-detail__ar-button"
-                  aria-label="開啟 AR 探索"
+                  aria-label={hasARModel ? '開啟 AR 探索' : '開啟 AR 示意模型'}
+                  title={
+                    hasARModel
+                      ? '以 AR 查看此物種的專屬模型'
+                      : '此物種尚無專屬 AR 模型，將以通用模型示意'
+                  }
+                  data-has-ar={hasARModel ? 'true' : 'false'}
                 >
                   <Smartphone size={18} aria-hidden="true" />
-                  AR 探索
+                  {hasARModel ? 'AR 探索' : 'AR 示意'}
                 </Button>
               </div>
 
