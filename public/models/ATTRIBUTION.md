@@ -238,3 +238,20 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 港灣鼠海豚 | `harbor-porpoise.glb` | [harbour porpoise](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-harbour-porpoise-52f8c317) | CC0 |
 | 斑點潟湖水母 | `spotted-lagoon-jellyfish.glb` | [spotted lagoon jellyfish](https://3dassets.dev/assets/ocean-giants-kit-spotted-lagoon-jellyfish-ce22e3fc) | CC0 |
 | 豎琴海豹 | `harp-seal.glb` | [harp seal](https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-harp-seal-4c19a3da) | CC0 |
+
+## Low-poly ocean animals（第十二批 10 個物種）
+
+新增 5 個物種：阿德利企鵝、巴布亞企鵝、線紋海馬、黑獅子魚、斑馬小丑魚；並為鹹水鱷、海鬣蜥、岩龍蝦、黃鰭金槍魚、黑皮旗魚補上模型。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 阿德利企鵝 | `adelie-penguin.glb` | [adelie penguin](https://3dassets.dev/assets/ocean-giants-kit-adelie-penguin-118fdb45) | CC0 |
+| 巴布亞企鵝 | `gentoo-penguin.glb` | [gentoo penguin](https://3dassets.dev/assets/ocean-giants-kit-gentoo-penguin-ae489c9e) | CC0 |
+| 線紋海馬 | `lined-seahorse.glb` | [lined seahorse](https://3dassets.dev/assets/ocean-giants-kit-lined-seahorse-aae9f9e7) | CC0 |
+| 黑獅子魚 | `black-lionfish.glb` | [Black Lion Fish](https://poly.pizza/m/4k2s68UrSg) | CC0 |
+| 斑馬小丑魚 | `zebra-clownfish.glb` | [Zebra Clown Fish](https://poly.pizza/m/6jO6q4uCdh) | CC0 |
+| 鹹水鱷 | `saltwater-crocodile.glb` | [saltwater crocodile](https://3dassets.dev/assets/birds-and-reptiles-hd-saltwater-crocodile-672e171d) | CC0 |
+| 海鬣蜥 | `marine-iguana.glb` | [green iguana](https://3dassets.dev/assets/birds-and-reptiles-hd-green-iguana-ff5bc357)（代表模型） | CC0 |
+| 岩龍蝦 | `spiny-lobster.glb` | [spiny lobster](https://3dassets.dev/assets/underwater-reef-worlds-spiny-lobster-d5baa94c)（代表模型） | CC0 |
+| 黃鰭金槍魚 | `bluefin-tuna.glb` | [bluefin tuna](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-bluefin-tuna-bccc7e93)（代表模型） | CC0 |
+| 黑皮旗魚 | `marlin.glb` | [blue marlin](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-blue-marlin-89ff265c)（代表模型） | CC0 |
