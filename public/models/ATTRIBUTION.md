@@ -42,3 +42,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 海馬 | `seahorse.glb` | [big belly seahorse](https://3dassets.dev/assets/ocean-giants-kit-big-belly-seahorse-684786b9) | CC0 |
 
 > 大王酸漿魷目前使用同屬頭足類的 giant squid 模型作為低多邊形代表；其餘 11 個模型皆為對應物種。
+
+## Low-poly ocean animals（第二批 12 個物種）
+
+同樣來自 3D Assets 的 CC0 海洋動物 pack，第二批補齊海洋哺乳類、企鵝、礁鯊與赤蠵龜。
+
+| 網站物種 | 檔案 | 原始模型 | 授權 |
+|---|---|---|---|
+| 座頭鯨 | `humpback-whale.glb` | [humpback whale](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-humpback-whale-16525751) | CC0 |
+| 白鯨 | `beluga-whale.glb` | [beluga whale](https://3dassets.dev/assets/ocean-giants-kit-beluga-whale-5e58750f) | CC0 |
+| 獨角鯨 | `narwhal.glb` | [narwhal](https://3dassets.dev/assets/ocean-giants-kit-narwhal-c38c4037) | CC0 |
+| 瓶鼻海豚 | `bottlenose-dolphin.glb` | [bottlenose dolphin](https://3dassets.dev/assets/ocean-giants-kit-bottlenose-dolphin-7c58b8e8) | CC0 |
+| 加州海獅 | `california-sea-lion.glb` | [california sea lion](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-california-sea-lion-58ed43ba) | CC0 |
+| 港海豹 | `harbor-seal.glb` | [harbour seal](https://3dassets.dev/assets/ocean-giants-kit-harbour-seal-7ee4abc0) | CC0 |
+| 海獺 | `sea-otter.glb` | [sea otter floating](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-sea-otter-floating-27352205) | CC0 |
+| 儒艮 | `dugong.glb` | [dugong](https://3dassets.dev/assets/open-ocean-and-deep-sea-life-dugong-1866fb5e) | CC0 |
+| 皇帝企鵝 | `emperor-penguin.glb` | [emperor penguin](https://3dassets.dev/assets/ocean-giants-kit-emperor-penguin-9aef6ed3) | CC0 |
+| 灰礁鯊 | `grey-reef-shark.glb` | [grey reef shark](https://3dassets.dev/assets/ocean-giants-kit-grey-reef-shark-852affb2) | CC0 |
+| 黑尾礁鯊 | `blacktip-reef-shark.glb` | [blacktip reef shark](https://3dassets.dev/assets/ocean-giants-kit-blacktip-reef-shark-8d095121) | CC0 |
+| 赤蠵龜 | `loggerhead-turtle.glb` | [loggerhead turtle](https://3dassets.dev/assets/ocean-giants-kit-loggerhead-turtle-3bc323f1) | CC0 |
