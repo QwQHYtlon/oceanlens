@@ -559,3 +559,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 冰藻 | `sea-lettuce.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十九批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 大西洋鱈魚 | `mackerel.glb` | Quaternius CC0 |
+| 北極鱈 | `mackerel.glb` | Quaternius CC0 |
+| 鮣魚 | `mackerel.glb` | Quaternius CC0 |
+| 虱目魚 | `mackerel.glb` | Quaternius CC0 |
+| 雀鯛 | `cardinalfish.glb` | Quaternius CC0 |
+| 黃尾藍雀鯛 | `cardinalfish.glb` | Quaternius CC0 |
+| 三點白 | `cardinalfish.glb` | Quaternius CC0 |
+| 海雀 | `gentoo-penguin.glb` | 3D Assets CC0 |
+| 厚嘴海鴉 | `gentoo-penguin.glb` | 3D Assets CC0 |
+| 藍腳鰹鳥 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 紅腳鰹鳥 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 軍艦鳥 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+
+> 全部為相近物種代表，詳情頁會標示。
