@@ -597,3 +597,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 長嘴鷹魚 | `grouper.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第三十一批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 腔棘魚 | `grouper.glb` | 3D Assets CC0 |
+| 鱘魚 | `mackerel.glb` | Quaternius CC0 |
+| 牙齒魚 | `anglerfish.glb` | 3D Assets CC0 |
+| 管眼魚 | `mackerel.glb` | Quaternius CC0 |
+| 斧頭魚 | `mackerel.glb` | Quaternius CC0 |
+| 深海龍魚 | `anglerfish.glb` | 3D Assets CC0 |
+| 橈足類 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 端足類 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 藤壺 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 鵝頸藤壺 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 苔蘚蟲 | `staghorn-coral.glb` | 3D Assets CC0 |
+| 有孔蟲 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+
+> 全部為相近物種代表，詳情頁會標示。
