@@ -426,3 +426,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 北極海葵 | `sea-anemone.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十二批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 太平洋海刺水母 | `lions-mane-jellyfish.glb` | 3D Assets CC0 |
+| 燈塔水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 蛋黃水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 箱水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 雀尾螳螂蝦 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 手槍蝦 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 沙錢 | `sea-urchin.glb` | 3D Assets CC0 |
+| 北極海參 | `sea-cucumber.glb` | 3D Assets CC0 |
+| 盲鰻 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 藍龍 | `nudibranch.glb` | 3D Assets CC0 |
+| 美洲鱟 | `blue-crab.glb` | Poly by Google CC-BY 3.0 |
+| 椰子蟹 | `blue-crab.glb` | Poly by Google CC-BY 3.0 |
+
+> 全部為相近物種代表，詳情頁會標示。
