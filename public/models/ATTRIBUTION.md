@@ -464,3 +464,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 小藍企鵝 | `gentoo-penguin.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十四批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 蛤蜊 | `clam.glb` | Poly by Google CC-BY 3.0 |
+| 扇貝 | `clam.glb` | Poly by Google CC-BY 3.0 |
+| 牡蠣 | `clam.glb` | Poly by Google CC-BY 3.0 |
+| 海螺 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 鮑魚 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 船蛸 | `nautilus.glb` | Poly by Google CC-BY 3.0 |
+| 磷蝦 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 極地磷蝦 | `shrimp.glb` | Poly by Google CC-BY 3.0 |
+| 櫛水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 倒立水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 海百合 | `brittle-star.glb` | 3D Assets CC0 |
+| 海蘋果 | `sea-cucumber.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
