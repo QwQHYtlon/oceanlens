@@ -405,3 +405,24 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 招潮蟹 | `blue-crab.glb` | Poly by Google CC-BY 3.0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十一批 12 個代表性物種）
+
+這批使用既有模型，為 12 個既有物種補上相近物種代表。
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 長鰭鮪 | `bluefin-tuna.glb` | 3D Assets CC0 |
+| 大目鮪 | `bluefin-tuna.glb` | 3D Assets CC0 |
+| 印度洋金槍魚 | `bluefin-tuna.glb` | 3D Assets CC0 |
+| 鰹魚 | `mackerel.glb` | Quaternius CC0 |
+| 竹筴魚 | `mackerel.glb` | Quaternius CC0 |
+| 蛇鰻 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 電鰩 | `stingray.glb` | 3D Assets CC0 |
+| 冠海豹 | `grey-seal.glb` | 3D Assets CC0 |
+| 偽虎鯨 | `pilot-whale.glb` | 3D Assets CC0 |
+| 江豚 | `harbor-porpoise.glb` | 3D Assets CC0 |
+| 北極海星 | `starfish.glb` | 3D Assets CC0 |
+| 北極海葵 | `sea-anemone.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
