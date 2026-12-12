@@ -578,3 +578,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 軍艦鳥 | `seagull.glb` | Poly by Google CC-BY 3.0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第三十批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 大黃魚 | `grouper.glb` | 3D Assets CC0 |
+| 小黃魚 | `grouper.glb` | 3D Assets CC0 |
+| 鼠尾魚 | `mackerel.glb` | Quaternius CC0 |
+| 黑鯛 | `grouper.glb` | 3D Assets CC0 |
+| 銀鯧 | `tang.glb` | Quaternius CC0 |
+| 山羊魚 | `cardinalfish.glb` | Quaternius CC0 |
+| 火鳥魚 | `cardinalfish.glb` | Quaternius CC0 |
+| 鰕虎魚 | `cardinalfish.glb` | Quaternius CC0 |
+| 蝦虎魚 | `cardinalfish.glb` | Quaternius CC0 |
+| 霓虹蝦虎魚 | `cardinalfish.glb` | Quaternius CC0 |
+| 鷹魚 | `grouper.glb` | 3D Assets CC0 |
+| 長嘴鷹魚 | `grouper.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
