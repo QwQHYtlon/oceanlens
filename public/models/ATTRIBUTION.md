@@ -445,3 +445,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 椰子蟹 | `blue-crab.glb` | Poly by Google CC-BY 3.0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十三批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 公牛鯊 | `shark.glb` | 3D Assets CC0 |
+| 豹鯊 | `tiger-shark.glb` | 3D Assets CC0 |
+| 長尾鯊 | `mako-shark.glb` | 3D Assets CC0 |
+| 斑竹鯊 | `nurse-shark.glb` | 3D Assets CC0 |
+| 天使鯊 | `nurse-shark.glb` | 3D Assets CC0 |
+| 海鱺 | `dolphinfish.glb` | 3D Assets CC0 |
+| 青甘 | `dolphinfish.glb` | 3D Assets CC0 |
+| 皇后神仙魚 | `butterflyfish.glb` | Quaternius CC0 |
+| 裂唇魚 | `humphead-wrasse.glb` | Quaternius CC0 |
+| 小抹香鯨 | `sperm-whale.glb` | 3D Assets CC0 |
+| 瓜頭鯨 | `pilot-whale.glb` | 3D Assets CC0 |
+| 小藍企鵝 | `gentoo-penguin.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
