@@ -483,3 +483,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 海蘋果 | `sea-cucumber.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十五批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 皇帶魚 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 燈籠魚 | `mackerel.glb` | Quaternius CC0 |
+| 玻璃海綿 | `barrel-sponge.glb` | 3D Assets CC0 |
+| 小飛象章魚 | `common-octopus.glb` | 3D Assets CC0 |
+| 電鰻 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 帶魚 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 紅甘 | `dolphinfish.glb` | 3D Assets CC0 |
+| 秋刀魚 | `mackerel.glb` | Quaternius CC0 |
+| 六條紋隆頭魚 | `humphead-wrasse.glb` | Quaternius CC0 |
+| 藍環神仙魚 | `butterflyfish.glb` | Quaternius CC0 |
+| 小虎鯨 | `pilot-whale.glb` | 3D Assets CC0 |
+| 格陵蘭鯊 | `basking-shark.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
