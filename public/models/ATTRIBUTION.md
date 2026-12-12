@@ -521,3 +521,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 亞馬遜河豚 | `bottlenose-dolphin.glb` | 3D Assets CC0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十七批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 隆頭魚 | `humphead-wrasse.glb` | Quaternius CC0 |
+| 法國神仙魚 | `butterflyfish.glb` | Quaternius CC0 |
+| 火焰神仙魚 | `butterflyfish.glb` | Quaternius CC0 |
+| 海豬 | `sea-cucumber.glb` | 3D Assets CC0 |
+| 笠螺 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 鱗角腹足海螺 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 跳岩企鵝 | `gentoo-penguin.glb` | 3D Assets CC0 |
+| 信天翁 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 鸕鶿 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 鋸鰩 | `stingray.glb` | 3D Assets CC0 |
+| 石狗公 | `grouper.glb` | 3D Assets CC0 |
+| 海蛇 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+
+> 全部為相近物種代表，詳情頁會標示。
