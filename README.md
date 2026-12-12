@@ -11,12 +11,12 @@
 - **海洋生物資料庫** - 356 種海洋生物的搜尋／分類／大洋分布／深度分層／排序與詳細介紹（含 3D 模型檢視器）
 - **生態系統模擬** - 即時模擬環境變化對海洋生態的影響
 - **AI 科普助手** - DeepSeek 驅動的海洋限定問答（含 Vercel Serverless 代理與無金鑰示範模式）
-- **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 304 個 CC0 / CC-BY 低多邊形物種
+- **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 316 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」
 - **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類篩選與載入更多
 - **模型導覽** - 物種詳情頁可跳到上一個／下一個 3D 模型，或返回 3D 圖鑑
 - **模型狀態標示** - 無專屬 GLB 的物種顯示「示意模型」，AR 按鈕標示「AR 示意」，避免把通用模型誤認為真實物種模型
-- **WebAR 探索體驗** - 手機 AR 海洋生物觀察；4 個珊瑚 + 304 個低多邊形物種已接入專用 GLB（Phase 3 完成）
+- **WebAR 探索體驗** - 手機 AR 海洋生物觀察；4 個珊瑚 + 316 個低多邊形物種已接入專用 GLB（Phase 3 完成）
 
 ## 技術堆疊
 
@@ -195,11 +195,11 @@ npx vercel dev
 - 模型與授權明細：[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md)
 - Dina3D 模型：MIT，保留 `public/models/LICENSE-Dina3D.txt`
 - Smithsonian 模型：CC0
-- AR：4 個珊瑚 + 304 個低多邊形物種都由 `MindARController` 透過 GLTFLoader 載入；其他 AR 物種仍使用 placeholder
+- AR：4 個珊瑚 + 316 個低多邊形物種都由 `MindARController` 透過 GLTFLoader 載入；其他 AR 物種仍使用 placeholder
 
 ## 低多邊形明星物種模型
 
-除了 4 個珊瑚掃描模型，以下 304 個物種已接入 3D Assets 與 Poly Pizza 的 CC0 / CC-BY 低多邊形 GLB：
+除了 4 個珊瑚掃描模型，以下 316 個物種已接入 3D Assets 與 Poly Pizza 的 CC0 / CC-BY 低多邊形 GLB：
 
 第一批：藍鯨、抹香鯨、虎鯨、大白鯊、鯨鯊、蝠鱝、海龜、水母、深海鮟鱇魚、大王酸漿魷（以 giant squid 代表）、普通章魚、海馬。
 
@@ -255,10 +255,12 @@ npx vercel dev
 
 第二十七批：隆頭魚、法國神仙魚、火焰神仙魚、海豬、笠螺、鱗角腹足海螺、跳岩企鵝、信天翁、鸕鶿、鋸鰩、石狗公、海蛇（使用相近物種代表）。
 
+第二十八批：帝王鮭、大西洋鮭、漂泊信天翁、黃腹海蛇、青環海蛇、水螅、管水母、樽海鞘、火體蟲、印度洋軟體動物、紫菜、冰藻（使用相近物種代表）。
+
 - 全部使用 `/models/*.glb`
 - 模型採公尺單位、+Y 向上；檢視器會自動置中、對齊地面並正規化為 2 個展示單位
 - 來源與授權：[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md)
-- 304 個模型以 CC0 為主；Poly by Google 的第十三至二十七批部分模型為 CC-BY 3.0，需保留署名。來源與授權詳見 `public/models/ATTRIBUTION.md`。
+- 316 個模型以 CC0 為主；Poly by Google 的第十三至二十八批部分模型為 CC-BY 3.0，需保留署名。來源與授權詳見 `public/models/ATTRIBUTION.md`。
 - 這批模型同時接入 3D 檢視器與 AR；AR 載入時會自動正規化為 2 個展示單位
 
 ## HTTPS 部署注意事項
@@ -374,7 +376,7 @@ npm run dev
 - ✅ Three.js 3D 海洋場景
 - ✅ 深度環境動態變化（0m-6000m）
 - ✅ 3D 粒子效果與氣泡動畫
-- ✅ 3D 生物模型檢視器（4 個珊瑚掃描 + 304 個低多邊形 GLB，其餘為 placeholder）
+- ✅ 3D 生物模型檢視器（4 個珊瑚掃描 + 316 個低多邊形 GLB，其餘為 placeholder）
 - ✅ Placeholder 海洋生物（使用幾何體）
 - ⏳ TODO: 其餘珊瑚與海洋生物替換為授權 GLB/GLTF 模型
 
@@ -396,7 +398,7 @@ npm run dev
 - ✅ 步驟式載入訊息（初始化/相機/Marker/模型）
 - ✅ 增強錯誤處理（7 種錯誤類型）
 - ✅ 真實 QR Code 生成（qrcode.react）
-- ✅ AR 模型資料結構（4 個珊瑚 + 304 個低多邊形 GLB，其餘為 placeholder）
+- ✅ AR 模型資料結構（4 個珊瑚 + 316 個低多邊形 GLB，其餘為 placeholder）
 - ✅ 完整 AR 模型資料結構
 - ✅ Lazy loading 3D/AR 元件
 - ✅ HTTPS 部署說明文件
@@ -523,7 +525,7 @@ npm run dev
 - `src/components/ar/ARInstructions.css` - AR 說明樣式
 - `public/ar/oceanlens-marker.png` - AR Marker placeholder
 - `public/ar/README.md` - Marker 使用說明
-- `public/models/` - 珊瑚與 304 個低多邊形 GLB、授權與 `ATTRIBUTION.md`
+- `public/models/` - 珊瑚與 316 個低多邊形 GLB、授權與 `ATTRIBUTION.md`
 
 ### 修改檔案
 - `src/components/ar/ARScene.jsx` - 整合新元件與資料結構
@@ -556,7 +558,7 @@ npm run dev
 ## 目前限制
 
 - **3D 模型**：4 個珊瑚使用真實掃描 GLB；藍鯨、抹香鯨、虎鯨、大白鯊、鯨鯊、蝠鱝、海龜、水母、鮟鱇魚、大王酸漿魷、普通章魚、海馬使用 3D Assets 的 CC0 低多邊形 GLB。其餘物種仍使用 placeholder。
-- **AR 模型**：4 個珊瑚 + 304 個低多邊形物種皆接入 GLB；其餘物種仍使用 placeholder。
+- **AR 模型**：4 個珊瑚 + 316 個低多邊形物種皆接入 GLB；其餘物種仍使用 placeholder。
 - **WebAR**：MindAR 流程、錯誤處理與桌面 QR fallback 已完成，但仍需在 iOS/Android 實機與 HTTPS 環境驗證相機與 marker 追蹤。
 - **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
 - **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。

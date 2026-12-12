@@ -540,3 +540,22 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 海蛇 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
 
 > 全部為相近物種代表，詳情頁會標示。
+
+## Low-poly ocean animals（第二十八批 12 個代表性物種）
+
+| 網站物種 | 使用模型 | 授權 |
+|---|---|---|
+| 帝王鮭 | `mackerel.glb` | Quaternius CC0 |
+| 大西洋鮭 | `mackerel.glb` | Quaternius CC0 |
+| 漂泊信天翁 | `seagull.glb` | Poly by Google CC-BY 3.0 |
+| 黃腹海蛇 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 青環海蛇 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
+| 水螅 | `sea-anemone.glb` | 3D Assets CC0 |
+| 管水母 | `jellyfish.glb` | 3D Assets CC0 |
+| 樽海鞘 | `jellyfish.glb` | 3D Assets CC0 |
+| 火體蟲 | `jellyfish.glb` | 3D Assets CC0 |
+| 印度洋軟體動物 | `seashell.glb` | Poly by Google CC-BY 3.0 |
+| 紫菜 | `sea-lettuce.glb` | 3D Assets CC0 |
+| 冰藻 | `sea-lettuce.glb` | 3D Assets CC0 |
+
+> 全部為相近物種代表，詳情頁會標示。
