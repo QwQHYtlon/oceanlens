@@ -20,6 +20,10 @@ test('AR uses plane projection without image targets', () => {
   assert.match(controller, /requestHitTestSource/);
   assert.match(controller, /getUserMedia/);
   assert.match(controller, /USDZExporter/);
+  assert.match(controller, /loadEightWallEngine/);
+  assert.match(controller, /XR8\.Threejs\.xrScene/);
+  assert.match(controller, /XR8\.XrController/);
+  assert.match(read('src/lib/eightWall.js'), /@8thwall\/engine-binary/);
   assert.match(controller, /updateMatrixWorld/);
   const exporter = read('src/lib/USDZExporter.js');
   assert.match(exporter, /Preliminary_AnchoringAPI/);

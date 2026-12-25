@@ -39,8 +39,15 @@
 - **React Three Drei** - Three.js 輔助工具
 
 ### WebAR
-- **WebXR Hit Test + AR Quick Look** - 世界鎖定平面投影 AR；Android Chrome 使用 WebXR，iPhone Safari 使用原生 Quick Look（需 HTTPS 與相機權限）
-- **getUserMedia** - 無世界追蹤裝置的相機平面預覽 fallback
+- **8th Wall Distributed Engine Binary** - 跨平台 SLAM 世界追蹤（iOS Safari / Android Chrome），以 CDN 載入，無需 App Key；需 HTTPS 與相機權限
+- **WebXR Hit Test / AR Quick Look / getUserMedia** - 8th Wall 無法使用時的備援平面投影
+
+
+### 8th Wall 引擎
+
+- 來源：[8th Wall Distributed Engine Binary](https://8thwall.org/docs/engine/overview)（`@8thwall/engine-binary`，Niantic Spatial，binary-only license）
+- 動態從 `https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js` 載入，無需 App Key
+- 用途：iOS Safari 與 Android Chrome 的 6DoF 世界追蹤（SLAM）
 
 ## 專案結構
 
@@ -390,7 +397,7 @@ npm run dev
 - ⏳ TODO: 其餘珊瑚與海洋生物替換為授權 GLB/GLTF 模型
 
 ### Phase 3: WebAR ✅ 已完成
-- ✅ 平面投影 WebAR 整合（WebXR Hit Test + 相機平面 fallback）
+- ✅ 跨平台世界鎖定 AR（8th Wall SLAM；WebXR / AR Quick Look / 相機平面備援）
 - ✅ 相機權限請求處理
 - ✅ AR 場景與模型載入
 - ✅ AR 控制器 UI 元件（尚未接入 AR 場景）
@@ -495,7 +502,7 @@ npm run dev
 ### 修改檔案
 - `src/pages/SpeciesDetail.jsx` - 整合 AR 按鈕與場景
 - `src/pages/SpeciesDetail.css` - 新增 AR 按鈕樣式
-- `package.json` - 無影像追蹤套件依賴；AR 使用 Three.js WebXR / 相機平面投影
+- `package.json` - 8th Wall 引擎由 CDN 動態載入；無影像追蹤套件依賴
 
 ### 新增套件
 - `qrcode.react` - QR Code 生成
@@ -525,9 +532,10 @@ npm run dev
 
 ### 平面投影 AR 流程
 
-- **WebXR 裝置**（例如支援 WebXR 的 Android Chrome）：使用 `immersive-ar` + `hit-test` 偵測真實平面，第一次命中平面時模型自動投影到該處，並把模型、平台光環、陰影與水下粒子綁定在同一個 anchor；之後手機鏡頭前後左右移動，模型會留在世界空間中的平面位置。點擊平面可重新定位。
-- **iPhone / iPad Safari**：請使用一般（非私密瀏覽）分頁；在瀏覽器用 `USDZExporter` 將 GLB 製作為 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。USDZ 使用 `Preliminary_AnchoringAPI` 在 document root 指定水平平面錨點，開啟後對準平面，等 ARKit 偵測到平面後輕點螢幕放置；模型由 ARKit 鎖定在該平面，轉動或移動手機時位置不會跟著畫面走。
-- **其他沒有世界追蹤的瀏覽器**：使用後置相機作為背景的「相機平面預覽」fallback，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。
+- **主要路徑：8th Wall SLAM（Android Chrome 與 iPhone Safari 都可以用）**：動態載入 8th Wall Distributed Engine Binary，使用 6DoF 世界追蹤。畫面中央的準星對準地面平面，約 1.2 秒後模型自動放到該平面；模型、光環、陰影與海洋雪粒子都綁在同一個 anchor，之後手機前後左右移動，模型會留在世界空間中的原位置。點擊地面可重新定位。引擎第一次使用會從 CDN 下載，需等待數秒。
+- **備援 WebXR**（支援的 Android Chrome）：8th Wall 無法使用時，使用 `immersive-ar` + `hit-test` 偵測平面並建立世界 anchor。
+- **備援 iPhone AR Quick Look**（Safari 且 8th Wall 無法使用時）：請使用一般（非私密瀏覽）分頁；以 `USDZExporter` 產生 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。
+- **最後備援：相機平面預覽**（沒有世界追蹤的瀏覽器）：使用後置相機作為背景，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。
 - 模型載入後會依包圍盒置中、底部對齊平面；AR 場景加入水面光環、模型陰影與海洋雪粒子來模擬水下環境。
 - 原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。
 
@@ -537,7 +545,8 @@ npm run dev
 - `src/components/ar/MarineARModel.jsx` - 非珊瑚 AR 物種的 placeholder 擴充元件
 - `src/components/ar/ARInstructions.jsx` - AR 使用說明
 - `src/components/ar/ARInstructions.css` - AR 說明樣式
-- `src/components/ar/PlaneARController.jsx` - WebXR 平面偵測與相機平面投影控制器
+- `src/components/ar/PlaneARController.jsx` - 8th Wall SLAM 世界追蹤控制器（含 WebXR / Quick Look / 相機備援）
+- `src/lib/eightWall.js` - 8th Wall 引擎動態載入器
 - `src/components/ar/PlaneARController.css` - 平面投影樣式
 - `public/models/` - 珊瑚與 352 個低多邊形 GLB、授權與 `ATTRIBUTION.md`
 
@@ -573,7 +582,7 @@ npm run dev
 
 - **3D 模型**：4 個珊瑚使用真實掃描 GLB，其餘 352 個物種使用 CC0 / CC-BY 低多邊形 GLB；部分物種為相近物種代表，詳情頁會標示。
 - **AR 模型**：356 種全部都有 AR 模型資料與專屬 GLB；採代表模型者已在詳情頁標示。
-- **WebAR**：已改為世界鎖定平面投影（Android Chrome 的 WebXR Hit Test；iPhone Safari 的 AR Quick Look）；其他沒有世界追蹤的瀏覽器使用清楚標示的相機平面預覽。不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。
+- **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。
 - **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
 - **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。
 - **AR 控制器元件**：ARControls / ARPermission 尚未接入實際 AR 場景。

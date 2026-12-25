@@ -38,7 +38,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">觀看海洋生物</h3>
               <p className="ar-instructions__step-desc">
-                模型會投影到平面。iPhone AR Quick Look 偵測到平面後，輕點螢幕放置。
+                模型會自動投影到平面；找到平面後點一下螢幕，即可重新定位。
               </p>
             </div>
           </div>

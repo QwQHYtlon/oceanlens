@@ -127,7 +127,7 @@ const ARScene = ({ speciesId, onClose }) => {
 
       {isDebug && (
         <div className="ar-scene__debug">
-          <div>AR Engine: Plane projection</div>
+          <div>AR Engine: 8th Wall SLAM + fallbacks</div>
           <div>Camera: {arReady ? 'READY' : 'INITIALIZING'}</div>
           <div>Plane: {isTracking ? 'PLACED' : 'SCANNING'}</div>
           <div>Model: {arModel && !arModel.placeholder ? 'GLB' : 'PLACEHOLDER'}</div>

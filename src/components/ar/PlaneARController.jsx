@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { USDZExporter } from '../../lib/USDZExporter';
+import { loadEightWallEngine } from '../../lib/eightWall';
 import { getARModelData } from '../../data/arModels';
 import './PlaneARController.css';
 
@@ -713,6 +714,245 @@ const startQuickLook = async ({
   return cleanup;
 };
 
+/* -------------------------------------------------------------------------- */
+/*  Cross-platform path: 8th Wall distributed engine binary (SLAM).           */
+/*  Works in both iOS Safari and Android Chrome without image targets.         */
+/* -------------------------------------------------------------------------- */
+const startEightWall = async ({
+  container,
+  arModel,
+  isCancelled,
+  callbacksRef,
+  registerCleanup,
+  setLoadingStep,
+  setEngine,
+}) => {
+  setLoadingStep('正在載入 8th Wall 世界追蹤引擎…');
+
+  let XR8;
+  try {
+    XR8 = await loadEightWallEngine();
+  } catch (error) {
+    console.warn('[OceanLens AR] 8th Wall engine unavailable:', error);
+    return null;
+  }
+  if (isCancelled()) return null;
+
+  setLoadingStep('正在載入海洋生物…');
+  const model = await loadCreature(arModel);
+  if (isCancelled()) return null;
+
+  if (!window.THREE) window.THREE = {};
+  Object.assign(window.THREE, THREE);
+  window.THREE.GLTFLoader = GLTFLoader;
+
+  setEngine('eightwall');
+  setLoadingStep('正在啟動 8th Wall 相機與世界追蹤…');
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'plane-ar__canvas';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  canvas.style.width = '100%';
+  canvas.style.height = '100%';
+  container.appendChild(canvas);
+
+  let cleaned = false;
+  let camera = null;
+  let anchor = null;
+  let reticle = null;
+  let marineSnow = null;
+  let placed = false;
+  let startedAt = 0;
+  let tapHandler = null;
+  let raycaster = null;
+  let groundPlane = null;
+  const hitPoint = new THREE.Vector3();
+  let readySettled = false;
+  let resolveReady;
+  let rejectReady;
+
+  const ready = new Promise((resolve, reject) => {
+    resolveReady = (value) => {
+      if (readySettled) return;
+      readySettled = true;
+      resolve(value);
+    };
+    rejectReady = (error) => {
+      if (readySettled) return;
+      readySettled = true;
+      reject(error);
+    };
+  });
+
+  const getGroundPoint = (ndcX, ndcY) => {
+    if (!camera || !raycaster) return null;
+    raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+    const point = raycaster.ray.intersectPlane(groundPlane, hitPoint);
+    if (!point || point.distanceTo(camera.position) > 12) return null;
+    return point;
+  };
+
+  const placeAt = (point) => {
+    if (!anchor || !point) return;
+    anchor.position.set(point.x, 0.002, point.z);
+    anchor.visible = true;
+    if (reticle) reticle.visible = false;
+    if (!placed) {
+      placed = true;
+      callbacksRef.current.onAnchorFound?.();
+    }
+  };
+
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    if (tapHandler) canvas.removeEventListener('pointerdown', tapHandler);
+    try {
+      XR8.clearCameraPipelineModules?.();
+    } catch {
+      // The engine may already be stopped after a camera failure.
+    }
+    Promise.resolve(XR8.stop()).catch(() => {});
+    canvas.remove();
+    rejectReady(new Error('AR 已取消。'));
+  };
+  registerCleanup(cleanup);
+
+  const placementModule = {
+    name: 'oceanlens-slam-placement',
+
+    onCameraStatusChange: ({ status, reason } = {}) => {
+      if (status !== 'failed') return;
+      const error = new Error(`8th Wall 相機無法啟動（${reason || 'UNSPECIFIED'}）。`);
+      error.cameraReason = reason;
+      rejectReady(error);
+      cleanup();
+    },
+
+    onStart: () => {
+      try {
+        const xr = XR8.Threejs.xrScene();
+        camera = xr.camera;
+        const { scene, renderer } = xr;
+
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+        addStageLights(scene);
+
+        camera.position.set(0, 1.5, 0);
+        XR8.XrController.updateCameraProjectionMatrix({
+          origin: camera.position,
+          facing: camera.quaternion,
+        });
+
+        anchor = new THREE.Group();
+        anchor.visible = false;
+        // The shared GLB normalization targets a 2-unit longest side. Half of
+        // that looks comfortable on a phone screen while staying world-locked.
+        anchor.scale.setScalar(0.5);
+        scene.add(anchor);
+        anchor.add(createAnchorSeabed());
+        marineSnow = createMarineSnow();
+        anchor.add(marineSnow);
+        anchor.add(model);
+
+        reticle = new THREE.Mesh(
+          new THREE.RingGeometry(0.13, 0.18, 40).rotateX(-Math.PI / 2),
+          new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.95,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          }),
+        );
+        reticle.visible = false;
+        scene.add(reticle);
+
+        raycaster = new THREE.Raycaster();
+        groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+        tapHandler = (event) => {
+          const touch = event.changedTouches?.[0] || event;
+          const bounds = canvas.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          const ndcX = ((touch.clientX - bounds.left) / bounds.width) * 2 - 1;
+          const ndcY = -((touch.clientY - bounds.top) / bounds.height) * 2 + 1;
+          const point = getGroundPoint(ndcX, ndcY);
+          if (point) placeAt(point);
+        };
+        canvas.addEventListener('pointerdown', tapHandler, { passive: true });
+
+        startedAt = performance.now();
+        resolveReady();
+        callbacksRef.current.onReady?.();
+      } catch (error) {
+        rejectReady(error);
+        cleanup();
+      }
+    },
+
+    onUpdate: () => {
+      if (!camera || !raycaster || !anchor) return;
+      marineSnow.rotation.y = performance.now() * 0.00004;
+
+      const point = getGroundPoint(0, 0);
+      if (!point) {
+        reticle.visible = false;
+        return;
+      }
+
+      reticle.position.set(point.x, 0.004, point.z);
+      reticle.visible = !placed;
+
+      // Once the world map is available, place the animal automatically on
+      // the first usable horizontal-plane point. Tapping the floor can
+      // reposition it; the placed group stays in world space.
+      if (
+        !placed &&
+        performance.now() - startedAt > 1200 &&
+        point.distanceTo(camera.position) < 6
+      ) {
+        placeAt(point);
+      }
+    },
+  };
+
+  try {
+    XR8.XrController.configure({
+      disableWorldTracking: false,
+      enableLighting: true,
+      scale: 'responsive',
+    });
+    XR8.clearCameraPipelineModules?.();
+    XR8.addCameraPipelineModules([
+      XR8.GlTextureRenderer.pipelineModule(),
+      XR8.Threejs.pipelineModule(),
+      XR8.XrController.pipelineModule(),
+      placementModule,
+    ]);
+    XR8.run({ canvas });
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
+
+  try {
+    await ready;
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
+  if (isCancelled()) {
+    cleanup();
+    return null;
+  }
+
+  return cleanup;
+};
+
 const PlaneARController = ({
   speciesId,
   domOverlayRootRef,
@@ -823,7 +1063,7 @@ const PlaneARController = ({
       const common = {
         container: containerRef.current,
         arModel,
-        isCancelled: () => cancelled,
+        isCancelled: () => cancelled || failed,
         callbacksRef,
         registerCleanup: (fn) => {
           cleanupRef.current = fn;
@@ -833,15 +1073,24 @@ const PlaneARController = ({
         setQuickLook,
       };
 
-      let cleanup = await startWebXR({
-        ...common,
-        domOverlayRoot,
-      }).catch((error) => {
-        if (error?.cause?.name === 'NotAllowedError') throw error;
-        if (error?.message.includes('相機權限')) throw error;
-        console.warn('[OceanLens AR] WebXR unavailable, using camera plane:', error);
-        return null;
-      });
+      let cleanup = null;
+      try {
+        cleanup = await startEightWall(common);
+      } catch (error) {
+        console.warn('[OceanLens AR] 8th Wall unavailable, trying fallbacks:', error);
+      }
+
+      if (!cleanup && !cancelled) {
+        cleanup = await startWebXR({
+          ...common,
+          domOverlayRoot,
+        }).catch((error) => {
+          if (error?.cause?.name === 'NotAllowedError') throw error;
+          if (error?.message.includes('相機權限')) throw error;
+          console.warn('[OceanLens AR] WebXR unavailable, using camera plane:', error);
+          return null;
+        });
+      }
 
       if (!cleanup && !cancelled && isAppleMobileSafari()) {
         try {
@@ -911,8 +1160,9 @@ const PlaneARController = ({
       )}
       {isLoaded && isTracking && (
         <div className="plane-ar__status" role="status">
-          <p>{engine === 'webxr' ? '✓ 已鎖定平面' : '相機平面預覽'}</p>
+          <p>{engine === 'camera' ? '相機平面預覽' : '✓ 已鎖定平面'}</p>
           {engine === 'webxr' && <span>移動手機時模型會留在原處</span>}
+          {engine === 'eightwall' && <span>6DoF 世界追蹤 · 點地面可重新定位</span>}
           {engine === 'camera' && <span>此瀏覽器不支援世界追蹤</span>}
           {engine === 'camera' && <span>拖曳旋轉 · 雙指縮放</span>}
         </div>
