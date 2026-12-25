@@ -181,3 +181,12 @@
   font-size: 0.75rem !important;
   color: #94a3b8 !important;
 }
+
+
+.plane-ar__quicklook-tap {
+  color: #f8fafc !important;
+}
+
+.plane-ar__quicklook strong {
+  color: #fff;
+}

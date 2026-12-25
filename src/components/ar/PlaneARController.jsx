@@ -922,8 +922,13 @@ const PlaneARController = ({
           <p className="plane-ar__quicklook-kicker">iPhone 原生 AR</p>
           <h3>世界定位已就緒</h3>
           <p>
-            點擊下方按鈕後，將鏡頭對準地面或桌面。AR Quick Look 會自動把生物
-            定位到偵測到的第一個平面。
+            點擊「在 AR 中查看」後，將鏡頭慢慢對準地面或桌面，等 ARKit 偵測到平面。
+          </p>
+          <p className="plane-ar__quicklook-tap">
+            <strong>看到平面後，輕點螢幕一下</strong>把生物放下。
+          </p>
+          <p>
+            如果模型只是半透明浮在畫面中央，表示尚未放置；輕點螢幕即可。
           </p>
           <a
             rel="ar"

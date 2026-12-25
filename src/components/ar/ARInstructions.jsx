@@ -38,7 +38,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">觀看海洋生物</h3>
               <p className="ar-instructions__step-desc">
-                模型會直接投影到平面上，不需要圖片或 QR Code
+                模型會直接投影到平面上，不需要圖片或 QR Code；iPhone 的 AR Quick Look 請在偵測到平面後輕點螢幕放置
               </p>
             </div>
           </div>
