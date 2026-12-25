@@ -28,7 +28,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">對準地面或桌面</h3>
               <p className="ar-instructions__step-desc">
-                鏡頭稍微朝下，對準平坦的地面或桌面
+                鏡頭稍微朝下，對準有紋理的地面
               </p>
             </div>
           </div>

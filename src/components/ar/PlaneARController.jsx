@@ -1155,7 +1155,7 @@ const PlaneARController = ({
 
       {isLoaded && !isTracking && !quickLook && (
         <div className="plane-ar__instruction" role="status">
-          <p>請將鏡頭對準地面或桌面</p>
+          <p>{engine === 'eightwall' ? '請將鏡頭朝下，對準有紋理的地面' : '請將鏡頭對準地面或桌面'}</p>
         </div>
       )}
       {isLoaded && isTracking && (
