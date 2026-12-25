@@ -20,6 +20,7 @@ import {
 import ChatMessage from '../components/ChatMessage/ChatMessage';
 import OceanAiMark from '../components/OceanAiMark/OceanAiMark';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import { createChatMessageId, useChatHistory } from '../hooks/useChatHistory';
 import { aiService } from '../services/aiService';
 import { speciesData } from '../data/speciesData';
 import { getSpecies3DModel } from '../data/species3D';
@@ -219,48 +220,12 @@ const TypingIndicator = () => (
   </div>
 );
 
-const CHAT_STORAGE_KEY = 'oceanlens.ai.chat.v1';
-const MAX_STORED_CHAT_MESSAGES = 40;
-
-const loadStoredChatMessages = () => {
-  if (typeof window === 'undefined') return [];
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter(
-        (message) =>
-          message &&
-          typeof message.text === 'string' &&
-          typeof message.isUser === 'boolean' &&
-          Number.isFinite(Number(message.id)),
-      )
-      .map((message) => ({
-        id: Number(message.id),
-        text: message.text,
-        isUser: message.isUser,
-        timestamp: Number.isFinite(Number(message.timestamp))
-          ? Number(message.timestamp)
-          : Date.now(),
-        isDemo: Boolean(message.isDemo),
-        isGuardrail: Boolean(message.isGuardrail),
-        isError: Boolean(message.isError),
-      }))
-      .slice(-MAX_STORED_CHAT_MESSAGES);
-  } catch {
-    return [];
-  }
-};
-
 const AI = () => {
   useDocumentTitle('AI 海洋科普助手');
   const [searchParams] = useSearchParams();
   const messagesRef = useRef(null);
   const inputRef = useRef(null);
-  const [messages, setMessages] = useState(loadStoredChatMessages);
-  const nextIdRef = useRef(
-    messages.reduce((highest, message) => Math.max(highest, Number(message.id) || 0), 0) + 1,
-  );
+  const [messages, setMessages] = useChatHistory();
   const [input, setInput] = useState(() => (searchParams.get('q') || '').slice(0, 300));
   const [isLoading, setIsLoading] = useState(false);
   const [apiStatus, setApiStatus] = useState({
@@ -288,7 +253,7 @@ const AI = () => {
           : '正在確認 AI 服務';
 
   const createMessage = (text, isUser, extra = {}) => ({
-    id: nextIdRef.current++,
+    id: createChatMessageId(),
     text,
     isUser,
     timestamp: Date.now(),
@@ -309,21 +274,6 @@ const AI = () => {
       active = false;
     };
   }, []);
-
-  useEffect(() => {
-    try {
-      if (messages.length === 0) {
-        window.localStorage.removeItem(CHAT_STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(
-          CHAT_STORAGE_KEY,
-          JSON.stringify(messages.slice(-MAX_STORED_CHAT_MESSAGES)),
-        );
-      }
-    } catch {
-      // Storage is optional; chat still works for this session.
-    }
-  }, [messages]);
 
   useEffect(() => {
     const container = messagesRef.current;
@@ -399,11 +349,6 @@ const AI = () => {
 
   const handleClear = () => {
     setMessages([]);
-    try {
-      window.localStorage.removeItem(CHAT_STORAGE_KEY);
-    } catch {
-      // Ignore storage failures in private browsing.
-    }
     setInput('');
     inputRef.current?.focus();
   };

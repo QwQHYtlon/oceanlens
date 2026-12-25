@@ -9,15 +9,16 @@
 - **全新沉浸式首頁** - 全螢幕海洋影像、右側 3D 座頭鯨、海洋統計、四大核心功能、精選物種與平台理念介紹
 - **Premium Deep Ocean 設計系統** - Inter / Noto Sans TC、深海藍黑背景、青藍強調色、玻璃表面與一致的互動層級
 - **互動式海洋深度探索** - 探索不同深度的海洋環境與生物（含 3D 場景）
-- **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹；可用愛心收藏物種，並以「我的收藏」篩選（儲存在本機瀏覽器）
+- **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹；可用愛心收藏物種，並以「我的收藏」篩選；登入後可同步到其他裝置（未登入時儲存在本機瀏覽器）
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；頁面下方提供相關物種
 - **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；所有數據明確標示為模擬推演，不是真實監測
-- **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄儲存在本機，可用「清除對話」刪除
+- **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
 - **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類篩選與載入更多
 - **模型導覽** - 物種詳情頁可跳到上一個／下一個 3D 模型，或返回 3D 圖鑑
 - **模型狀態標示** - 無專屬 GLB 的物種顯示「示意模型」；AR 入口依裝置支援度顯示「AR 體驗 · 開發中」或 WebXR／Quick Look 狀態，不會在未取得世界追蹤時回報鎖定狀態
+- **Supabase 帳號與雲端同步** - `/account` 提供 Email／密碼註冊、登入與登出；收藏與 AI 對話跨裝置同步，並以 Row Level Security 保護每位使用者自己的資料。未登入時仍使用本機模式。
 - **WebAR 探索體驗** - `/ar` AR 入口可選擇 6 種展示生物、預覽 3D 模型並開啟 AR；物種詳情頁提供「進入 AR 體驗」入口與明確的開發狀態。4 個珊瑚 + 352 個低多邊形物種已接入專用 GLB
 
 ## 技術堆疊
@@ -43,6 +44,9 @@
 ### WebAR
 - **8th Wall Distributed Engine Binary** - 跨平台 SLAM 世界追蹤（iOS Safari / Android Chrome），以 CDN 載入，無需 App Key；需 HTTPS 與相機權限
 - **WebXR Hit Test / AR Quick Look / getUserMedia** - 8th Wall 無法使用時的備援平面投影
+
+### 帳號與資料
+- **Supabase Auth + PostgreSQL** - Email／密碼登入與 `user_state` 資料表，儲存每位使用者的收藏與 AI 對話快照
 
 
 ### 8th Wall 引擎
@@ -190,6 +194,40 @@ cp .env.example .env.local
 # 在 .env.local 填入 DEEPSEEK_API_KEY
 npx vercel dev
 ```
+
+## Supabase 登入與雲端同步設定
+
+`/account` 提供 Supabase Auth 註冊、登入、登出與同步狀態；登入後，收藏與 AI 對話會儲存在 Supabase 的 `user_state` 資料表，並由 Row Level Security 限制只有本人可讀寫。
+
+### 1. 建立 Supabase 專案
+
+1. 到 [supabase.com](https://supabase.com) 建立專案。
+2. 到 **Project Settings → API** 取得 **Project URL** 與 **anon public key**（不要使用 `service_role` key）。
+3. 到 **SQL Editor** 執行 [`supabase/schema.sql`](supabase/schema.sql)：會建立 `public.user_state` 並啟用 RLS。
+4. 到 **Authentication → Providers → Email** 開啟 Email 登入；若保留 Confirm email，記得設定 **Redirect URL** 為 `/account`。
+
+### 2. Vercel 環境變數
+
+在 Vercel 專案 → Settings → Environment Variables 新增：
+
+```bash
+VITE_SUPABASE_URL=https://你的專案.supabase.co
+VITE_SUPABASE_ANON_KEY=你的 anon public key
+```
+
+儲存後重新部署。沒有設定這兩個變數時，`/account` 會顯示設定提示，其他功能仍使用本機儲存繼續運作。
+
+### 3. 本機設定
+
+在 `.env.local` 加入相同的 `VITE_SUPABASE_URL` 與 `VITE_SUPABASE_ANON_KEY`，執行 `npm run dev`。完整說明見 [`supabase/README.md`](supabase/README.md)。
+
+### 4. 同步行為
+
+- 第一次在這個瀏覽器登入：合併本機收藏與對話到雲端，再上傳合併結果。
+- 之後登入：以雲端為準；若本機在登出期間有變更，會偵測到本機時間戳較新並上傳本機版本。
+- 登入期間的收藏或對話變更約在 0.5 秒 debounce 後自動儲存。
+- 「立即同步」可重新比對／拉取雲端狀態。
+- 目前為快照式同步（非即時 Realtime）；多裝置同時修改時以最後儲存版本為準。
 
 ### 4. 海洋限定規則
 
@@ -339,6 +377,12 @@ npm run dev
 - [ ] QR Code 可正常掃描
 
 ## 頁面說明
+
+### 帳號與同步 (`/account`)
+- Supabase Auth：Email／密碼註冊、登入、登出、重寄確認信
+- 顯示收藏數、AI 對話數、同步狀態與上次同步時間
+- 「立即同步」重新比對雲端與本機資料
+- 未設定 Supabase 時顯示環境變數與 SQL 設定指引
 
 ### 首頁 (`/`)
 - Hero Section 展示品牌標語
@@ -595,14 +639,14 @@ npm run dev
 - **AR 模型**：356 種全部都有 AR 模型資料與 GLB；採代表模型者已在詳情頁標示。
 - **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。
 - **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`）；若之後移除金鑰，會自動退回示範模式。
-- **後端 / 資料庫**：尚未實作會員登入、雲端資料庫、學習進度、收藏或聊天紀錄持久化。
+- **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已接入（需依 `supabase/README.md` 完成專案與環境變數設定）；學習進度、最近瀏覽、模擬情境存檔等其他資料尚未持久化。
 
 ## 尚未完成 / 建議下一步
 
-1. **帳號與資料持久化**：已先完成本機收藏與 AI 對話紀錄保存；登入、學習進度、最近瀏覽、模擬情境存檔與跨裝置同步尚未實作。
+1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已接入、待完成 Supabase 專案設定與線上驗證；學習進度、最近瀏覽與模擬情境存檔尚未實作。
 2. **3D / AR 模型精確度**：4 個珊瑚使用掃描 GLB，其餘 352 種為低多邊形代表模型；部分物種共用相近模型。若需要競賽等級的物種辨識，需補物種專屬掃描或授權模型。
 3. **AR 多機型 QA**：Android 實機、WebXR / AR Quick Look 備援流程、低階手機效能與不同光線環境尚未全面測試。
-4. **測試與 CI**：目前 63 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
+4. **測試與 CI**：目前 68 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
 5. **模擬實驗室**：目前是前端簡化公式推演，不是真實監測資料；尚未提供儲存情境、匯出、分享或重播。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
 7. **AI 進階功能**：DeepSeek 已接通；串流回覆與智譜 API 尚未實作。

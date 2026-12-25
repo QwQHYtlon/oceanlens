@@ -14,6 +14,7 @@ const ModelGallery = lazy(() => import('./pages/ModelGallery'));
 const ARHub = lazy(() => import('./pages/ARHub'));
 const Simulation = lazy(() => import('./pages/Simulation'));
 const AI = lazy(() => import('./pages/AI'));
+const Account = lazy(() => import('./pages/Account'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AppRoutes() {
@@ -32,6 +33,7 @@ function AppRoutes() {
           <Route path="/ar/:id" element={<ARHub />} />
           <Route path="/simulation" element={<Simulation />} />
           <Route path="/ai" element={<AI />} />
+          <Route path="/account" element={<Account />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

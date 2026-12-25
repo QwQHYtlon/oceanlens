@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, User, X } from 'lucide-react';
 import BrandMark from '../BrandMark/BrandMark';
 import Button from '../Button/Button';
 import { navItems, isNavItemActive } from '../../data/navigation';
+import { useAuth } from '../../contexts/authContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { user } = useAuth();
   const [menuPath, setMenuPath] = useState(location.pathname);
   const isOpen = menuOpen && menuPath === location.pathname;
 
@@ -103,6 +105,19 @@ const Navbar = () => {
               );
             })}
           </div>
+
+          <Link
+            to="/account"
+            className={`navbar__account ${
+              location.pathname.startsWith('/account') ? 'navbar__account--active' : ''
+            }`}
+            onClick={closeMenu}
+            aria-current={location.pathname.startsWith('/account') ? 'page' : undefined}
+          >
+            <User size={15} aria-hidden="true" />
+            <span>{user ? '帳號' : '登入'}</span>
+            {user && <span className="navbar__account-dot" aria-hidden="true" />}
+          </Link>
 
           <div className="navbar__cta">
             <Button to="/explore" variant="primary" size="small" onClick={closeMenu}>
