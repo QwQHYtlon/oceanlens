@@ -392,6 +392,16 @@
   flex: 0 0 auto;
 }
 
+.species-detail__favorite-button {
+  flex: 0 0 auto;
+}
+
+.species-detail__favorite-button[aria-pressed="true"] {
+  color: #ffd2cb;
+  border-color: rgba(234, 139, 126, 0.5);
+  background: rgba(234, 139, 126, 0.12);
+}
+
 .species-detail__ar-status {
   display: flex;
   align-items: flex-start;
@@ -718,7 +728,8 @@
   }
 
   .species-detail__ar-button,
-  .species-detail__ai-button {
+  .species-detail__ai-button,
+  .species-detail__favorite-button {
     width: 100%;
     flex: 0 0 auto;
   }

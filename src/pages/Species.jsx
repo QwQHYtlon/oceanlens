@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Box,
   ChevronDown,
+  Heart,
   RotateCcw,
   Search,
   SlidersHorizontal,
@@ -15,6 +16,7 @@ import PageIntro from '../components/PageIntro/PageIntro';
 import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Button from '../components/Button/Button';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import { useFavorites } from '../hooks/useFavorites';
 import { speciesData, speciesCategories } from '../data/speciesData';
 import { getSpecies3DModel } from '../data/species3D';
 import { OCEAN_TAGS, speciesMatchesOcean } from '../data/oceanTags';
@@ -53,6 +55,8 @@ const Species = () => {
   const [selectedDepth, setSelectedDepth] = useState(hasInitialDepth ? initialDepth : 'all');
   const [sortBy, setSortBy] = useState('default');
   const [modelOnly, setModelOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const { favorites } = useFavorites();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [extraCategoriesOpen, setExtraCategoriesOpen] = useState(
     Boolean(initialCategoryEntry && !PRIMARY_CATEGORY_IDS.has(initialCategoryEntry.id)),
@@ -110,10 +114,16 @@ const Species = () => {
       depthZone: selectedDepth,
     });
 
-    return modelOnly
+    let next = modelOnly
       ? matches.filter((species) => getSpecies3DModel(species.id))
       : matches;
-  }, [categoryFilter, modelOnly, normalizedQuery, selectedOcean, selectedDepth]);
+
+    if (favoritesOnly) {
+      next = next.filter((species) => favorites.includes(species.id));
+    }
+
+    return next;
+  }, [categoryFilter, favorites, favoritesOnly, modelOnly, normalizedQuery, selectedOcean, selectedDepth]);
 
   const sortedSpecies = useMemo(
     () => sortSpecies(filteredSpecies, sortBy),
@@ -126,12 +136,14 @@ const Species = () => {
     selectedCategory !== 'all' ||
     selectedOcean !== 'all' ||
     selectedDepth !== 'all' ||
-    modelOnly;
+    modelOnly ||
+    favoritesOnly;
   const activeFilterCount =
     Number(selectedCategory !== 'all') +
     Number(selectedOcean !== 'all') +
     Number(selectedDepth !== 'all') +
     Number(modelOnly) +
+    Number(favoritesOnly) +
     Number(searchTerm.trim() !== '');
   const advancedFilterCount =
     Number(selectedOcean !== 'all') +
@@ -172,6 +184,11 @@ const Species = () => {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const handleFavoritesOnlyChange = () => {
+    setFavoritesOnly((value) => !value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
   const handleSortChange = (event) => {
     setSortBy(event.target.value);
     setVisibleCount(PAGE_SIZE);
@@ -183,6 +200,7 @@ const Species = () => {
     setSelectedOcean('all');
     setSelectedDepth('all');
     setModelOnly(false);
+    setFavoritesOnly(false);
     setSortBy('default');
     setVisibleCount(PAGE_SIZE);
   };
@@ -302,6 +320,23 @@ const Species = () => {
                 ))}
               </select>
             </label>
+
+            <button
+              type="button"
+              className={`species__advanced-toggle species__favorites-toggle ${
+                favoritesOnly ? 'species__favorites-toggle--active' : ''
+              }`}
+              onClick={handleFavoritesOnlyChange}
+              aria-pressed={favoritesOnly}
+            >
+              <Heart
+                size={15}
+                aria-hidden="true"
+                fill={favoritesOnly ? 'currentColor' : 'none'}
+              />
+              我的收藏
+              <span className="species__filter-count">{favorites.length}</span>
+            </button>
 
             <button
               type="button"
@@ -484,6 +519,7 @@ const Species = () => {
               共 <strong>{filteredSpecies.length}</strong> 種海洋生物
               {normalizedQuery && ` · 搜尋「${deferredSearch.trim()}」`}
               {modelOnly && ' · 僅顯示 3D 模型'}
+              {favoritesOnly && ' · 我的收藏'}
               {isSearchPending && (
                 <span className="species__pending" role="status">
                   <span aria-hidden="true" />
@@ -529,10 +565,22 @@ const Species = () => {
           ) : (
             <div className="species__empty">
               <span className="species__empty-icon" aria-hidden="true">
-                <Search size={28} />
+                {favoritesOnly && favorites.length === 0 ? (
+                  <Heart size={28} aria-hidden="true" />
+                ) : (
+                  <Search size={28} aria-hidden="true" />
+                )}
               </span>
-              <h2 className="species__empty-title">沒有找到符合條件的海洋生物</h2>
-              <p className="species__empty-text">試試其他關鍵字，或放寬分類、海域與深度條件。</p>
+              <h2 className="species__empty-title">
+                {favoritesOnly && favorites.length === 0
+                  ? '還沒有收藏任何海洋生物'
+                  : '沒有找到符合條件的海洋生物'}
+              </h2>
+              <p className="species__empty-text">
+                {favoritesOnly && favorites.length === 0
+                  ? '點擊物種卡片或詳情頁上的愛心，把想再次觀察的海洋生物收藏起來。'
+                  : '試試其他關鍵字，或放寬分類、海域與深度條件。'}
+              </p>
               <Button variant="secondary" size="medium" onClick={handleClearFilters}>
                 <RotateCcw size={15} aria-hidden="true" />
                 清除所有篩選

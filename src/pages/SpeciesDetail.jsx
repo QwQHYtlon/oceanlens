@@ -11,6 +11,7 @@ import {
   Box,
   ChevronRight,
   Globe2,
+  Heart,
   Layers,
   Ruler,
   Shield,
@@ -27,6 +28,7 @@ import Fallback3D from '../components/3d/Fallback3D';
 import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useARAvailability } from '../hooks/useARAvailability';
+import { useFavorites } from '../hooks/useFavorites';
 import { speciesData } from '../data/speciesData';
 import { getSpeciesScientificName } from '../data/speciesScientificNames';
 import { getOceanLabels, getSpeciesOceans } from '../data/oceanTags';
@@ -136,6 +138,8 @@ const SpeciesDetail = () => {
   const species = speciesData.find((item) => item.id === id);
   const [showAR, setShowAR] = useState(false);
   const arAvailability = useARAvailability();
+  const { favorites, toggleFavorite } = useFavorites();
+  const favorite = species ? favorites.includes(species.id) : false;
 
   const modeledSpecies = useMemo(
     () => speciesData.filter((item) => getSpecies3DModel(item.id)),
@@ -320,6 +324,21 @@ const SpeciesDetail = () => {
                   >
                     <Bot size={18} aria-hidden="true" />
                     問 AI
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="large"
+                    className="species-detail__favorite-button"
+                    aria-pressed={favorite}
+                    aria-label={favorite ? `取消收藏 ${species.name}` : `收藏 ${species.name}`}
+                    onClick={() => toggleFavorite(species.id)}
+                  >
+                    <Heart
+                      size={18}
+                      aria-hidden="true"
+                      fill={favorite ? 'currentColor' : 'none'}
+                    />
+                    {favorite ? '已收藏' : '收藏'}
                   </Button>
                 </div>
 

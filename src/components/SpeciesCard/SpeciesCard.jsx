@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Card from '../Card/Card';
-import { ArrowDown, ArrowUpRight, Box } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Box, Heart } from 'lucide-react';
 import { getSpeciesOceans } from '../../data/oceanTags';
 import { getSpeciesCategoryLabel } from '../../utils/species';
 import { getSpecies3DModel } from '../../data/species3D';
 import { getDeepestZone, getDepthZoneIds, getDepthZoneLabel } from '../../utils/depth.js';
+import { useFavorites } from '../../hooks/useFavorites';
 import './SpeciesCard.css';
 
 const getThumbnailUrl = (modelConfig) => {
@@ -16,6 +17,8 @@ const getThumbnailUrl = (modelConfig) => {
 
 const SpeciesCard = ({ species }) => {
   const [imageFailed, setImageFailed] = useState(false);
+  const { favorites, toggleFavorite } = useFavorites();
+  const favorite = favorites.includes(species.id);
   const deepestZone = getDeepestZone(species.depth);
   const modelConfig = getSpecies3DModel(species.id);
   const has3DModel = Boolean(modelConfig);
@@ -24,11 +27,7 @@ const SpeciesCard = ({ species }) => {
   const categoryLabel = getSpeciesCategoryLabel(species.category);
 
   return (
-    <Link
-      to={`/species/${species.id}`}
-      className="species-card-link"
-      aria-label={`查看 ${species.name}（${species.englishName}）的物種詳情`}
-    >
+    <article className="species-card-link">
       <Card
         variant="glass"
         hover
@@ -107,7 +106,22 @@ const SpeciesCard = ({ species }) => {
           </span>
         </div>
       </Card>
-    </Link>
+      <Link
+        to={`/species/${species.id}`}
+        className="species-card__hit"
+        aria-label={`查看 ${species.name}（${species.englishName}）的物種詳情`}
+      />
+      <button
+        type="button"
+        className="species-card__favorite"
+        aria-pressed={favorite}
+        aria-label={favorite ? `取消收藏 ${species.name}` : `收藏 ${species.name}`}
+        title={favorite ? '取消收藏' : '加入收藏'}
+        onClick={() => toggleFavorite(species.id)}
+      >
+        <Heart size={16} aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />
+      </button>
+    </article>
   );
 };
 
