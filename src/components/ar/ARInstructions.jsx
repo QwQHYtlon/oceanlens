@@ -38,7 +38,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">觀看海洋生物</h3>
               <p className="ar-instructions__step-desc">
-                模型會自動投影到平面；找到平面後點一下螢幕，即可重新定位。
+                模型會自動投影到平面；拖曳可旋轉、雙指可縮放、點地面可重新定位。
               </p>
             </div>
           </div>

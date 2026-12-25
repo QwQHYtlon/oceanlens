@@ -27,6 +27,8 @@ test('AR uses plane projection without image targets', () => {
   assert.match(controller, /plane-ar__start-button/);
   assert.match(controller, /handleEightWallStart/);
   assert.match(controller, /const startCamera = \(\) =>/);
+  assert.match(controller, /pointermove/);
+  assert.match(controller, /anchor\.rotation\.y \+= dx \* 0\.012/);
   assert.match(controller, /updateMatrixWorld/);
   const exporter = read('src/lib/USDZExporter.js');
   assert.match(exporter, /Preliminary_AnchoringAPI/);

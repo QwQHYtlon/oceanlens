@@ -766,7 +766,7 @@ const startEightWall = async ({
   let marineSnow = null;
   let placed = false;
   let startedAt = 0;
-  let tapHandler = null;
+  let pointerListeners = [];
   let raycaster = null;
   let groundPlane = null;
   const hitPoint = new THREE.Vector3();
@@ -814,7 +814,10 @@ const startEightWall = async ({
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
-    if (tapHandler) canvas.removeEventListener('pointerdown', tapHandler);
+    for (const { type, handler } of pointerListeners) {
+      canvas.removeEventListener(type, handler);
+    }
+    pointerListeners = [];
     try {
       XR8.clearCameraPipelineModules?.();
     } catch {
@@ -880,16 +883,130 @@ const startEightWall = async ({
         raycaster = new THREE.Raycaster();
         groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
-        tapHandler = (event) => {
-          const touch = event.changedTouches?.[0] || event;
-          const bounds = canvas.getBoundingClientRect();
-          if (!bounds.width || !bounds.height) return;
-          const ndcX = ((touch.clientX - bounds.left) / bounds.width) * 2 - 1;
-          const ndcY = -((touch.clientY - bounds.top) / bounds.height) * 2 + 1;
-          const point = getGroundPoint(ndcX, ndcY);
-          if (point) placeAt(point);
+        // One-finger drag rotates the animal in place; two-finger pinch
+        // scales it; a short tap on the ground moves the anchor.
+        const pointers = new Map();
+        let gesture = null;
+
+        const onPointerDown = (event) => {
+          if (!anchor) return;
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          if (pointers.size >= 2) return;
+          try {
+            canvas.setPointerCapture?.(event.pointerId);
+          } catch {
+            // Pointer capture is optional.
+          }
+          pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+          if (pointers.size === 1) {
+            gesture = {
+              type: 'rotate',
+              pointerId: event.pointerId,
+              startX: event.clientX,
+              startY: event.clientY,
+              lastX: event.clientX,
+              lastY: event.clientY,
+              startTime: performance.now(),
+              moved: false,
+            };
+          } else if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            gesture = {
+              type: 'pinch',
+              distance: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1),
+              startScale: anchor.scale.x,
+            };
+          }
         };
-        canvas.addEventListener('pointerdown', tapHandler, { passive: true });
+
+        const onPointerMove = (event) => {
+          const previous = pointers.get(event.pointerId);
+          if (!previous || !anchor) return;
+
+          const dx = event.clientX - previous.x;
+          pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+          if (pointers.size === 1 && gesture?.type === 'rotate') {
+            if (!gesture.moved) {
+              const totalMove = Math.hypot(
+                event.clientX - gesture.startX,
+                event.clientY - gesture.startY,
+              );
+              if (totalMove >= 6) gesture.moved = true;
+            }
+            if (gesture.moved) anchor.rotation.y += dx * 0.012;
+          } else if (pointers.size === 2 && gesture?.type === 'pinch') {
+            const [a, b] = [...pointers.values()];
+            const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            const nextScale = THREE.MathUtils.clamp(
+              gesture.startScale * (distance / gesture.distance),
+              0.25,
+              1.25,
+            );
+            anchor.scale.setScalar(nextScale);
+          }
+        };
+
+        const endPointer = (event, cancelled = false) => {
+          const tracked = pointers.get(event.pointerId);
+          pointers.delete(event.pointerId);
+          try {
+            canvas.releasePointerCapture?.(event.pointerId);
+          } catch {
+            // Pointer capture is optional.
+          }
+          if (!tracked) return;
+
+          if (gesture?.type === 'rotate' && pointers.size === 0) {
+            if (!cancelled && gesture.pointerId === event.pointerId) {
+              const elapsed = performance.now() - gesture.startTime;
+              const moved = Math.hypot(
+                event.clientX - gesture.startX,
+                event.clientY - gesture.startY,
+              );
+              if (!gesture.moved && moved < 8 && elapsed < 600) {
+                const bounds = canvas.getBoundingClientRect();
+                if (bounds.width && bounds.height) {
+                  const ndcX = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+                  const ndcY = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+                  const point = getGroundPoint(ndcX, ndcY);
+                  if (point) placeAt(point);
+                }
+              }
+            }
+            gesture = null;
+          } else if (gesture?.type === 'pinch') {
+            if (pointers.size === 1) {
+              const [[pointerId, point]] = [...pointers.entries()];
+              gesture = {
+                type: 'rotate',
+                pointerId,
+                startX: point.x,
+                startY: point.y,
+                lastX: point.x,
+                lastY: point.y,
+                startTime: performance.now(),
+                moved: true,
+              };
+            } else if (pointers.size === 0) {
+              gesture = null;
+            }
+          } else if (pointers.size === 0) {
+            gesture = null;
+          }
+        };
+
+        const handlers = {
+          pointerdown: onPointerDown,
+          pointermove: onPointerMove,
+          pointerup: (event) => endPointer(event, false),
+          pointercancel: (event) => endPointer(event, true),
+        };
+        for (const [type, handler] of Object.entries(handlers)) {
+          canvas.addEventListener(type, handler, { passive: true });
+          pointerListeners.push({ type, handler });
+        }
 
         startedAt = performance.now();
         resolveReady();
@@ -1251,7 +1368,8 @@ const PlaneARController = ({
         <div className="plane-ar__status" role="status">
           <p>{engine === 'camera' ? '相機平面預覽' : '✓ 已鎖定平面'}</p>
           {engine === 'webxr' && <span>移動手機時模型會留在原處</span>}
-          {engine === 'eightwall' && <span>6DoF 世界追蹤 · 點地面可重新定位</span>}
+          {engine === 'eightwall' && <span>6DoF 世界追蹤</span>}
+          {engine === 'eightwall' && <span>拖曳旋轉 · 雙指縮放 · 點地面重新定位</span>}
           {engine === 'camera' && <span>此瀏覽器不支援世界追蹤</span>}
           {engine === 'camera' && <span>拖曳旋轉 · 雙指縮放</span>}
         </div>
