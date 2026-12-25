@@ -1,7 +1,27 @@
 .main-layout {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+  background: var(--color-bg);
+}
+
+.main-layout::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 46% at 78% -4%, rgba(25, 197, 216, 0.13), transparent 68%),
+    radial-gradient(ellipse 46% 48% at 0% 42%, rgba(8, 126, 155, 0.15), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 90% 85%, rgba(11, 41, 64, 0.8), transparent 75%),
+    linear-gradient(rgba(123, 231, 224, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 231, 224, 0.026) 1px, transparent 1px);
+  background-size: auto, auto, auto, 92px 92px, 92px 92px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 52%, rgba(0, 0, 0, 0.22) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 52%, rgba(0, 0, 0, 0.22) 100%);
 }
 
 .main-layout__content {

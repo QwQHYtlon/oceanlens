@@ -11,6 +11,7 @@ const Explore = lazy(() => import('./pages/Explore'));
 const Species = lazy(() => import('./pages/Species'));
 const SpeciesDetail = lazy(() => import('./pages/SpeciesDetail'));
 const ModelGallery = lazy(() => import('./pages/ModelGallery'));
+const ARHub = lazy(() => import('./pages/ARHub'));
 const Simulation = lazy(() => import('./pages/Simulation'));
 const AI = lazy(() => import('./pages/AI'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -27,6 +28,8 @@ function AppRoutes() {
           <Route path="/species" element={<Species />} />
           <Route path="/species/:id" element={<SpeciesDetail />} />
           <Route path="/3d-models" element={<ModelGallery />} />
+          <Route path="/ar" element={<ARHub />} />
+          <Route path="/ar/:id" element={<ARHub />} />
           <Route path="/simulation" element={<Simulation />} />
           <Route path="/ai" element={<AI />} />
           <Route path="*" element={<NotFound />} />

@@ -1,5 +1,5 @@
 .section-title {
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .section-title--left { text-align: left; }
@@ -9,49 +9,51 @@
 .section-title__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 1rem;
-  padding: 0.34rem 0.72rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.055);
-  color: var(--color-text-secondary);
+  gap: 0.55rem;
+  margin-bottom: 1.05rem;
+  color: var(--color-highlight);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  line-height: 1.25;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
-.section-title__eyebrow::before,
-.section-title__eyebrow::after {
-  display: none;
+.section-title__eyebrow::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(123, 231, 224, 0.08);
 }
 
 .section-title__title {
-  margin-bottom: 0.6rem;
-  font-size: clamp(2.15rem, 4.4vw, 3rem);
+  margin-bottom: 0.85rem;
+  color: var(--color-text);
+  font-size: clamp(2rem, 4vw, 3.15rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.045em;
-  background: linear-gradient(180deg, #ffffff 8%, #b9d6e8 100%);
+  background: linear-gradient(180deg, #f3fdff 10%, #b9dfe7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: none;
 }
 
 .section-title__subtitle {
-  max-width: 620px;
+  max-width: 58ch;
+  margin: 0;
   color: var(--color-text-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  letter-spacing: -0.005em;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0;
 }
 
 .section-title--center .section-title__subtitle {
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (max-width: 768px) {
@@ -60,14 +62,14 @@
   }
 
   .section-title__title {
-    font-size: 2.15rem;
+    font-size: clamp(1.9rem, 8vw, 2.35rem);
   }
 
   .section-title__subtitle {
-    font-size: 0.9375rem;
+    font-size: 0.93rem;
   }
 
   .section-title__eyebrow {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
   }
 }

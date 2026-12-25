@@ -1397,7 +1397,16 @@ const PlaneARController = ({
             className="plane-ar__quicklook-link"
             data-usdz-size={quickLook.size}
           >
-            <img src="/favicon.svg" alt="" aria-hidden="true" />
+            <img
+              src="/favicon.svg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              onError={(event) => {
+                event.currentTarget.style.display = 'none';
+              }}
+            />
             <span>在 AR 中查看</span>
           </a>
           <p className="plane-ar__quicklook-hint">

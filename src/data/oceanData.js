@@ -18,7 +18,7 @@ export const oceanData = {
       pressure: '1 atm',
       environment: '陽光充足，光合作用活躍，多數海洋生物棲息地',
       creatures: ['水母', '海龜', '珊瑚', '多種魚類'],
-      color: '#64d2ff'
+      color: '#7be7e0'
     },
     {
       depth: 200,
@@ -28,7 +28,7 @@ export const oceanData = {
       pressure: '21 atm',
       environment: '光線逐漸減弱，生物開始發光，捕食者增多',
       creatures: ['燈籠魚', '烏賊', '深海鮟鱇魚', '大型水母'],
-      color: '#0a84ff'
+      color: '#19c5d8'
     },
     {
       depth: 1000,
@@ -38,7 +38,7 @@ export const oceanData = {
       pressure: '101 atm',
       environment: '完全黑暗，高壓環境，生物發光現象普遍',
       creatures: ['深海鮟鱇魚', '巨型烏賊', '管蟲', '深海蝦'],
-      color: '#0040dd'
+      color: '#087e9b'
     },
     {
       depth: 4000,
@@ -48,7 +48,7 @@ export const oceanData = {
       pressure: '401 atm',
       environment: '深淵平原，食物稀少，生物適應極端高壓',
       creatures: ['深海鮟鱇魚', '管蟲', '深海蝦', '盲蝦'],
-      color: '#002a8a'
+      color: '#0b4760'
     },
     {
       depth: 6000,
@@ -58,7 +58,7 @@ export const oceanData = {
       pressure: '601 atm',
       environment: '海溝區域，地球最深處，極端高壓',
       creatures: ['特殊微生物', '管蟲', '深海蝦', '未知生物'],
-      color: '#001a4d'
+      color: '#082c42'
     },
     {
       depth: 10994,
@@ -68,7 +68,7 @@ export const oceanData = {
       pressure: '1099 atm',
       environment: '地球最深點，馬里亞納海溝，極端環境',
       creatures: ['特殊微生物', '端足類', '未知生物'],
-      color: '#001a4d'
+      color: '#082c42'
     }
   ],
 

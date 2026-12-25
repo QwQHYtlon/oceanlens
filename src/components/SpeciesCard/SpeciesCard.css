@@ -1,196 +1,310 @@
+.species-card-link {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-xl);
+}
+
+.species-card-link:hover {
+  color: var(--color-text);
+}
+
+.species-card-link:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 4px;
+}
+
 .species-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
-  padding: var(--spacing-md);
+  padding: 0.62rem;
   overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, rgba(16, 52, 74, 0.74), rgba(5, 22, 36, 0.88));
 }
 
-.species-card__image {
+.species-card__visual {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 132px;
-  padding: var(--spacing-md);
-  margin-bottom: var(--spacing-md);
-  border-radius: calc(var(--radius-lg) + 2px);
-  border: 1px solid rgba(90, 200, 250, 0.12);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(10, 132, 255, 0.14), transparent 44%),
-    radial-gradient(circle at 50% 100%, rgba(10, 132, 255, 0.18), transparent 65%),
-    linear-gradient(160deg, rgba(24, 31, 43, 0.9), rgba(12, 17, 26, 0.7));
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border: 1px solid rgba(123, 231, 224, 0.13);
+  border-radius: calc(var(--radius-lg) - 0.02rem);
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 48%, rgba(25, 197, 216, 0.2), transparent 67%),
+    radial-gradient(circle at 50% 108%, rgba(8, 126, 155, 0.28), transparent 62%),
+    linear-gradient(160deg, #10344a 0%, #061d2e 58%, #04131f 100%);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.species-card__image::after {
+.species-card__visual::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(4, 7, 12, 0.32));
+  z-index: 0;
+  background:
+    linear-gradient(rgba(123, 231, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 231, 224, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 78%);
+  opacity: 0.5;
   pointer-events: none;
 }
 
-.species-card__category {
+.species-card:hover .species-card__visual {
+  border-color: rgba(123, 231, 224, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(123, 231, 224, 0.07),
+    0 18px 40px rgba(0, 7, 14, 0.24);
+}
+
+.species-card__visual-top {
   position: absolute;
-  top: 0.55rem;
-  left: 0.55rem;
-  z-index: 2;
-  padding: 0.18rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(10, 132, 255, 0.2);
-  background: rgba(4, 7, 12, 0.55);
-  color: var(--color-accent-secondary);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  top: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.species-card__zone,
+.species-card__model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.48rem;
+  color: var(--color-text-secondary);
+  font-size: 0.61rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  border: 1px solid rgba(234, 247, 250, 0.1);
+  border-radius: 0.45rem;
+  background: rgba(4, 17, 29, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .species-card__zone {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.18rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(174, 220, 255, 0.18);
-  background: rgba(4, 7, 12, 0.58);
-  color: var(--color-accent-secondary);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .species-card__zone svg {
-  color: var(--color-ocean-light);
   flex-shrink: 0;
+  color: var(--color-accent);
 }
 
-.species-card__emoji {
-  position: relative;
-  z-index: 1;
+.species-card__model-badge {
+  flex-shrink: 0;
+  color: var(--color-highlight);
+  border-color: rgba(123, 231, 224, 0.2);
+}
+
+.species-card__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(123, 231, 224, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(123, 231, 224, 0.025),
+    0 0 0 38px rgba(123, 231, 224, 0.018);
+  pointer-events: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-base);
+}
+
+.species-card:hover .species-card__halo {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: rgba(123, 231, 224, 0.22);
+}
+
+.species-card__media {
+  position: absolute;
+  inset: 0.25rem 0.4rem 0.15rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.species-card__image {
   display: block;
-  font-size: clamp(3.2rem, 8vw, 4.4rem);
-  line-height: 1;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
-  transition: transform var(--transition-slow);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(0, 6, 12, 0.3));
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
 }
 
-.species-card:hover .species-card__zone {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.18rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(174, 220, 255, 0.18);
-  background: rgba(4, 7, 12, 0.58);
-  color: var(--color-accent-secondary);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.species-card__zone svg {
-  color: var(--color-ocean-light);
-  flex-shrink: 0;
+.species-card:hover .species-card__image {
+  transform: scale(1.07);
 }
 
 .species-card__emoji {
-  transform: translateY(-4px) scale(1.06);
+  display: block;
+  font-size: clamp(3.7rem, 6vw, 4.8rem);
+  line-height: 1;
+  filter: drop-shadow(0 16px 20px rgba(0, 6, 12, 0.32));
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.species-card:hover .species-card__emoji {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.species-card__visual-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 15, 26, 0.42) 0%, transparent 25%, transparent 72%, rgba(3, 15, 26, 0.42) 100%),
+    linear-gradient(105deg, transparent 60%, rgba(123, 231, 224, 0.06) 100%);
 }
 
 .species-card__content {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: var(--spacing-sm);
+  gap: 0.58rem;
+  padding: 0.92rem 0.36rem 0.36rem;
+}
+
+.species-card__heading {
+  min-width: 0;
 }
 
 .species-card__name {
-  font-size: 1.25rem;
-  color: var(--color-text);
   margin: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 1.16rem;
+  font-weight: 580;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .species-card__english {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  font-style: italic;
-  margin: 0;
+  margin: 0.22rem 0 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .species-card__meta {
   display: flex;
-  gap: 0.45rem;
   flex-wrap: wrap;
+  gap: 0.34rem;
 }
 
-.species-card__depth,
-.species-card__habitat {
-  font-size: 0.75rem;
-  padding: 0.28rem 0.55rem;
-  background: rgba(10, 132, 255, 0.08);
-  border: 1px solid rgba(10, 132, 255, 0.12);
-  border-radius: var(--radius-sm);
+.species-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0.15rem 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.65rem;
+  line-height: 1.35;
+  background: rgba(234, 247, 250, 0.035);
+  border: 1px solid rgba(234, 247, 250, 0.075);
+  border-radius: 0.45rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-card__depth svg {
+  flex-shrink: 0;
   color: var(--color-accent);
-  line-height: 1.4;
+}
+
+.species-card__category {
+  color: var(--color-highlight);
+  border-color: rgba(123, 231, 224, 0.16);
+  background: rgba(25, 197, 216, 0.065);
 }
 
 .species-card__description {
   display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
   flex: 1;
   margin: 0;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 0.79rem;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
-.species-card__button {
-  margin-top: auto;
-  width: 100%;
-}
-
-.species-card__button svg {
-  transition: transform var(--transition-base);
-}
-
-.species-card__button:hover svg {
-  transform: translateX(3px);
-}
-
-.species-card__model-badge {
-  position: absolute;
-  bottom: 0.55rem;
-  left: 0.55rem;
-  z-index: 2;
-  display: inline-flex;
+.species-card__cta {
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(100, 210, 255, 0.32);
-  border-radius: 999px;
-  background: rgba(4, 7, 12, 0.68);
-  color: #9ae8ff;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.05rem;
+  padding-top: 0.68rem;
+  border-top: 1px solid var(--line);
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 550;
+  transition: color var(--transition-base);
 }
 
-.species-card__model-badge svg {
-  flex-shrink: 0;
+.species-card__cta-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: var(--color-highlight);
+  background: rgba(123, 231, 224, 0.075);
+  border: 1px solid rgba(123, 231, 224, 0.1);
+  border-radius: 50%;
+  transition:
+    transform var(--transition-base),
+    background var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.species-card:hover .species-card__cta {
+  color: var(--color-text);
+}
+
+.species-card:hover .species-card__cta-icon {
+  transform: translate(2px, -2px);
+  background: rgba(123, 231, 224, 0.16);
+  border-color: rgba(123, 231, 224, 0.26);
+}
+
+@media (max-width: 1100px) and (min-width: 621px) {
+  .species-card__visual {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 420px) {
+  .species-card__visual {
+    aspect-ratio: 4 / 3;
+  }
 }

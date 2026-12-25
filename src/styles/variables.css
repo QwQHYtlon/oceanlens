@@ -1,42 +1,55 @@
 :root {
   /* Layout */
-  --navbar-height: 72px;
-  --navbar-height-mobile: 60px;
-  --container-max: 1320px;
+  --navbar-height: 76px;
+  --navbar-height-mobile: 64px;
+  --container-max: 1360px;
+  --page-gutter: clamp(1.25rem, 4.6vw, 2.15rem);
 
-  /* Ocean / Apple system palette */
-  --color-ocean: #0a84ff;
-  --color-ocean-light: #5ac8fa;
-  --color-ocean-dark: #0040dd;
+  /* OceanLens palette */
+  --color-bg: #061827;
+  --color-bg-deep: #04111d;
+  --color-bg-soft: #082033;
 
-  /* Deep Ocean */
-  --color-deep: #020617;
-  --color-deep-light: #0a1424;
-  --color-deep-dark: #04060b;
-
-  /* Accent */
-  --color-accent: #0a84ff;
-  --color-accent-secondary: #64d2ff;
+  /* Primary / accent */
+  --color-primary: #087e9b;
+  --color-accent: #19c5d8;
+  --color-highlight: #7be7e0;
+  --color-accent-secondary: #7be7e0;
+  --color-ocean: #087e9b;
+  --color-ocean-light: #19c5d8;
+  --color-ocean-dark: #06627a;
 
   /* Surfaces */
-  --color-surface: #0b111b;
-  --color-surface-light: #141b26;
-  --color-surface-lighter: #1e2938;
+  --color-surface: #0b2940;
+  --color-surface-light: #10344a;
+  --color-surface-lighter: #153f57;
+
+  /* Legacy aliases kept for existing scene and UI code */
+  --color-deep: #061827;
+  --color-deep-light: #0b2940;
+  --color-deep-dark: #04111d;
 
   /* Text */
-  --color-text: #f5f5f7;
-  --color-text-secondary: #a1a1a6;
-  --color-text-muted: #6e6e73;
+  --color-text: #eaf7fa;
+  --color-text-secondary: #9cbac5;
+  --color-text-muted: #83a5b3;
 
   /* Status */
-  --color-success: #30d158;
-  --color-warning: #ffd60a;
-  --color-danger: #ff453a;
+  --color-success: #66d8c1;
+  --color-warning: #e9c783;
+  --color-danger: #ea8b7e;
 
-  /* Liquid glass */
-  --glass-bg: rgba(20, 26, 38, 0.58);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-highlight: rgba(255, 255, 255, 0.14);
+  /* Glass */
+  --glass-bg: rgba(11, 41, 64, 0.64);
+  --glass-bg-strong: rgba(9, 34, 54, 0.86);
+  --glass-border: rgba(234, 247, 250, 0.09);
+  --glass-border-strong: rgba(234, 247, 250, 0.16);
+  --glass-highlight: rgba(123, 231, 224, 0.18);
+  --glass-shadow: 0 24px 70px rgba(0, 7, 14, 0.34);
+
+  /* Lines */
+  --line: rgba(234, 247, 250, 0.08);
+  --line-strong: rgba(234, 247, 250, 0.15);
 
   /* Spacing */
   --spacing-xs: 0.5rem;
@@ -45,29 +58,32 @@
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
   --spacing-2xl: 4.5rem;
+  --spacing-3xl: 6.5rem;
 
-  /* Border radius */
-  --radius-sm: 0.625rem;
-  --radius-md: 0.875rem;
+  /* Radii — measured, not bubbly */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.7rem;
+  --radius-md: 0.95rem;
   --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
-  --radius-2xl: 2.25rem;
+  --radius-xl: 1.6rem;
+  --radius-2xl: 2rem;
   --radius-pill: 999px;
 
   /* Typography */
-  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Noto Sans TC', sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Noto Sans TC', sans-serif;
+  --font-heading: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 32px rgba(10, 132, 255, 0.26);
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 14px 36px rgba(0, 7, 14, 0.26);
+  --shadow-lg: 0 30px 90px rgba(0, 7, 14, 0.4);
+  --shadow-glow: 0 0 42px rgba(25, 197, 216, 0.14);
 
-  /* Transitions */
-  --transition-fast: 180ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --transition-fast: 160ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-base: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 520ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Z-index */
   --z-dropdown: 1000;
@@ -82,8 +98,10 @@
 @media (max-width: 768px) {
   :root {
     --navbar-height: var(--navbar-height-mobile);
-    --radius-xl: 1.375rem;
-    --radius-2xl: 1.625rem;
-    --spacing-2xl: 3rem;
+    --radius-xl: 1.35rem;
+    --radius-2xl: 1.55rem;
+    --spacing-xl: 2.5rem;
+    --spacing-2xl: 3.5rem;
+    --spacing-3xl: 4.5rem;
   }
 }

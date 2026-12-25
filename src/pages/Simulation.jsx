@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
-import { RotateCcw, Waves } from 'lucide-react';
+import {
+  Activity,
+  Droplets,
+  Fish,
+  Gauge,
+  RotateCcw,
+  Waves,
+} from 'lucide-react';
 import Card from '../components/Card/Card';
-import SectionTitle from '../components/SectionTitle/SectionTitle';
+import PageIntro from '../components/PageIntro/PageIntro';
 import SliderControl from '../components/SliderControl/SliderControl';
 import SimulationChart from '../components/SimulationChart/SimulationChart';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -39,10 +46,30 @@ const Simulation = () => {
   const chartConfig = simulationData.charts;
 
   const metricCards = [
-    { label: '珊瑚健康度', value: metrics.coralHealth, color: '#30d158' },
-    { label: '生物多樣性', value: metrics.biodiversity, color: '#64d2ff' },
-    { label: '魚群數量', value: metrics.fishPopulation, color: '#0a84ff' },
-    { label: '生態系統健康度', value: metrics.ecosystemHealth, color: '#5ac8fa' },
+    {
+      label: '珊瑚健康度',
+      value: metrics.coralHealth,
+      tone: 'mint',
+      icon: Waves,
+    },
+    {
+      label: '生物多樣性',
+      value: metrics.biodiversity,
+      tone: 'sand',
+      icon: Fish,
+    },
+    {
+      label: '魚群數量',
+      value: metrics.fishPopulation,
+      tone: 'coral',
+      icon: Droplets,
+    },
+    {
+      label: '環境壓力指數',
+      value: metrics.stressIndex,
+      tone: 'ice',
+      icon: Gauge,
+    },
   ];
 
   const handleReset = () => {
@@ -54,18 +81,28 @@ const Simulation = () => {
   return (
     <div className="simulation">
       <div className="container">
-        <SectionTitle
-          eyebrow="ECOSYSTEM LAB"
-          title="生態模擬"
-          subtitle="調整環境參數，觀察生態系統的即時變化"
-          align="center"
-        />
+        <PageIntro
+          eyebrow="Ecosystem lab"
+          title="海洋生態模擬"
+          description="調整海水溫度、海洋污染與塑膠污染，觀察生態指標如何即時回應。每一個變化，都是理解海洋壓力的一條線索。"
+        >
+          <div className="simulation__intro-meta">
+            <span className="simulation__intro-pulse" aria-hidden="true" />
+            <div>
+              <span>Live response</span>
+              <strong>3 個變數 · 4 組反應曲線</strong>
+            </div>
+          </div>
+        </PageIntro>
 
         <div className="simulation__layout">
-          <div className="simulation__controls">
+          <aside className="simulation__controls" aria-label="環境參數控制器">
             <Card variant="glass" className="simulation__card">
               <div className="simulation__card-header">
-                <h3 className="simulation__card-title">環境控制器</h3>
+                <div>
+                  <span className="simulation__card-kicker">Variables</span>
+                  <h2 className="simulation__card-title">環境控制器</h2>
+                </div>
                 <button type="button" className="simulation__reset" onClick={handleReset}>
                   <RotateCcw size={14} aria-hidden="true" />
                   重置
@@ -79,7 +116,7 @@ const Simulation = () => {
                 max={simulationData.ranges.temperature.max}
                 unit={simulationData.ranges.temperature.unit}
                 onChange={setTemperature}
-                color="#ff453a"
+                color="#e9a47c"
               />
 
               <SliderControl
@@ -89,7 +126,7 @@ const Simulation = () => {
                 max={simulationData.ranges.pollution.max}
                 unit={simulationData.ranges.pollution.unit}
                 onChange={setPollution}
-                color="#ffd60a"
+                color="#e6c783"
               />
 
               <SliderControl
@@ -99,11 +136,14 @@ const Simulation = () => {
                 max={simulationData.ranges.plastic.max}
                 unit={simulationData.ranges.plastic.unit}
                 onChange={setPlastic}
-                color="#ff9f0a"
+                color="#ea8b7e"
               />
 
-              <div className="simulation__live" aria-live="polite">
-                <span>目前生態健康度</span>
+              <div className="simulation__live">
+                <span className="simulation__live-label">
+                  <Activity size={15} aria-hidden="true" />
+                  目前生態健康度
+                </span>
                 <strong>{metrics.ecosystemHealth}%</strong>
                 <span className={`simulation__status simulation__status--${status.tone}`}>
                   {status.label}
@@ -114,19 +154,35 @@ const Simulation = () => {
                 拖動滑桿，右側指標與圖表會立即更新。重置可回到初始環境。
               </p>
             </Card>
-          </div>
+
+            <div className="simulation__note">
+              <span className="simulation__note-label">Model note</span>
+              <p>
+                此模擬以三項環境參數進行簡化估算，用於理解壓力之間的關係，並非真實海域的預測工具。
+              </p>
+            </div>
+          </aside>
 
           <div className="simulation__results">
             <div className={`simulation__summary simulation__summary--${status.tone}`} aria-live="polite">
-              <div className="simulation__summary-icon" aria-hidden="true">
-                <Waves size={26} />
-              </div>
-              <div className="simulation__summary-body">
-                <span className="simulation__summary-label">整體生態健康度</span>
-                <strong className="simulation__summary-value">{metrics.ecosystemHealth}%</strong>
-                <span className="simulation__summary-meta">
-                  環境壓力指數 {metrics.stressIndex}% · 依目前三項參數估算
-                </span>
+              <div className="simulation__summary-main">
+                <div
+                  className="simulation__score-ring"
+                  style={{ '--score': `${metrics.ecosystemHealth}%` }}
+                  aria-hidden="true"
+                >
+                  <span>
+                    {metrics.ecosystemHealth}
+                    <small>%</small>
+                  </span>
+                </div>
+                <div className="simulation__summary-body">
+                  <span className="simulation__summary-eyebrow">Overall health</span>
+                  <h2 className="simulation__summary-label">整體生態健康度</h2>
+                  <p className="simulation__summary-meta">
+                    環境壓力指數 {metrics.stressIndex}% · 依目前三項參數估算
+                  </p>
+                </div>
               </div>
               <span className={`simulation__status simulation__status--${status.tone}`}>
                 {status.label}
@@ -134,11 +190,24 @@ const Simulation = () => {
             </div>
 
             <div className="simulation__metrics">
-              {metricCards.map((metric) => (
-                <Card key={metric.label} variant="glass" className="simulation__metric-card">
-                  <div className="simulation__metric-label">{metric.label}</div>
-                  <div className="simulation__metric-value" style={{ color: metric.color }}>
-                    {metric.value}%
+              {metricCards.map(({ label, value, tone, icon: Icon }) => (
+                <Card
+                  key={label}
+                  variant="glass"
+                  className={`simulation__metric-card simulation__metric-card--${tone}`}
+                >
+                  <div className="simulation__metric-head">
+                    <span className="simulation__metric-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span className="simulation__metric-label">{label}</span>
+                  </div>
+                  <div className="simulation__metric-value">
+                    {value}
+                    <small>%</small>
+                  </div>
+                  <div className="simulation__metric-track" aria-hidden="true">
+                    <span style={{ width: `${value}%` }} />
                   </div>
                 </Card>
               ))}

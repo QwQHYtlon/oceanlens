@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { speciesData, speciesCategories } from '../src/data/speciesData.js';
+import { getSpecies3DModel } from '../src/data/species3D.js';
+import { oceanFacts } from '../src/data/oceanFacts.js';
 import { simulationData } from '../src/data/simulationData.js';
 import { navItems } from '../src/data/navigation.js';
 import { filterSpecies, sortSpecies, getDepthValue } from '../src/utils/species.js';
@@ -78,7 +80,7 @@ test('simulation calculate clamps values to 0–100', () => {
 
 test('navigation active state supports nested routes', () => {
   assert.deepEqual(validateNavigationData(), []);
-  assert.equal(navItems.length, 6);
+  assert.equal(navItems.length, 7);
 });
 
 test('all validation checks pass together', () => {
@@ -258,5 +260,13 @@ test('category, ocean and depth filters can be combined', () => {
   assert.ok(results.every((species) => speciesMatchesOcean(species, 'pacific')));
   assert.ok(
     results.every((species) => getDepthZoneIds(species.depth).includes('bathypelagic')),
+  );
+});
+
+test('home ocean facts stay in sync with the species catalogue', () => {
+  assert.equal(oceanFacts.speciesCount, speciesData.length);
+  assert.equal(
+    oceanFacts.modeledCount,
+    speciesData.filter((species) => getSpecies3DModel(species.id)).length,
   );
 });

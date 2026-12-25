@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -7,9 +8,10 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import Card from '../components/Card/Card';
-import SectionTitle from '../components/SectionTitle/SectionTitle';
+import PageIntro from '../components/PageIntro/PageIntro';
 import ChatMessage from '../components/ChatMessage/ChatMessage';
 import OceanAiMark from '../components/OceanAiMark/OceanAiMark';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -45,12 +47,13 @@ const STATUS_COPY = {
 
 const AI = () => {
   useDocumentTitle('AI 科普助手');
+  const [searchParams] = useSearchParams();
   const nextIdRef = useRef(1);
   const messagesRef = useRef(null);
   const [messages, setMessages] = useState(() => [
     { id: 0, text: aiService.getWelcomeMessage(), isUser: false },
   ]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(() => (searchParams.get('q') || '').slice(0, 300));
   const [isLoading, setIsLoading] = useState(false);
   const [apiStatus, setApiStatus] = useState({
     state: 'checking',
@@ -67,6 +70,11 @@ const AI = () => {
     isUser,
     ...extra,
   });
+
+  useEffect(() => {
+    const question = searchParams.get('q');
+    if (question) setInput(question.slice(0, 300));
+  }, [searchParams]);
 
   useEffect(() => {
     let active = true;
@@ -169,27 +177,108 @@ const AI = () => {
   return (
     <div className="ai">
       <div className="container">
-        <div className="ai__heading">
+        <PageIntro
+          eyebrow="AI Ocean guide"
+          title="問海洋，任何深度。"
+          description="把好奇心的問題交給 OceanLens AI。它只專注在海洋與水域科學，從深海生物到氣候變遷，陪你一步步追問下去。"
+        >
           <div className="ai__hero-mark">
-            <OceanAiMark size={74} />
+            <OceanAiMark size={92} />
+            <span>OceanLens AI</span>
           </div>
-          <SectionTitle
-            eyebrow="AI OCEAN GUIDE"
-            title="AI 海洋科普助手"
-            subtitle="以 DeepSeek 驅動的海洋研究助手，只回答海洋與水域科學"
-            align="center"
-          />
-        </div>
+        </PageIntro>
 
         <div className="ai__layout">
-          <aside className="ai__sidebar">
+          <section className="ai__chat" aria-label="AI 對話">
+            <Card variant="glass" className="ai__chat-card">
+              <header className="ai__chat-header">
+                <div className="ai__chat-heading">
+                  <OceanAiMark size={36} />
+                  <div>
+                    <strong>OceanLens AI</strong>
+                    <span>DeepSeek · 海洋知識限定</span>
+                  </div>
+                </div>
+                <div className={`ai__chat-status ai__chat-status--${statusTone}`}>
+                  <span className="ai__status-dot" aria-hidden="true" />
+                  {statusCopy.label}
+                </div>
+              </header>
+
+              <div
+                className="ai__messages"
+                ref={messagesRef}
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions"
+                aria-busy={isLoading}
+              >
+                {messages.map((message) => (
+                  <ChatMessage
+                    key={message.id}
+                    message={message.text}
+                    isUser={message.isUser}
+                    isDemo={message.isDemo}
+                    isGuardrail={message.isGuardrail}
+                    isError={message.isError}
+                  />
+                ))}
+                {isLoading && (
+                  <div className="ai__loading" role="status">
+                    <OceanAiMark size={24} className="ai__loading-mark" />
+                    <span>正在整理海洋資料</span>
+                    <span className="ai__loading-dots" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="ai__input-area">
+                <div className="ai__input-wrap">
+                  <textarea
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="問一個海洋問題…"
+                    className="ai__input"
+                    rows={2}
+                    maxLength={300}
+                    disabled={isLoading}
+                    aria-label="輸入你的海洋問題"
+                  />
+                  <div className="ai__input-meta">
+                    <span>{input.length}/300</span>
+                    <span>Enter 送出 · Shift + Enter 換行</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSend()}
+                  disabled={!input.trim() || isLoading}
+                  className="ai__send-btn"
+                  aria-label="送出訊息"
+                  title="送出訊息"
+                >
+                  <Send size={19} aria-hidden="true" />
+                </button>
+              </div>
+            </Card>
+            <p className="ai__disclaimer">
+              OceanLens AI 以繁體中文提供海洋科普，回覆僅供學習參考，重要決策請查證專業資料。
+            </p>
+          </section>
+
+          <aside className="ai__sidebar" aria-label="AI 助手資訊與建議問題">
             <Card variant="glass" className="ai__sidebar-card">
               <div className="ai__sidebar-header">
                 <div className="ai__sidebar-identity">
-                  <OceanAiMark size={58} />
+                  <OceanAiMark size={54} />
                   <div>
-                    <h3 className="ai__sidebar-title">OceanLens AI</h3>
-                    <p className="ai__sidebar-subtitle">海洋科普 · DeepSeek</p>
+                    <h2 className="ai__sidebar-title">海洋科普助手</h2>
+                    <p className="ai__sidebar-subtitle">OceanLens AI · DeepSeek</p>
                   </div>
                 </div>
                 <span className={`ai__status-pill ai__status-pill--${statusTone}`}>
@@ -208,7 +297,10 @@ const AI = () => {
 
               <div className="ai__suggested">
                 <div className="ai__suggested-head">
-                  <h4 className="ai__suggested-title">可以這樣問</h4>
+                  <h3 className="ai__suggested-title">
+                    <Sparkles size={14} aria-hidden="true" />
+                    可以這樣問
+                  </h3>
                   <span className="ai__suggested-count">{suggestedQuestions.length} 個靈感</span>
                 </div>
                 <div className="ai__suggested-list">
@@ -243,91 +335,11 @@ const AI = () => {
               </div>
 
               <button type="button" className="ai__clear-btn" onClick={handleClear}>
-                <RotateCcw size={15} aria-hidden="true" />
+                <RotateCcw size={14} aria-hidden="true" />
                 清除對話
               </button>
             </Card>
           </aside>
-
-          <section className="ai__chat" aria-label="AI 對話">
-            <Card variant="glass" className="ai__chat-card">
-              <header className="ai__chat-header">
-                <div className="ai__chat-heading">
-                  <OceanAiMark size={34} />
-                  <div>
-                    <strong>海洋對話</strong>
-                    <span>DeepSeek · 海洋知識限定</span>
-                  </div>
-                </div>
-                <div className="ai__chat-status">
-                  <span className={`ai__status-dot ai__status-dot--${statusTone}`} aria-hidden="true" />
-                  {statusCopy.label}
-                </div>
-              </header>
-
-              <div
-                className="ai__messages"
-                ref={messagesRef}
-                role="log"
-                aria-live="polite"
-                aria-relevant="additions"
-              >
-                {messages.map((message) => (
-                  <ChatMessage
-                    key={message.id}
-                    message={message.text}
-                    isUser={message.isUser}
-                    isDemo={message.isDemo}
-                    isGuardrail={message.isGuardrail}
-                  />
-                ))}
-                {isLoading && (
-                  <div className="ai__loading" role="status">
-                    <OceanAiMark size={22} className="ai__loading-mark" />
-                    <span>正在整理海洋資料</span>
-                    <span className="ai__loading-dots" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="ai__input-area">
-                <div className="ai__input-wrap">
-                  <textarea
-                    value={input}
-                    onChange={(event) => setInput(event.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="問一個海洋問題…（Enter 送出，Shift + Enter 換行）"
-                    className="ai__input"
-                    rows={2}
-                    maxLength={300}
-                    disabled={isLoading}
-                    aria-label="輸入你的海洋問題"
-                  />
-                  <div className="ai__input-meta">
-                    <span>{input.length}/300</span>
-                    <span>Shift + Enter 換行</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleSend()}
-                  disabled={!input.trim() || isLoading}
-                  className="ai__send-btn"
-                  aria-label="送出訊息"
-                  title="送出訊息"
-                >
-                  <Send size={20} aria-hidden="true" />
-                </button>
-              </div>
-            </Card>
-            <p className="ai__disclaimer">
-              OceanLens AI 以繁體中文提供海洋科普，回覆僅供學習參考，重要決策請查證專業資料。
-            </p>
-          </section>
         </div>
       </div>
     </div>

@@ -1,0 +1,101 @@
+.page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding: clamp(2.75rem, 5vw, 4.8rem) 0 clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-intro__copy {
+  max-width: 820px;
+  min-width: 0;
+}
+
+.page-intro__eyebrow {
+  margin-bottom: 1.15rem;
+}
+
+.page-intro__title-chunk {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.page-intro__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(2.7rem, 5.2vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.page-intro__description {
+  max-width: 64ch;
+  margin-top: 1.3rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.78;
+}
+
+.page-intro__aside {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+.page-intro--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.page-intro--center .page-intro__description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-intro--center .page-intro__eyebrow::after {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+@media (max-width: 900px) {
+  .page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .page-intro__aside {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-intro {
+    padding-top: 2.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .page-intro__title {
+    font-size: clamp(2.35rem, 12vw, 3rem);
+  }
+
+  .page-intro__description {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .page-intro__aside {
+    width: 100%;
+  }
+}

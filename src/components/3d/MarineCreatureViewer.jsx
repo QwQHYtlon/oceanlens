@@ -2,11 +2,17 @@ import { Suspense, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Box3, Vector3 } from 'three';
+import { RefreshCw, RotateCcw } from 'lucide-react';
 import MarineCreature from './MarineCreature';
 import CameraController from './CameraController';
 import Fallback3D from './Fallback3D';
 import { getSpecies3DModel } from '../../data/species3D';
 import './MarineCreatureViewer.css';
+
+const FALLBACK_CAMERA = {
+  position: [0, 0, 5],
+  target: [0, 0, 0],
+};
 
 const ModelLoading = () => {
   const ref = useRef(null);
@@ -50,12 +56,9 @@ const GltfModel = ({ url, scale = 1, rotation = [0, 0, 0] }) => {
   );
 };
 
-const CreatureScene = ({ creatureType, speciesId, autoRotate }) => {
+const CreatureScene = ({ creatureType, speciesId, autoRotate, resetSignal }) => {
   const modelConfig = getSpecies3DModel(speciesId);
-  const camera = modelConfig?.camera ?? {
-    position: [0, 0, 5],
-    target: [0, 0, 0],
-  };
+  const camera = modelConfig?.camera ?? FALLBACK_CAMERA;
 
   return (
     <>
@@ -64,6 +67,8 @@ const CreatureScene = ({ creatureType, speciesId, autoRotate }) => {
         target={camera.target}
         autoRotate={autoRotate}
         autoRotateSpeed={2}
+        resetSignal={resetSignal}
+        enableDamping={false}
       />
       <ambientLight intensity={0.95} />
       <hemisphereLight args={['#e8fffb', '#03111f', 0.75]} />
@@ -85,8 +90,10 @@ const CreatureScene = ({ creatureType, speciesId, autoRotate }) => {
   );
 };
 
-const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
+const MarineCreatureViewer = ({ creatureType = 'fish', speciesId, variant = 'default' }) => {
   const [autoRotate, setAutoRotate] = useState(true);
+  const [resetSignal, setResetSignal] = useState(0);
+  const isHero = variant === 'hero';
   const [error, setError] = useState(false);
   const modelConfig = getSpecies3DModel(speciesId);
   const [dpr] = useState(() => {
@@ -104,23 +111,48 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
   }
 
   return (
-    <div className="creature-viewer" aria-label="3D 生物模型檢視器">
-      <div className="creature-viewer__header">
-        <div>
-          <h3 className="creature-viewer__title">3D 模型</h3>
-          <p className="creature-viewer__model">
-            {modelConfig ? modelConfig.modelName : '示意模型'}
-          </p>
+    <div
+      className={`creature-viewer ${isHero ? 'creature-viewer--hero' : ''}`.trim()}
+      aria-label="3D 生物模型檢視器"
+      role="group"
+    >
+      {!isHero && (
+        <div className="creature-viewer__header">
+          <div className="creature-viewer__heading">
+            <span className="creature-viewer__eyebrow">Interactive 3D specimen</span>
+            <p className="creature-viewer__title">3D 模型</p>
+            <p className="creature-viewer__model">
+              {modelConfig ? modelConfig.modelName : '示意模型'}
+            </p>
+          </div>
+
+          <div className="creature-viewer__controls" role="group" aria-label="3D 模型視角控制">
+            <button
+              type="button"
+              className={`creature-viewer__control creature-viewer__toggle ${
+                autoRotate ? 'creature-viewer__toggle--active' : ''
+              }`}
+              onClick={() => setAutoRotate((value) => !value)}
+              aria-pressed={autoRotate}
+              aria-label={autoRotate ? 'Auto Rotate：關閉自動旋轉' : 'Auto Rotate：開啟自動旋轉'}
+              title={autoRotate ? '停止自動旋轉' : '開啟自動旋轉'}
+            >
+              <RefreshCw size={14} aria-hidden="true" />
+              Auto Rotate
+            </button>
+            <button
+              type="button"
+              className="creature-viewer__control creature-viewer__reset"
+              onClick={() => setResetSignal((value) => value + 1)}
+              aria-label="Reset Camera：重設相機視角"
+              title="重設相機到預設視角"
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              Reset Camera
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          className={`creature-viewer__toggle ${autoRotate ? 'creature-viewer__toggle--active' : ''}`}
-          onClick={() => setAutoRotate(!autoRotate)}
-          aria-pressed={autoRotate}
-        >
-          {autoRotate ? '停止旋轉' : '自動旋轉'}
-        </button>
-      </div>
+      )}
 
       <div className="creature-viewer__canvas">
         <Canvas
@@ -133,31 +165,34 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId }) => {
             creatureType={creatureType}
             speciesId={speciesId}
             autoRotate={autoRotate}
+            resetSignal={resetSignal}
           />
         </Canvas>
       </div>
 
-      <div className="creature-viewer__hints">
-        <p className="creature-viewer__hint">💡 拖曳以旋轉 • 滾輪以縮放</p>
-        {modelConfig ? (
-          <p className="creature-viewer__credit">
-            3D 模型：{modelConfig.modelName} · {modelConfig.credit} ·{' '}
-            {modelConfig.license}
-            {modelConfig.source && (
-              <>
-                {' · '}
-                <a href={modelConfig.source} target="_blank" rel="noreferrer">
-                  來源
-                </a>
-              </>
-            )}
-          </p>
-        ) : (
-          <p className="creature-viewer__credit creature-viewer__credit--placeholder">
-            此物種尚未接入專屬 3D 模型，目前以通用模型示意。
-          </p>
-        )}
-      </div>
+      {!isHero && (
+        <div className="creature-viewer__hints">
+          <p className="creature-viewer__hint">拖曳以旋轉 · 滾輪或雙指縮放</p>
+          {modelConfig ? (
+            <p className="creature-viewer__credit">
+              3D 模型：{modelConfig.modelName} · {modelConfig.credit} ·{' '}
+              {modelConfig.license}
+              {modelConfig.source && (
+                <>
+                  {' · '}
+                  <a href={modelConfig.source} target="_blank" rel="noreferrer">
+                    來源
+                  </a>
+                </>
+              )}
+            </p>
+          ) : (
+            <p className="creature-viewer__credit creature-viewer__credit--placeholder">
+              此物種尚未接入專屬 3D 模型，目前以通用模型示意。
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 };

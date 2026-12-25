@@ -12,7 +12,10 @@ const DepthEnvironment = ({ depth = 0 }) => {
         backgroundColor: 0x00b4d8,
         ambientIntensity: 0.8,
         directionalIntensity: 1.0,
-        lightColor: 0xffffff
+        lightColor: 0xffffff,
+        skyColor: 0x9fe8ff,
+        groundColor: 0x04506b,
+        hemisphereIntensity: 0.55
       };
     } else if (depth < 1000) {
       // Mesopelagic - dimmer
@@ -23,7 +26,10 @@ const DepthEnvironment = ({ depth = 0 }) => {
         backgroundColor: 0x0077b6,
         ambientIntensity: 0.55,
         directionalIntensity: 0.55,
-        lightColor: 0x88ccff
+        lightColor: 0x88ccff,
+        skyColor: 0x4fc1e8,
+        groundColor: 0x043a5e,
+        hemisphereIntensity: 0.42
       };
     } else if (depth < 4000) {
       // Bathypelagic - dark
@@ -34,7 +40,10 @@ const DepthEnvironment = ({ depth = 0 }) => {
         backgroundColor: 0x023e8a,
         ambientIntensity: 0.45,
         directionalIntensity: 0.35,
-        lightColor: 0x4466aa
+        lightColor: 0x4466aa,
+        skyColor: 0x1b5e9c,
+        groundColor: 0x021c33,
+        hemisphereIntensity: 0.32
       };
     } else if (depth < 6000) {
       // Abyssopelagic - very dark
@@ -45,7 +54,10 @@ const DepthEnvironment = ({ depth = 0 }) => {
         backgroundColor: 0x03045e,
         ambientIntensity: 0.3,
         directionalIntensity: 0.22,
-        lightColor: 0x223355
+        lightColor: 0x223355,
+        skyColor: 0x0d3a68,
+        groundColor: 0x020f1e,
+        hemisphereIntensity: 0.22
       };
     } else {
       // Hadal - extremely dark
@@ -56,7 +68,10 @@ const DepthEnvironment = ({ depth = 0 }) => {
         backgroundColor: 0x020c1b,
         ambientIntensity: 0.22,
         directionalIntensity: 0.15,
-        lightColor: 0x112233
+        lightColor: 0x112233,
+        skyColor: 0x07243f,
+        groundColor: 0x010810,
+        hemisphereIntensity: 0.14
       };
     }
   }, [depth]);
@@ -68,6 +83,9 @@ const DepthEnvironment = ({ depth = 0 }) => {
         color={environment.fogColor}
         near={environment.fogNear}
         far={environment.fogFar}
+      />
+      <hemisphereLight
+        args={[environment.skyColor, environment.groundColor, environment.hemisphereIntensity]}
       />
       <ambientLight intensity={environment.ambientIntensity} color={environment.lightColor} />
       <directionalLight

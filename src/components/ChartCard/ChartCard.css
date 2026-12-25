@@ -1,40 +1,33 @@
 .chart-card {
   position: relative;
   overflow: hidden;
-  padding: 1.5rem;
+  padding: 1.15rem 1.15rem 1rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(155deg, rgba(16, 52, 74, 0.58), rgba(6, 24, 39, 0.64));
 }
 
 .chart-card::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 1.15rem;
+  right: 1.15rem;
   height: 1px;
-  background: linear-gradient(90deg, rgba(100, 210, 255, 0.55), rgba(255, 255, 255, 0.06) 60%, transparent);
+  background: linear-gradient(90deg, rgba(123, 231, 224, 0.3), transparent 70%);
 }
 
 .chart-card__title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  margin: 0 0 0.9rem;
   color: var(--color-text);
-  margin-bottom: var(--spacing-md);
-}
-
-.chart-card__title::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent-secondary);
-  box-shadow: 0 0 10px rgba(100, 210, 255, 0.55);
-  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 .chart-card__content {
-  min-height: 300px;
+  min-height: 272px;
+  min-width: 0;
 }

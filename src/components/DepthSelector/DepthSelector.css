@@ -1,146 +1,135 @@
 .depth-selector {
-  padding: var(--spacing-md) 0 var(--spacing-sm);
+  width: 100%;
+  min-width: 0;
 }
 
 .depth-selector__track {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--spacing-xs);
-  min-height: 360px;
-  padding: 1.1rem;
-  border-radius: var(--radius-xl);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(90, 200, 250, 0.32) 0%,
-      rgba(10, 132, 255, 0.24) 24%,
-      rgba(0, 64, 221, 0.2) 54%,
-      rgba(4, 6, 11, 0.58) 100%
-    ),
-    rgba(255, 255, 255, 0.035);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 60px rgba(0, 0, 0, 0.24);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-}
-
-.depth-selector__point {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--spacing-sm);
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border-radius: var(--radius-lg);
-  background: transparent;
-  color: var(--color-text);
-  text-align: left;
-  border: 1px solid transparent;
-  transition:
-    background var(--transition-base),
-    border-color var(--transition-base),
-    transform var(--transition-base);
-}
-
-.depth-selector__point:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.depth-selector__point--active {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.depth-selector__marker {
-  width: 14px;
-  height: 14px;
-  justify-self: center;
-  border-radius: 50%;
-  background: var(--color-surface);
-  border: 2px solid var(--depth-color);
-  box-shadow: 0 0 0 3px rgba(4, 7, 12, 0.4);
-  transition:
-    background var(--transition-base),
-    box-shadow var(--transition-base),
-    transform var(--transition-base);
-}
-
-.depth-selector__point--active .depth-selector__marker {
-  background: var(--color-accent-secondary);
-  border-color: #ffffff;
-  box-shadow: 0 0 0 5px rgba(100, 210, 255, 0.22);
-  transform: scale(1.1);
-}
-
-.depth-selector__text {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing-sm);
+  height: 48px;
   min-width: 0;
 }
 
-.depth-selector__label {
-  font-size: 1rem;
-  font-weight: 700;
+.depth-selector__line {
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(123, 231, 224, 0.5),
+    rgba(25, 197, 216, 0.34) 45%,
+    rgba(8, 126, 155, 0.22) 75%,
+    rgba(4, 17, 29, 0.55) 100%
+  );
+}
+
+.depth-selector__fill {
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  z-index: 1;
+  height: 2px;
+  width: calc((100% - 48px) * var(--fill));
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7be7e0, #19c5d8);
+  box-shadow: 0 0 12px rgba(123, 231, 224, 0.5);
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.depth-selector__stop {
+  position: absolute;
+  top: 0;
+  left: calc(24px + (100% - 48px) * var(--pos));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, calc((100% - 48px) / var(--count) - 2px), 52px);
+  height: 48px;
+  padding: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.depth-selector__stop:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.depth-selector__tick {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(123, 231, 224, 0.62);
+  border-radius: 50%;
+  background: #062436;
+  box-shadow: 0 0 0 3px rgba(6, 36, 54, 0.55);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.depth-selector__stop:hover .depth-selector__tick {
+  border-color: #eafffc;
+  transform: scale(1.18);
+}
+
+.depth-selector__stop--active .depth-selector__tick {
+  background: #7be7e0;
+  border-color: #eafffc;
+  box-shadow:
+    0 0 0 5px rgba(123, 231, 224, 0.16),
+    0 0 14px rgba(123, 231, 224, 0.55);
+  transform: scale(1.08);
+}
+
+.depth-selector__scale {
+  position: relative;
+  height: 1rem;
+  min-width: 0;
+  margin-top: 0.1rem;
+}
+
+.depth-selector__scale-label {
+  position: absolute;
+  top: 0;
+  left: calc(24px + (100% - 48px) * var(--pos));
+  transform: translateX(-50%);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: #ffffff;
+  transition: color var(--transition-base);
 }
 
-.depth-selector__point--active .depth-selector__label {
-  color: #ffffff;
+.depth-selector__scale-label--active {
+  color: var(--color-highlight);
 }
 
-.depth-selector__zone {
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: rgba(230, 241, 255, 0.78);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.depth-selector__hint {
-  margin-top: var(--spacing-sm);
-  text-align: center;
-  font-size: 0.8125rem;
-  color: var(--color-text-secondary);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 700px) {
   .depth-selector__track {
-    min-height: 330px;
-    padding: 0.8rem;
+    height: 44px;
   }
 
-  .depth-selector__point {
-    grid-template-columns: 16px minmax(0, 1fr);
-    gap: 0.6rem;
-    padding: 0.45rem 0.5rem;
+  .depth-selector__line,
+  .depth-selector__fill {
+    top: 21px;
   }
 
-  .depth-selector__label {
-    font-size: 0.9375rem;
+  .depth-selector__stop {
+    height: 44px;
   }
 
-  .depth-selector__zone {
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .depth-selector__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
+  .depth-selector__scale-label {
+    font-size: 0.52rem;
   }
 }

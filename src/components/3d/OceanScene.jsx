@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import DepthEnvironment from './DepthEnvironment';
 import OceanParticles from './OceanParticles';
+import OceanFlora from './OceanFlora';
 import MarineCreature from './MarineCreature';
 import CameraController from './CameraController';
 import Fallback3D from './Fallback3D';
@@ -42,6 +43,12 @@ const SCENE_BACKGROUNDS = [
 
 const getSceneStyle = (depth) =>
   SCENE_BACKGROUNDS.find((entry) => depth < entry.maxDepth) ?? SCENE_BACKGROUNDS[0];
+
+const SCHOOL_FISH = [
+  { position: [-2.3, 1.1, -1.3], scale: 0.68, speed: 2, rotationIntensity: 0.55, floatIntensity: 0.9 },
+  { position: [1.9, 0.7, -1.7], scale: 0.55, speed: 2.4, rotationIntensity: 0.55, floatIntensity: 1 },
+  { position: [0.7, 1.5, -2.2], scale: 0.48, speed: 2.7, rotationIntensity: 0.65, floatIntensity: 1.1 },
+];
 
 const ROCKS = [
   { position: [-3.6, -5.05, -1.5], scale: [1.5, 0.8, 1.1], color: '#125574' },
@@ -137,13 +144,26 @@ const OceanSceneContent = ({ depth, creatureType }) => {
         </Float>
       )}
 
-      {depth < 1000 && (
-        <Float speed={2} rotationIntensity={0.5} floatIntensity={1.1}>
-          <MarineCreature type="fish" scale={0.8} position={[-2.4, 1.2, -1]} />
+      {depth < 1000 &&
+        SCHOOL_FISH.map((fish, index) => (
+          <Float
+            key={`school-${index}`}
+            speed={fish.speed}
+            rotationIntensity={fish.rotationIntensity}
+            floatIntensity={fish.floatIntensity}
+          >
+            <MarineCreature type="fish" scale={fish.scale} position={fish.position} />
+          </Float>
+        ))}
+
+      {depth >= 200 && (
+        <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.55}>
+          <MarineCreature type="anglerfish" scale={0.55} position={[2.5, -0.7, -2.2]} />
         </Float>
       )}
 
       <Seafloor depth={depth} />
+      <OceanFlora depth={depth} />
     </>
   );
 };

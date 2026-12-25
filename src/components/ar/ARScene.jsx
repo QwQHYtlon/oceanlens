@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import PlaneARController from './PlaneARController';
 import ARError from './ARError';
 import ARFallback from './ARFallback';
@@ -65,7 +66,7 @@ const ARScene = ({ speciesId, onClose }) => {
 
   const closeButton = (
     <button type="button" className="ar-scene__close" onClick={onClose} aria-label="關閉 AR">
-      ✕
+      <X size={20} aria-hidden="true" />
     </button>
   );
 

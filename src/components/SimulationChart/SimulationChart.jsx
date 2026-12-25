@@ -1,7 +1,8 @@
+import { useId } from 'react';
 import {
+  Area,
+  AreaChart,
   CartesianGrid,
-  Line,
-  LineChart,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -12,11 +13,12 @@ import ChartCard from '../ChartCard/ChartCard';
 import './SimulationChart.css';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: 'rgba(16, 22, 32, 0.96)',
-  border: '1px solid rgba(255, 255, 255, 0.12)',
-  borderRadius: '14px',
-  color: '#f5f5f7',
-  boxShadow: '0 18px 40px rgba(0, 0, 0, 0.35)',
+  backgroundColor: 'rgba(6, 24, 39, 0.97)',
+  border: '1px solid rgba(234, 247, 250, 0.14)',
+  borderRadius: '12px',
+  color: '#eaf7fa',
+  boxShadow: '0 18px 40px rgba(0, 7, 14, 0.38)',
+  fontSize: '12px',
 };
 
 const SimulationChart = ({
@@ -30,11 +32,17 @@ const SimulationChart = ({
   currentLabel,
   currentValue,
 }) => {
+  const rawId = useId();
+  const gradientId = `chart-fill-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const hasData = Array.isArray(data) && data.length > 0;
   const hasCurrentValue = Number.isFinite(currentValue);
-  const xMin = data[0]?.x;
-  const xMax = data[data.length - 1]?.x;
+  const xMin = hasData ? data[0]?.x : undefined;
+  const xMax = hasData ? data[data.length - 1]?.x : undefined;
   const showReference =
-    typeof referenceX === 'number' && referenceX > xMin && referenceX < xMax;
+    hasData &&
+    typeof referenceX === 'number' &&
+    referenceX > xMin &&
+    referenceX < xMax;
 
   return (
     <ChartCard title={title}>
@@ -56,68 +64,85 @@ const SimulationChart = ({
             </strong>
           </p>
         )}
-        <ResponsiveContainer width="100%" height={280}>
-          <LineChart data={data} margin={{ top: 12, right: 18, left: -6, bottom: 22 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-            <XAxis
-              dataKey="x"
-              type="number"
-              domain={['dataMin', 'dataMax']}
-              tickCount={6}
-              stroke="#8e8e93"
-              tick={{ fontSize: 12 }}
-              tickLine={false}
-              axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
-              label={{
-                value: xLabel,
-                position: 'insideBottom',
-                offset: -14,
-                fill: '#8e8e93',
-                fontSize: 12,
-              }}
-            />
-            <YAxis
-              domain={[0, 100]}
-              tickCount={5}
-              width={48}
-              stroke="#8e8e93"
-              tick={{ fontSize: 12 }}
-              tickLine={false}
-              axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
-              tickFormatter={(value) => `${value}%`}
-            />
-            <Tooltip
-              contentStyle={TOOLTIP_STYLE}
-              itemStyle={{ color: '#f5f5f7' }}
-              labelStyle={{ color: '#8e8e93' }}
-              formatter={(value) => [`${value}%`, lineName]}
-              labelFormatter={(value) => `${xLabel}: ${value}`}
-            />
-            {showReference && (
-              <ReferenceLine
-                x={referenceX}
-                stroke="rgba(255,255,255,0.4)"
-                strokeDasharray="4 4"
+
+        {hasData ? (
+          <ResponsiveContainer width="100%" height={228}>
+            <AreaChart data={data} margin={{ top: 12, right: 14, left: -12, bottom: 20 }}>
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={color} stopOpacity={0.26} />
+                  <stop offset="100%" stopColor={color} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid
+                vertical={false}
+                stroke="rgba(234, 247, 250, 0.075)"
+                strokeDasharray="2 5"
+              />
+              <XAxis
+                dataKey="x"
+                type="number"
+                domain={['dataMin', 'dataMax']}
+                tickCount={6}
+                stroke="#6f919f"
+                tick={{ fontSize: 10, fill: '#83a5b3' }}
+                tickLine={false}
+                axisLine={{ stroke: 'rgba(234, 247, 250, 0.12)' }}
                 label={{
-                  value: referenceLabel || '目前',
-                  position: 'insideTopRight',
-                  fill: '#f5f5f7',
-                  fontSize: 11,
+                  value: xLabel,
+                  position: 'insideBottom',
+                  offset: -13,
+                  fill: '#83a5b3',
+                  fontSize: 10,
                 }}
               />
-            )}
-            <Line
-              type="monotone"
-              dataKey="y"
-              name={lineName}
-              stroke={color}
-              strokeWidth={2.5}
-              dot={false}
-              activeDot={{ r: 5, strokeWidth: 0 }}
-              isAnimationActive={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
+              <YAxis
+                domain={[0, 100]}
+                tickCount={5}
+                width={46}
+                stroke="#6f919f"
+                tick={{ fontSize: 10, fill: '#83a5b3' }}
+                tickLine={false}
+                axisLine={{ stroke: 'rgba(234, 247, 250, 0.12)' }}
+                tickFormatter={(value) => `${value}%`}
+              />
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                itemStyle={{ color: '#eaf7fa', fontSize: '12px' }}
+                labelStyle={{ color: '#9cbac5', fontSize: '11px' }}
+                cursor={{ stroke: 'rgba(234, 247, 250, 0.28)', strokeDasharray: '3 4' }}
+                formatter={(value) => [`${value}%`, lineName]}
+                labelFormatter={(value) => `${xLabel}: ${value}`}
+              />
+              {showReference && (
+                <ReferenceLine
+                  x={referenceX}
+                  stroke="rgba(234, 247, 250, 0.42)"
+                  strokeDasharray="4 4"
+                  label={{
+                    value: referenceLabel || '目前',
+                    position: 'insideTopRight',
+                    fill: '#eaf7fa',
+                    fontSize: 10,
+                  }}
+                />
+              )}
+              <Area
+                type="monotone"
+                dataKey="y"
+                name={lineName}
+                stroke={color}
+                strokeWidth={2}
+                fill={`url(#${gradientId})`}
+                dot={false}
+                activeDot={{ r: 4, strokeWidth: 0, fill: color }}
+                isAnimationActive={false}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        ) : (
+          <p className="simulation-chart__empty">目前沒有可繪製的資料。</p>
+        )}
         <div className="sr-only">
           <table>
             <caption>
@@ -130,7 +155,7 @@ const SimulationChart = ({
               </tr>
             </thead>
             <tbody>
-              {data.map((point) => (
+              {(hasData ? data : []).map((point) => (
                 <tr key={point.x}>
                   <td>{point.x}</td>
                   <td>{point.y}%</td>

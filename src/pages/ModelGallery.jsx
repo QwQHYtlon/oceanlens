@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Box, Search, Sparkles, X } from 'lucide-react';
-import SectionTitle from '../components/SectionTitle/SectionTitle';
+import { Box, Search, Smartphone, Sparkles, X } from 'lucide-react';
+import PageIntro from '../components/PageIntro/PageIntro';
 import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Button from '../components/Button/Button';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -9,6 +9,7 @@ import { getSpecies3DModel } from '../data/species3D';
 import './ModelGallery.css';
 
 const PAGE_SIZE = 24;
+const SCANNED_CORAL_IDS = ['coral', 'red-coral', 'cold-water-coral', 'indian-ocean-coral'];
 
 const ModelGallery = () => {
   useDocumentTitle('3D 模型圖鑑');
@@ -17,11 +18,16 @@ const ModelGallery = () => {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const deferredSearch = useDeferredValue(searchTerm);
   const normalizedQuery = deferredSearch.trim().toLowerCase();
+  const isSearchPending = deferredSearch !== searchTerm;
 
   const modeledSpecies = useMemo(
     () => speciesData.filter((species) => getSpecies3DModel(species.id)),
     [],
   );
+
+  const scannedCount = modeledSpecies.filter((species) =>
+    SCANNED_CORAL_IDS.includes(species.id),
+  ).length;
 
   const categories = useMemo(() => {
     const counts = new Map();
@@ -48,6 +54,7 @@ const ModelGallery = () => {
 
   const visible = filtered.slice(0, visibleCount);
   const remaining = Math.max(filtered.length - visible.length, 0);
+  const hasFilters = selectedCategory !== 'all' || searchTerm.trim() !== '';
 
   const selectCategory = (category) => {
     setSelectedCategory(category);
@@ -64,80 +71,105 @@ const ModelGallery = () => {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const clearAll = () => {
+    setSearchTerm('');
+    setSelectedCategory('all');
+    setVisibleCount(PAGE_SIZE);
+  };
+
   return (
     <div className="models-page">
       <div className="container">
-        <SectionTitle
-          eyebrow="3D MODEL GALLERY"
-          title="3D 模型圖鑑"
-          subtitle="點進任一物種，旋轉、縮放並近距離觀察牠們"
-          align="center"
-        />
-
-        <div className="models-page__summary">
-          <div className="models-page__stat">
-            <span className="models-page__stat-value">{modeledSpecies.length}</span>
-            <span className="models-page__stat-label">個物種有專屬 3D 模型</span>
+        <PageIntro
+          eyebrow="3D model gallery"
+          title="轉動視角，看見完整生命。"
+          description="點進任一物種，旋轉、縮放並近距離觀察牠們。從珊瑚掃描到低多邊形模型，每一個角度都比一張圖片多說一點故事。"
+        >
+          <div className="models-page__intro-stat">
+            <strong>{modeledSpecies.length}</strong>
+            <span>個可旋轉的 3D 模型</span>
           </div>
-          <div className="models-page__summary-divider" aria-hidden="true" />
-          <p className="models-page__summary-copy">
-            <Sparkles size={16} aria-hidden="true" />
-            4 個真實珊瑚掃描 + {modeledSpecies.length - 4} 個 CC0 / CC-BY 低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
+          <Button to="/ar" variant="secondary" size="medium">
+            <Smartphone size={16} aria-hidden="true" />
+            用 AR 放進空間
+          </Button>
+        </PageIntro>
+
+        <div className="models-page__note">
+          <Sparkles size={16} aria-hidden="true" />
+          <p>
+            {scannedCount} 個真實珊瑚掃描 + {modeledSpecies.length - scannedCount} 個 CC0 / CC-BY
+            低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
           </p>
         </div>
 
-        <div className="models-page__search">
-          <Search className="models-page__search-icon" size={20} aria-hidden="true" />
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={handleSearchChange}
-            placeholder="搜尋模型名稱、英文名、分類或棲息地…"
-            className="models-page__search-input"
-            aria-label="搜尋 3D 模型"
-          />
-          {searchTerm && (
-            <button
-              type="button"
-              className="models-page__search-clear"
-              onClick={clearSearch}
-              aria-label="清除模型搜尋"
-            >
-              <X size={16} aria-hidden="true" />
-            </button>
-          )}
-        </div>
+        <div className="models-page__controls">
+          <div className="models-page__search">
+            <Search className="models-page__search-icon" size={19} aria-hidden="true" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={handleSearchChange}
+              placeholder="搜尋模型名稱、英文名、分類或棲息地…"
+              className="models-page__search-input"
+              aria-label="搜尋 3D 模型"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                className="models-page__search-clear"
+                onClick={clearSearch}
+                aria-label="清除模型搜尋"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            )}
+          </div>
 
-        <div className="models-page__filters" role="group" aria-label="依分類篩選 3D 模型">
-          <button
-            type="button"
-            className={`models-page__chip ${selectedCategory === 'all' ? 'models-page__chip--active' : ''}`}
-            onClick={() => selectCategory('all')}
-            aria-pressed={selectedCategory === 'all'}
-          >
-            全部
-            <span>{modeledSpecies.length}</span>
-          </button>
-          {categories.map(([category, count]) => (
+          <div className="models-page__filters" role="group" aria-label="依分類篩選 3D 模型">
             <button
-              key={category}
               type="button"
-              className={`models-page__chip ${selectedCategory === category ? 'models-page__chip--active' : ''}`}
-              onClick={() => selectCategory(category)}
-              aria-pressed={selectedCategory === category}
+              className={`models-page__chip ${
+                selectedCategory === 'all' ? 'models-page__chip--active' : ''
+              }`}
+              onClick={() => selectCategory('all')}
+              aria-pressed={selectedCategory === 'all'}
             >
-              {category}
-              <span>{count}</span>
+              全部
+              <span>{modeledSpecies.length}</span>
             </button>
-          ))}
+            {categories.map(([category, count]) => (
+              <button
+                key={category}
+                type="button"
+                className={`models-page__chip ${
+                  selectedCategory === category ? 'models-page__chip--active' : ''
+                }`}
+                onClick={() => selectCategory(category)}
+                aria-pressed={selectedCategory === category}
+              >
+                {category}
+                <span>{count}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="models-page__meta">
-          <span>
+          <span className="models-page__count" aria-live="polite">
             <Box size={15} aria-hidden="true" />
             顯示 <strong>{filtered.length}</strong> 個模型
+            {isSearchPending && <span className="models-page__pending">更新結果中…</span>}
           </span>
-          <span className="models-page__meta-note">所有模型皆可在詳情頁以 3D 或 AR 開啟</span>
+          <span className="models-page__meta-side">
+            {hasFilters ? (
+              <button type="button" className="models-page__clear" onClick={clearAll}>
+                清除搜尋與分類
+              </button>
+            ) : (
+              '所有模型皆可在詳情頁以 3D 或 AR 開啟'
+            )}
+          </span>
         </div>
 
         {filtered.length > 0 ? (
@@ -148,17 +180,12 @@ const ModelGallery = () => {
           </div>
         ) : (
           <div className="models-page__empty">
-            <Search size={40} aria-hidden="true" />
-            <h3>找不到符合條件的 3D 模型</h3>
+            <span className="models-page__empty-icon" aria-hidden="true">
+              <Search size={28} />
+            </span>
+            <h2>找不到符合條件的 3D 模型</h2>
             <p>試試其他關鍵字，或切換分類。</p>
-            <Button
-              variant="secondary"
-              size="small"
-              onClick={() => {
-                clearSearch();
-                selectCategory('all');
-              }}
-            >
+            <Button variant="secondary" size="medium" onClick={clearAll}>
               清除搜尋與分類
             </Button>
           </div>

@@ -1,6 +1,14 @@
 import { speciesMatchesOcean } from '../data/oceanTags.js';
 import { getDepthZoneIds } from './depth.js';
 
+const CATEGORY_DISPLAY_LABELS = {
+  哺乳動物: '哺乳類',
+  爬行動物: '爬行類',
+};
+
+export const getSpeciesCategoryLabel = (category) =>
+  CATEGORY_DISPLAY_LABELS[category] ?? category;
+
 export const SORT_OPTIONS = [
   { id: 'default', label: '預設排序' },
   { id: 'name', label: '名稱' },

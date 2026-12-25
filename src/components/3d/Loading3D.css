@@ -3,64 +3,63 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-xl);
   min-height: 300px;
-  background: var(--color-surface-light);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--glass-border);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(25, 197, 216, 0.09), transparent 46%),
+    rgba(11, 41, 64, 0.48);
 }
 
 .loading-3d__spinner {
   position: relative;
-  width: 60px;
-  height: 60px;
-  margin-bottom: var(--spacing-md);
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.9rem;
 }
 
 .loading-3d__bubble {
   position: absolute;
   border-radius: 50%;
-  background: var(--color-accent);
-  animation: bubble 1.5s ease-in-out infinite;
+  background: var(--color-highlight);
+  animation: loading-bubble 1.6s ease-in-out infinite;
 }
 
 .loading-3d__bubble--1 {
-  width: 20px;
-  height: 20px;
-  left: 0;
+  width: 17px;
+  height: 17px;
+  left: 3px;
   top: 20px;
-  animation-delay: 0s;
 }
 
 .loading-3d__bubble--2 {
-  width: 15px;
-  height: 15px;
-  left: 22px;
+  width: 12px;
+  height: 12px;
+  left: 24px;
   top: 10px;
-  animation-delay: 0.3s;
+  animation-delay: 0.25s;
+  opacity: 0.7;
 }
 
 .loading-3d__bubble--3 {
-  width: 10px;
-  height: 10px;
-  left: 40px;
-  top: 25px;
-  animation-delay: 0.6s;
+  width: 8px;
+  height: 8px;
+  left: 42px;
+  top: 26px;
+  animation-delay: 0.5s;
+  opacity: 0.45;
 }
 
-@keyframes bubble {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(-20px) scale(1.2);
-    opacity: 1;
-  }
+@keyframes loading-bubble {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-16px) scale(1.08); opacity: 1; }
 }
 
 .loading-3d__message {
+  margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
   text-align: center;
 }
