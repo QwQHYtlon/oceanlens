@@ -190,3 +190,15 @@
 .plane-ar__quicklook strong {
   color: #fff;
 }
+
+
+.plane-ar__quicklook-private {
+  margin: 0 0 0.75rem !important;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a !important;
+  font-size: 0.78rem !important;
+  line-height: 1.5 !important;
+}

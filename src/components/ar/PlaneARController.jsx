@@ -921,6 +921,9 @@ const PlaneARController = ({
         <div className="plane-ar__quicklook">
           <p className="plane-ar__quicklook-kicker">iPhone 原生 AR</p>
           <h3>世界定位已就緒</h3>
+          <p className="plane-ar__quicklook-private">
+            iPhone Safari 請使用一般分頁，勿用「私密瀏覽」；私密模式可能令 ARKit 無法定位平面。
+          </p>
           <p>
             點擊「在 AR 中查看」後，將鏡頭慢慢對準地面或桌面，等 ARKit 偵測到平面。
           </p>
