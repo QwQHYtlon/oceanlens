@@ -726,6 +726,7 @@ const startEightWall = async ({
   registerCleanup,
   setLoadingStep,
   setEngine,
+  onPrepared,
 }) => {
   setLoadingStep('正在載入 8th Wall 世界追蹤引擎…');
 
@@ -747,7 +748,7 @@ const startEightWall = async ({
   window.THREE.GLTFLoader = GLTFLoader;
 
   setEngine('eightwall');
-  setLoadingStep('正在啟動 8th Wall 相機與世界追蹤…');
+  setLoadingStep('正在準備 8th Wall 相機與世界追蹤…');
 
   const canvas = document.createElement('canvas');
   canvas.className = 'plane-ar__canvas';
@@ -785,6 +786,11 @@ const startEightWall = async ({
       reject(error);
     };
   });
+
+  // If the session is closed while the start button is still waiting, the
+  // ready promise is rejected during cleanup. Attach a no-op handler so that
+  // does not surface as an unhandled rejection. Awaited rejections still work.
+  ready.catch(() => {});
 
   const getGroundPoint = (ndcX, ndcY) => {
     if (!camera || !raycaster) return null;
@@ -933,23 +939,34 @@ const startEightWall = async ({
       XR8.XrController.pipelineModule(),
       placementModule,
     ]);
-    XR8.run({ canvas });
   } catch (error) {
     cleanup();
     throw error;
   }
 
-  try {
-    await ready;
-  } catch (error) {
-    cleanup();
-    throw error;
-  }
   if (isCancelled()) {
     cleanup();
     return null;
   }
 
+  // Safari (iOS) silently rejects getUserMedia unless it is called from a
+  // direct user gesture. The engine/model setup above is asynchronous, so
+  // calling XR8.run() here would lose that gesture and hang on the loading
+  // screen. Return a start function to be called synchronously by the
+  // "開啟相機" button's click handler.
+  const startCamera = () => {
+    if (cleaned) return Promise.reject(new Error('AR 已取消。'));
+    try {
+      XR8.run({ canvas });
+    } catch (error) {
+      rejectReady(error);
+      cleanup();
+      return Promise.reject(error);
+    }
+    return ready;
+  };
+
+  onPrepared?.(startCamera);
   return cleanup;
 };
 
@@ -969,6 +986,8 @@ const PlaneARController = ({
   const [loadingStep, setLoadingStep] = useState('正在啟動 AR…');
   const [loadingTimeout, setLoadingTimeout] = useState(false);
   const [quickLook, setQuickLook] = useState(null);
+  const [eightWallStart, setEightWallStart] = useState(null);
+  const eightWallStartTimerRef = useRef(null);
 
   const containerRef = useRef(null);
   const cleanupRef = useRef(null);
@@ -1074,8 +1093,14 @@ const PlaneARController = ({
       };
 
       let cleanup = null;
+      let preparedEightWallStart = null;
       try {
-        cleanup = await startEightWall(common);
+        cleanup = await startEightWall({
+          ...common,
+          onPrepared: (startCamera) => {
+            preparedEightWallStart = startCamera;
+          },
+        });
       } catch (error) {
         console.warn('[OceanLens AR] 8th Wall unavailable, trying fallbacks:', error);
       }
@@ -1116,6 +1141,13 @@ const PlaneARController = ({
       cleanupRef.current = cleanup;
       if (timeoutId) clearTimeout(timeoutId);
       setLoadingTimeout(false);
+
+      if (preparedEightWallStart) {
+        setStep('世界追蹤引擎已就緒，請點擊下方按鈕');
+        setEightWallStart(() => preparedEightWallStart);
+        return;
+      }
+
       setStep('');
       setIsLoaded(true);
     };
@@ -1132,6 +1164,51 @@ const PlaneARController = ({
     };
   }, [domOverlayRootRef, speciesId]);
 
+  useEffect(
+    () => () => {
+      if (eightWallStartTimerRef.current) {
+        clearTimeout(eightWallStartTimerRef.current);
+        eightWallStartTimerRef.current = null;
+      }
+    },
+    [],
+  );
+
+  const handleEightWallStart = async () => {
+    const startCamera = eightWallStart;
+    if (!startCamera) return;
+    setEightWallStart(null);
+    setLoadingStep('正在啟動 8th Wall 相機與世界追蹤…');
+
+    if (eightWallStartTimerRef.current) clearTimeout(eightWallStartTimerRef.current);
+    eightWallStartTimerRef.current = setTimeout(() => {
+      const timeoutError = new Error('8th Wall 相機啟動超時，請確認已允許相機權限後重試。');
+      setLoadingStep('');
+      setError(timeoutError.message);
+      callbacksRef.current.onError?.(timeoutError);
+    }, 30000);
+
+    try {
+      // Must be invoked synchronously from the click event: iOS Safari
+      // rejects getUserMedia once the transient user gesture has expired.
+      await startCamera();
+      if (eightWallStartTimerRef.current) {
+        clearTimeout(eightWallStartTimerRef.current);
+        eightWallStartTimerRef.current = null;
+      }
+      setLoadingStep('');
+      setIsLoaded(true);
+    } catch (startError) {
+      if (eightWallStartTimerRef.current) {
+        clearTimeout(eightWallStartTimerRef.current);
+        eightWallStartTimerRef.current = null;
+      }
+      setLoadingStep('');
+      setError(startError?.message || '8th Wall 相機無法啟動。');
+      callbacksRef.current.onError?.(startError);
+    }
+  };
+
   if (error) {
     return (
       <div className="plane-ar__error" role="alert">
@@ -1146,6 +1223,18 @@ const PlaneARController = ({
       {!isLoaded && (
         <div className="plane-ar__loading" role="status" aria-live="polite">
           <p className="plane-ar__loading-step">{loadingStep}</p>
+          {eightWallStart && (
+            <>
+              <button
+                type="button"
+                className="plane-ar__start-button"
+                onClick={handleEightWallStart}
+              >
+                開啟相機並開始 AR
+              </button>
+              <p className="plane-ar__loading-hint">點擊後會詢問相機與動作權限</p>
+            </>
+          )}
           {loadingTimeout && (
             <p className="plane-ar__loading-timeout">載入超時，請重新整理頁面</p>
           )}

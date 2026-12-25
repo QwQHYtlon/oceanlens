@@ -18,7 +18,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">允許相機權限</h3>
               <p className="ar-instructions__step-desc">
-                點「開始 AR」並允許相機權限
+                點「開始 AR」，再點「開啟相機」並允許相機與動作權限
               </p>
             </div>
           </div>
@@ -26,7 +26,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
           <div className="ar-instructions__step">
             <div className="ar-instructions__step-number">2</div>
             <div className="ar-instructions__step-content">
-              <h3 className="ar-instructions__step-title">對準地面或桌面</h3>
+              <h3 className="ar-instructions__step-title">對準有紋理的地面</h3>
               <p className="ar-instructions__step-desc">
                 鏡頭稍微朝下，對準有紋理的地面
               </p>

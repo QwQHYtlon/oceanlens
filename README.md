@@ -532,7 +532,7 @@ npm run dev
 
 ### 平面投影 AR 流程
 
-- **主要路徑：8th Wall SLAM（Android Chrome 與 iPhone Safari 都可以用）**：動態載入 8th Wall Distributed Engine Binary，使用 6DoF 世界追蹤。畫面中央的準星對準地面平面，約 1.2 秒後模型自動放到該平面；模型、光環、陰影與海洋雪粒子都綁在同一個 anchor，之後手機前後左右移動，模型會留在世界空間中的原位置。點擊地面可重新定位。引擎第一次使用會從 CDN 下載，需等待數秒。
+- **主要路徑：8th Wall SLAM（Android Chrome 與 iPhone Safari 都可以用）**：動態載入 8th Wall Distributed Engine Binary，使用 6DoF 世界追蹤。畫面中央的準星對準地面平面，約 1.2 秒後模型自動放到該平面；模型、光環、陰影與海洋雪粒子都綁在同一個 anchor，之後手機前後左右移動，模型會留在世界空間中的原位置。點擊地面可重新定位。引擎第一次使用會從 CDN 下載，需等待數秒；iOS Safari 的相機 API 需要直接的使用者手勢，因此引擎與模型就緒後會出現「開啟相機並開始 AR」按鈕，點擊按鈕並允許相機（及動作與方向）權限後才會啟動世界追蹤。
 - **備援 WebXR**（支援的 Android Chrome）：8th Wall 無法使用時，使用 `immersive-ar` + `hit-test` 偵測平面並建立世界 anchor。
 - **備援 iPhone AR Quick Look**（Safari 且 8th Wall 無法使用時）：請使用一般（非私密瀏覽）分頁；以 `USDZExporter` 產生 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。
 - **最後備援：相機平面預覽**（沒有世界追蹤的瀏覽器）：使用後置相機作為背景，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。

@@ -50,6 +50,10 @@
   box-sizing: border-box;
 }
 
+.plane-ar__loading {
+  width: min(22rem, calc(100% - 2rem));
+}
+
 .plane-ar__loading-step {
   font-size: 1rem;
   margin: 0;
@@ -201,4 +205,32 @@
   color: #fde68a !important;
   font-size: 0.78rem !important;
   line-height: 1.5 !important;
+}
+
+
+.plane-ar__start-button {
+  margin-top: 1rem;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #0a84ff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.plane-ar__start-button:active {
+  background: #0070d9;
+  transform: scale(0.98);
+}
+
+.plane-ar__loading-hint {
+  margin: 0.55rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.78rem;
 }
