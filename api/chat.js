@@ -15,6 +15,18 @@ const RATE_LIMIT = 12;
 const RATE_WINDOW_MS = 60_000;
 const MAX_HISTORY = 8;
 
+// Be tolerant of common environment-variable paste formats: quoted values,
+// a leading `DEEPSEEK_API_KEY=` / `export ` line, or a `Bearer ` prefix. The
+// Authorization header below adds `Bearer ` itself.
+const normalizeApiKey = (value) => {
+  if (typeof value !== 'string') return '';
+  let key = value.trim();
+  key = key.replace(/^(?:export\s+)?DEEPSEEK_API_KEY\s*=\s*/i, '').trim();
+  key = key.replace(/^['"]|['"]$/g, '').trim();
+  key = key.replace(/^Bearer\s+/i, '').trim();
+  return key;
+};
+
 const SYSTEM_PROMPT = `你是 OceanLens AI，一位專注於海洋與水域科學的繁體中文科普助手。
 
 回答範圍：
@@ -115,7 +127,7 @@ const getUpstreamError = (status) => {
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     return send(res, 200, {
-      configured: Boolean(process.env.DEEPSEEK_API_KEY?.trim()),
+      configured: Boolean(normalizeApiKey(process.env.DEEPSEEK_API_KEY)),
       model: MODEL,
       scope: 'ocean',
     });
@@ -159,7 +171,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
+  const apiKey = normalizeApiKey(process.env.DEEPSEEK_API_KEY);
   if (!apiKey) {
     return send(res, 503, {
       success: false,
@@ -215,12 +227,19 @@ export default async function handler(req, res) {
   clearTimeout(timeout);
 
   if (!upstream.ok) {
-    console.error('[OceanLens AI] Upstream status:', upstream.status);
+    let upstreamBody;
+    try {
+      upstreamBody = (await upstream.text()).slice(0, 300);
+    } catch {
+      upstreamBody = '';
+    }
+    console.error('[OceanLens AI] Upstream status:', upstream.status, upstreamBody);
     const mapped = getUpstreamError(upstream.status);
     return send(res, mapped.status, {
       success: false,
       code: mapped.code,
       message: mapped.message,
+      upstreamStatus: upstream.status,
     });
   }
 
