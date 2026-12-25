@@ -39,7 +39,8 @@
 - **React Three Drei** - Three.js 輔助工具
 
 ### WebAR
-- **WebXR Hit Test + getUserMedia** - 平面投影 AR；支援時使用原生 WebXR，無 WebXR 時使用相機平面 fallback（需 HTTPS 與相機權限）
+- **WebXR Hit Test + AR Quick Look** - 世界鎖定平面投影 AR；Android Chrome 使用 WebXR，iPhone Safari 使用原生 Quick Look（需 HTTPS 與相機權限）
+- **getUserMedia** - 無世界追蹤裝置的相機平面預覽 fallback
 
 ## 專案結構
 
@@ -524,9 +525,10 @@ npm run dev
 
 ### 平面投影 AR 流程
 
-- **WebXR 裝置**（例如支援 WebXR 的 Android Chrome）：使用 `immersive-ar` + `hit-test` 偵測真實平面，第一次命中平面時模型自動投影到該處；點擊平面可重新定位。
-- **無 WebXR 裝置**（例如 iOS Safari）：使用後置相機作為背景，建立虛擬水平平面並把模型直接投影在平面上，不需要任何圖片、QR Code 或 AR Marker。
-- 模型載入後會依包圍盒置中、底部對齊平面，並提供拖曳旋轉與雙指縮放（fallback 模式）。
+- **WebXR 裝置**（例如支援 WebXR 的 Android Chrome）：使用 `immersive-ar` + `hit-test` 偵測真實平面，第一次命中平面時模型自動投影到該處，並把模型、平台光環、陰影與水下粒子綁定在同一個 anchor；之後手機鏡頭前後左右移動，模型會留在世界空間中的平面位置。點擊平面可重新定位。
+- **iPhone / iPad Safari**：在瀏覽器用 `USDZExporter` 將 GLB 製作為 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。Quick Look 偵測到平面後，點一下即可放置；模型由 ARKit 鎖定在該平面，轉動或移動手機時位置不會跟著畫面走。
+- **其他沒有世界追蹤的瀏覽器**：使用後置相機作為背景的「相機平面預覽」fallback，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。
+- 模型載入後會依包圍盒置中、底部對齊平面；AR 場景加入水面光環、模型陰影與海洋雪粒子來模擬水下環境。
 - 原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。
 
 ### Phase 3.5 完成項目
@@ -571,7 +573,7 @@ npm run dev
 
 - **3D 模型**：4 個珊瑚使用真實掃描 GLB，其餘 352 個物種使用 CC0 / CC-BY 低多邊形 GLB；部分物種為相近物種代表，詳情頁會標示。
 - **AR 模型**：356 種全部都有 AR 模型資料與專屬 GLB；採代表模型者已在詳情頁標示。
-- **WebAR**：已改為平面投影流程（WebXR Hit Test；不支援時使用相機平面 fallback），不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。iOS Safari 無 WebXR 時會使用相機平面 fallback。
+- **WebAR**：已改為世界鎖定平面投影（Android Chrome 的 WebXR Hit Test；iPhone Safari 的 AR Quick Look）；其他沒有世界追蹤的瀏覽器使用清楚標示的相機平面預覽。不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。
 - **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
 - **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。
 - **AR 控制器元件**：ARControls / ARPermission 尚未接入實際 AR 場景。

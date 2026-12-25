@@ -19,6 +19,11 @@ test('AR uses plane projection without image targets', () => {
   assert.match(controller, /hit-test/);
   assert.match(controller, /requestHitTestSource/);
   assert.match(controller, /getUserMedia/);
+  assert.match(controller, /USDZExporter/);
+  assert.match(controller, /startQuickLook/);
+  assert.match(controller, /rel="ar"/);
+  assert.match(controller, /createAnchorSeabed/);
+  assert.match(controller, /XRAnchor|requestHitTestSource/);
 
   assert.doesNotMatch(controller, /MindAR/);
   assert.doesNotMatch(controller, /imageTargetSrc/);

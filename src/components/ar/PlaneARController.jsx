@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';
 import { getARModelData } from '../../data/arModels';
 import './PlaneARController.css';
 
@@ -99,6 +100,68 @@ const addStageLights = (scene) => {
   const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.1);
   rimLight.position.set(-2, 1.5, -2);
   scene.add(rimLight);
+};
+
+const isAppleMobileSafari = () => {
+  const userAgent = navigator.userAgent || '';
+  const isIpadOS = /Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1;
+  const isIos = /iPhone|iPad|iPod/i.test(userAgent) || isIpadOS;
+  const isOtherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(userAgent);
+  return isIos && /Safari/i.test(userAgent) && !isOtherBrowser;
+};
+
+const createAnchorSeabed = () => {
+  const group = new THREE.Group();
+
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(1.32, 64),
+    new THREE.ShadowMaterial({ opacity: 0.3 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = 0.001;
+  ground.receiveShadow = true;
+  group.add(ground);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(1.34, 1.39, 64),
+    new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.7,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    }),
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.003;
+  group.add(ring);
+
+  return group;
+};
+
+const createMarineSnow = (count = 70) => {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = 0.35 + Math.random() * 1.05;
+    positions[i * 3] = Math.cos(angle) * radius;
+    positions[i * 3 + 1] = 0.12 + Math.random() * 1.75;
+    positions[i * 3 + 2] = Math.sin(angle) * radius;
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  return new THREE.Points(
+    geometry,
+    new THREE.PointsMaterial({
+      color: 0xa5e4ff,
+      size: 0.018,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+      sizeAttenuation: true,
+    }),
+  );
 };
 
 const cameraErrorMessage = (error) => {
@@ -271,6 +334,9 @@ const startCameraPlane = async ({
     const placeholder = createPlaceholderCreature();
     anchor.add(placeholder);
 
+    const marineSnow = createMarineSnow();
+    anchor.add(marineSnow);
+
     let autoRotate = true;
     let resumeTimer = null;
     let lastFrameTime = performance.now();
@@ -354,6 +420,7 @@ const startCameraPlane = async ({
       const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
       lastFrameTime = time;
       if (autoRotate) anchor.rotation.y += delta * 0.16;
+      marineSnow.rotation.y = time * 0.00004;
       renderer.render(scene, camera);
     });
 
@@ -490,6 +557,10 @@ const startWebXR = async ({
     anchor.visible = false;
     scene.add(anchor);
 
+    anchor.add(createAnchorSeabed());
+    const marineSnow = createMarineSnow();
+    anchor.add(marineSnow);
+
     const placeholder = createPlaceholderCreature();
     anchor.add(placeholder);
 
@@ -544,6 +615,7 @@ const startWebXR = async ({
     session.addEventListener('end', endHandler);
 
     renderer.setAnimationLoop((time, frame) => {
+      marineSnow.rotation.y = time * 0.00004;
       if (frame) {
         const referenceSpace = renderer.xr.getReferenceSpace();
         if (referenceSpace) {
@@ -584,6 +656,61 @@ const startWebXR = async ({
   }
 };
 
+/* -------------------------------------------------------------------------- */
+/*  iOS Safari path: generate a USDZ and hand it to AR Quick Look. ARKit     */
+/*  detects the real plane and anchors the creature there, like WebXR.       */
+/* -------------------------------------------------------------------------- */
+const startQuickLook = async ({
+  arModel,
+  isCancelled,
+  callbacksRef,
+  registerCleanup,
+  setLoadingStep,
+  setEngine,
+  setQuickLook,
+}) => {
+  setEngine('quicklook');
+  setLoadingStep('正在準備 iPhone 原生 AR 模型…');
+
+  let objectUrl = null;
+  const cleanup = () => {
+    if (objectUrl) {
+      URL.revokeObjectURL(objectUrl);
+      objectUrl = null;
+    }
+  };
+  registerCleanup(cleanup);
+
+  const gltf = await new GLTFLoader().loadAsync(arModel.modelPath);
+  if (isCancelled()) return cleanup;
+
+  const model = normalizeCreature(gltf.scene, arModel);
+  const exportScene = new THREE.Scene();
+  exportScene.add(model);
+
+  const exporter = new USDZExporter();
+  const usdz = await exporter.parseAsync(exportScene, {
+    includeAnchoringProperties: true,
+    ar: {
+      anchoring: { type: 'plane' },
+      planeAnchoring: { alignment: 'horizontal' },
+    },
+    quickLookCompatible: true,
+    onlyVisible: true,
+    maxTextureSize: 1024,
+  });
+  if (isCancelled()) return cleanup;
+
+  objectUrl = URL.createObjectURL(new Blob([usdz], { type: 'model/vnd.usdz+zip' }));
+  setQuickLook({
+    url: objectUrl,
+    fileName: `oceanlens-${arModel.id}.usdz`,
+    size: usdz.byteLength,
+  });
+  callbacksRef.current.onReady?.();
+  return cleanup;
+};
+
 const PlaneARController = ({
   speciesId,
   domOverlayRootRef,
@@ -599,6 +726,7 @@ const PlaneARController = ({
   const [error, setError] = useState(null);
   const [loadingStep, setLoadingStep] = useState('正在啟動 AR…');
   const [loadingTimeout, setLoadingTimeout] = useState(false);
+  const [quickLook, setQuickLook] = useState(null);
 
   const containerRef = useRef(null);
   const cleanupRef = useRef(null);
@@ -700,6 +828,7 @@ const PlaneARController = ({
         },
         setLoadingStep: setStep,
         setEngine,
+        setQuickLook,
       };
 
       let cleanup = await startWebXR({
@@ -711,6 +840,15 @@ const PlaneARController = ({
         console.warn('[OceanLens AR] WebXR unavailable, using camera plane:', error);
         return null;
       });
+
+      if (!cleanup && !cancelled && isAppleMobileSafari()) {
+        try {
+          cleanup = await startQuickLook(common);
+        } catch (error) {
+          console.warn('[OceanLens AR] AR Quick Look export failed, using camera plane:', error);
+          cleanup = null;
+        }
+      }
 
       if (!cleanup && !cancelled) {
         cleanup = await startCameraPlane(common);
@@ -764,15 +902,40 @@ const PlaneARController = ({
       )}
       <div ref={containerRef} className="plane-ar__stage" />
 
-      {isLoaded && !isTracking && (
+      {isLoaded && !isTracking && !quickLook && (
         <div className="plane-ar__instruction" role="status">
           <p>請將鏡頭對準地面或桌面</p>
         </div>
       )}
       {isLoaded && isTracking && (
         <div className="plane-ar__status" role="status">
-          <p>✓ 已投影到平面</p>
+          <p>{engine === 'webxr' ? '✓ 已鎖定平面' : '相機平面預覽'}</p>
+          {engine === 'webxr' && <span>移動手機時模型會留在原處</span>}
+          {engine === 'camera' && <span>此瀏覽器不支援世界追蹤</span>}
           {engine === 'camera' && <span>拖曳旋轉 · 雙指縮放</span>}
+        </div>
+      )}
+      {quickLook && (
+        <div className="plane-ar__quicklook">
+          <p className="plane-ar__quicklook-kicker">iPhone 原生 AR</p>
+          <h3>世界定位已就緒</h3>
+          <p>
+            點擊下方按鈕後，將鏡頭對準地面或桌面。AR Quick Look 會偵測平面，
+            點一下即可把生物放在該平面上。
+          </p>
+          <a
+            rel="ar"
+            href={quickLook.url}
+            download={quickLook.fileName}
+            className="plane-ar__quicklook-link"
+            data-usdz-size={quickLook.size}
+          >
+            <img src="/favicon.svg" alt="" aria-hidden="true" />
+            <span>在 AR 中查看</span>
+          </a>
+          <p className="plane-ar__quicklook-hint">
+            模型由 ARKit 鎖定在平面上，移動手機時位置不會跟著畫面移動。
+          </p>
         </div>
       )}
     </div>
