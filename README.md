@@ -39,7 +39,7 @@
 - **React Three Drei** - Three.js 輔助工具
 
 ### WebAR
-- **MindAR** - WebAR 引擎（CDN 載入，需 HTTPS 與相機權限）
+- **WebXR Hit Test + getUserMedia** - 平面投影 AR；支援時使用原生 WebXR，無 WebXR 時使用相機平面 fallback（需 HTTPS 與相機權限）
 
 ## 專案結構
 
@@ -195,7 +195,7 @@ npx vercel dev
 - 模型與授權明細：[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md)
 - Dina3D 模型：MIT，保留 `public/models/LICENSE-Dina3D.txt`
 - Smithsonian 模型：CC0
-- AR：4 個珊瑚 + 352 個低多邊形物種都由 `MindARController` 透過 GLTFLoader 載入；356 種全部都有模型
+- AR：4 個珊瑚 + 352 個低多邊形物種都由 `PlaneARController` 透過 GLTFLoader 載入；356 種全部都有模型
 
 ## 低多邊形明星物種模型
 
@@ -389,7 +389,7 @@ npm run dev
 - ⏳ TODO: 其餘珊瑚與海洋生物替換為授權 GLB/GLTF 模型
 
 ### Phase 3: WebAR ✅ 已完成
-- ✅ MindAR WebAR 整合
+- ✅ 平面投影 WebAR 整合（WebXR Hit Test + 相機平面 fallback）
 - ✅ 相機權限請求處理
 - ✅ AR 場景與模型載入
 - ✅ AR 控制器 UI 元件（尚未接入 AR 場景）
@@ -397,13 +397,11 @@ npm run dev
 - ✅ 桌面 Fallback（QR Code）
 - ✅ 載入/錯誤狀態處理
 - ✅ 響應式 AR UI
-- ⏳ TODO: 使用正式 AR Marker 進行實機追蹤測試
 - ⏳ TODO: 替換為授權 GLB/GLTF 模型
-- ⏳ TODO: 建立正式 AR Marker
 
 ### Phase 3.5: WebAR 優化 ✅ 已完成
 - ✅ AR 使用說明流程（三步驟教學）
-- ✅ 步驟式載入訊息（初始化/相機/Marker/模型）
+- ✅ 步驟式載入訊息（初始化/相機/平面/模型）
 - ✅ 增強錯誤處理（7 種錯誤類型）
 - ✅ 真實 QR Code 生成（qrcode.react）
 - ✅ AR 模型資料結構（4 個珊瑚 + 352 個低多邊形 GLB，356 種全部完成）
@@ -412,7 +410,6 @@ npm run dev
 - ✅ HTTPS 部署說明文件
 - ✅ Accessibility 改善
 - ⏳ TODO: 替換為授權 GLB/GLTF 模型
-- ⏳ TODO: 建立正式 AR Marker
 - ⏳ TODO: 實機測試（iOS/Android）
 - ⏳ TODO: HTTPS 生產環境部署
 
@@ -497,7 +494,7 @@ npm run dev
 ### 修改檔案
 - `src/pages/SpeciesDetail.jsx` - 整合 AR 按鈕與場景
 - `src/pages/SpeciesDetail.css` - 新增 AR 按鈕樣式
-- `package.json` - MindAR 由 CDN 載入，未列為 npm 依賴
+- `package.json` - 無影像追蹤套件依賴；AR 使用 Three.js WebXR / 相機平面投影
 
 ### 新增套件
 - `qrcode.react` - QR Code 生成
@@ -522,8 +519,15 @@ npm run dev
 5. 使用者點擊「開始 AR」
 6. 請求相機權限
 7. 載入 AR 場景與 3D 模型
-8. 偵測到 marker 後顯示 AR 資訊卡
+8. 模型直接投影到平面後顯示 AR 資訊卡
 9. 使用者可互動操作模型
+
+### 平面投影 AR 流程
+
+- **WebXR 裝置**（例如支援 WebXR 的 Android Chrome）：使用 `immersive-ar` + `hit-test` 偵測真實平面，第一次命中平面時模型自動投影到該處；點擊平面可重新定位。
+- **無 WebXR 裝置**（例如 iOS Safari）：使用後置相機作為背景，建立虛擬水平平面並把模型直接投影在平面上，不需要任何圖片、QR Code 或 AR Marker。
+- 模型載入後會依包圍盒置中、底部對齊平面，並提供拖曳旋轉與雙指縮放（fallback 模式）。
+- 原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。
 
 ### Phase 3.5 完成項目
 
@@ -531,8 +535,8 @@ npm run dev
 - `src/components/ar/MarineARModel.jsx` - 非珊瑚 AR 物種的 placeholder 擴充元件
 - `src/components/ar/ARInstructions.jsx` - AR 使用說明
 - `src/components/ar/ARInstructions.css` - AR 說明樣式
-- `public/ar/oceanlens-marker.png` - AR Marker placeholder
-- `public/ar/README.md` - Marker 使用說明
+- `src/components/ar/PlaneARController.jsx` - WebXR 平面偵測與相機平面投影控制器
+- `src/components/ar/PlaneARController.css` - 平面投影樣式
 - `public/models/` - 珊瑚與 352 個低多邊形 GLB、授權與 `ATTRIBUTION.md`
 
 ### 修改檔案
@@ -554,10 +558,10 @@ npm run dev
 
 ### Phase 3.5 功能特性
 - **AR 使用說明**: 三步驟教學流程
-- **步驟式載入**: 初始化 → 相機 → Marker → 模型
+- **步驟式載入**: 初始化 → 相機 → 平面 → 模型
 - **增強錯誤處理**: 7 種錯誤類型精確處理
 - **真實 QR Code**: 使用 qrcode.react 動態生成
-- **GLB/GLTF 擴充點**: 四種珊瑚在 `MindARController` 透過 GLTFLoader 載入專用模型；其他物種使用 placeholder
+- **GLB/GLTF 載入**: 所有 356 種物種由 `PlaneARController` 透過 GLTFLoader 載入專屬模型，並依包圍盒置中、底部貼合平面
 - **完整資料結構**: arModels.js 包含所有必要資訊
 - **Lazy Loading**: 3D/AR 元件按需載入，優化效能
 - **HTTPS 部署說明**: 完整部署指南
@@ -565,9 +569,9 @@ npm run dev
 
 ## 目前限制
 
-- **3D 模型**：4 個珊瑚使用真實掃描 GLB；藍鯨、抹香鯨、虎鯨、大白鯊、鯨鯊、蝠鱝、海龜、水母、鮟鱇魚、大王酸漿魷、普通章魚、海馬使用 3D Assets 的 CC0 低多邊形 GLB。其餘物種仍使用 placeholder。
-- **AR 模型**：4 個珊瑚 + 352 個低多邊形物種皆接入 GLB；其餘物種仍使用 placeholder。
-- **WebAR**：MindAR 流程、錯誤處理與桌面 QR fallback 已完成，但仍需在 iOS/Android 實機與 HTTPS 環境驗證相機與 marker 追蹤。
+- **3D 模型**：4 個珊瑚使用真實掃描 GLB，其餘 352 個物種使用 CC0 / CC-BY 低多邊形 GLB；部分物種為相近物種代表，詳情頁會標示。
+- **AR 模型**：356 種全部都有 AR 模型資料與專屬 GLB；採代表模型者已在詳情頁標示。
+- **WebAR**：已改為平面投影流程（WebXR Hit Test；不支援時使用相機平面 fallback），不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。iOS Safari 無 WebXR 時會使用相機平面 fallback。
 - **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
 - **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。
 - **AR 控制器元件**：ARControls / ARPermission 尚未接入實際 AR 場景。

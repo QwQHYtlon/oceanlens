@@ -31,10 +31,10 @@ const ARError = ({
       title: 'AR 初始化失敗',
       message: '無法初始化 AR 系統，請重新整理頁面'
     },
-    marker_not_detected: {
+    plane_not_detected: {
       icon: AlertCircle,
-      title: '無法偵測 Marker',
-      message: '請確保 OceanLens Marker 清晰可見並重新嘗試'
+      title: '無法偵測平面',
+      message: '請將鏡頭對準平坦的地面或桌面後重新嘗試'
     },
     model_loading_failed: {
       icon: XCircle,
@@ -50,12 +50,17 @@ const ARError = ({
   
   const config = errorConfig[errorType] || errorConfig.general;
   const Icon = config.icon;
-  
+  const isCameraPermissionError =
+    errorType === 'ar_init_failed' && message?.includes('相機權限');
+  const title = isCameraPermissionError ? '相機權限被拒絕' : config.title;
+  const displayMessage =
+    errorType === 'ar_init_failed' && message ? message : config.message;
+
   return (
     <div className="ar-error">
       <Icon className="ar-error__icon" size={48} />
-      <h3 className="ar-error__title">{config.title}</h3>
-      <p className="ar-error__message">{config.message}</p>
+      <h3 className="ar-error__title">{title}</h3>
+      <p className="ar-error__message">{displayMessage}</p>
       {errorDetails && (
         <div className="ar-error__debug">
           <p className="ar-error__debug-title">錯誤詳情：</p>

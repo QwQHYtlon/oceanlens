@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import MindARController from './MindARController';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import PlaneARController from './PlaneARController';
 import ARError from './ARError';
 import ARFallback from './ARFallback';
 import ARInstructions from './ARInstructions';
@@ -22,6 +22,7 @@ const ARScene = ({ speciesId, onClose }) => {
   const [isMobile] = useState(detectMobileOrTablet);
   const [arReady, setArReady] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const overlayRootRef = useRef(null);
 
   const arModelInfo = getARModelInfo(speciesId);
   const arModel = getARModelData(speciesId);
@@ -30,6 +31,7 @@ const ARScene = ({ speciesId, onClose }) => {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('ar-scene-open');
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
@@ -38,6 +40,7 @@ const ARScene = ({ speciesId, onClose }) => {
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.body.classList.remove('ar-scene-open');
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
@@ -102,13 +105,15 @@ const ARScene = ({ speciesId, onClose }) => {
 
   return (
     <div className="ar-scene" role="dialog" aria-modal="true" aria-label="AR 探索">
-      <MindARController
+      <PlaneARController
         key={retryKey}
         speciesId={speciesId}
+        domOverlayRootRef={overlayRootRef}
         onAnchorFound={handleAnchorFound}
         onAnchorLost={handleAnchorLost}
         onError={handleARError}
         onReady={handleARReady}
+        onSessionEnd={onClose}
       />
 
       {arModelInfo && isTracking && (
@@ -122,14 +127,16 @@ const ARScene = ({ speciesId, onClose }) => {
 
       {isDebug && (
         <div className="ar-scene__debug">
-          <div>AR Engine: MindAR</div>
+          <div>AR Engine: Plane projection</div>
           <div>Camera: {arReady ? 'READY' : 'INITIALIZING'}</div>
-          <div>Target: {isTracking ? 'FOUND' : 'LOST'}</div>
+          <div>Plane: {isTracking ? 'PLACED' : 'SCANNING'}</div>
           <div>Model: {arModel && !arModel.placeholder ? 'GLB' : 'PLACEHOLDER'}</div>
         </div>
       )}
 
-      {closeButton}
+      <div ref={overlayRootRef} className="ar-scene__xr-overlay">
+        {closeButton}
+      </div>
     </div>
   );
 };

@@ -1,7 +1,5 @@
-// AR model data. The 4 coral scans and 12 low-poly hero species load
-// dedicated GLBs through MindARController; other species use the placeholder.
-
-const MARKER_PATH = '/ar/oceanlens-marker.png';
+// AR model data. Every species loads its dedicated GLB through
+// PlaneARController and is projected directly onto a plane.
 
 const arModel = ({
   id,
@@ -21,7 +19,6 @@ const arModel = ({
   speciesId: id,
   type,
   modelPath,
-  markerPath: MARKER_PATH,
   scale,
   rotation: [0, 0, 0],
   position: [0, 0, 0],

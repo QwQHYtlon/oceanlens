@@ -26,9 +26,9 @@ const ARInstructions = ({ onStart, onCancel }) => {
           <div className="ar-instructions__step">
             <div className="ar-instructions__step-number">2</div>
             <div className="ar-instructions__step-content">
-              <h3 className="ar-instructions__step-title">對準 OceanLens Marker</h3>
+              <h3 className="ar-instructions__step-title">對準地面或桌面</h3>
               <p className="ar-instructions__step-desc">
-                將手機相機對準 OceanLens AR Marker
+                將手機鏡頭稍微朝下，對準平坦的地面或桌面
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">觀看海洋生物</h3>
               <p className="ar-instructions__step-desc">
-                等待 3D 模型載入，即可在現實環境中觀看海洋生物
+                模型會直接投影到平面上，不需要圖片或 QR Code
               </p>
             </div>
           </div>
@@ -46,7 +46,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
         
         <div className="ar-instructions__note">
           <Eye size={16} />
-          <span>提示：確保環境光線充足，Marker 清晰可見</span>
+          <span>提示：光線充足、平坦的表面能讓投影更穩定</span>
         </div>
         
         <div className="ar-instructions__actions">

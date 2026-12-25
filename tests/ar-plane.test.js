@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('AR uses plane projection without image targets', () => {
+  const scene = read('src/components/ar/ARScene.jsx');
+  const controller = read('src/components/ar/PlaneARController.jsx');
+  const arData = read('src/data/arModels.js');
+
+  assert.match(scene, /PlaneARController/);
+  assert.doesNotMatch(scene, /MindARController/);
+
+  assert.match(controller, /immersive-ar/);
+  assert.match(controller, /hit-test/);
+  assert.match(controller, /requestHitTestSource/);
+  assert.match(controller, /getUserMedia/);
+
+  assert.doesNotMatch(controller, /MindAR/);
+  assert.doesNotMatch(controller, /imageTargetSrc/);
+  assert.doesNotMatch(arData, /markerPath/);
+  const indexHtml = read('index.html');
+  assert.doesNotMatch(indexHtml, /MindAR|importmap/);
+  assert.equal(fs.existsSync(path.join(root, 'public/ar/oceanlens-target.mind')), false);
+  assert.equal(fs.existsSync(path.join(root, 'src/components/ar/MindARController.jsx')), false);
+});

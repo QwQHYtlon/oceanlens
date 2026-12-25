@@ -85,3 +85,20 @@
     padding: 8px 12px;
   }
 }
+
+.ar-scene__xr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  pointer-events: none;
+}
+
+.ar-scene__xr-overlay .ar-scene__close {
+  pointer-events: auto;
+}
+
+
+body.ar-scene-open .navbar {
+  visibility: hidden;
+  pointer-events: none;
+}
