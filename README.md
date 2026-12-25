@@ -526,7 +526,7 @@ npm run dev
 ### 平面投影 AR 流程
 
 - **WebXR 裝置**（例如支援 WebXR 的 Android Chrome）：使用 `immersive-ar` + `hit-test` 偵測真實平面，第一次命中平面時模型自動投影到該處，並把模型、平台光環、陰影與水下粒子綁定在同一個 anchor；之後手機鏡頭前後左右移動，模型會留在世界空間中的平面位置。點擊平面可重新定位。
-- **iPhone / iPad Safari**：在瀏覽器用 `USDZExporter` 將 GLB 製作為 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。Quick Look 偵測到平面後，點一下即可放置；模型由 ARKit 鎖定在該平面，轉動或移動手機時位置不會跟著畫面走。
+- **iPhone / iPad Safari**：在瀏覽器用 `USDZExporter` 將 GLB 製作為 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。USDZ 使用 `Preliminary_AnchoringAPI` 在 document root 指定水平平面錨點，Quick Look 會自動把模型放到偵測到的第一個平面；模型由 ARKit 鎖定在該平面，轉動或移動手機時位置不會跟著畫面走。
 - **其他沒有世界追蹤的瀏覽器**：使用後置相機作為背景的「相機平面預覽」fallback，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。
 - 模型載入後會依包圍盒置中、底部對齊平面；AR 場景加入水面光環、模型陰影與海洋雪粒子來模擬水下環境。
 - 原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。

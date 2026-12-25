@@ -20,6 +20,11 @@ test('AR uses plane projection without image targets', () => {
   assert.match(controller, /requestHitTestSource/);
   assert.match(controller, /getUserMedia/);
   assert.match(controller, /USDZExporter/);
+  assert.match(controller, /updateMatrixWorld/);
+  const exporter = read('src/lib/USDZExporter.js');
+  assert.match(exporter, /Preliminary_AnchoringAPI/);
+  assert.match(exporter, /preliminary:anchoring:type/);
+  assert.match(exporter, /root\.addProperty/);
   assert.match(controller, /startQuickLook/);
   assert.match(controller, /rel="ar"/);
   assert.match(controller, /createAnchorSeabed/);

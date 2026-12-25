@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';
+import { USDZExporter } from '../../lib/USDZExporter';
 import { getARModelData } from '../../data/arModels';
 import './PlaneARController.css';
 
@@ -687,6 +687,8 @@ const startQuickLook = async ({
   const model = normalizeCreature(gltf.scene, arModel);
   const exportScene = new THREE.Scene();
   exportScene.add(model);
+  // USDZExporter reads each object's matrix, so update it after normalization.
+  exportScene.updateMatrixWorld(true);
 
   const exporter = new USDZExporter();
   const usdz = await exporter.parseAsync(exportScene, {
@@ -920,8 +922,8 @@ const PlaneARController = ({
           <p className="plane-ar__quicklook-kicker">iPhone 原生 AR</p>
           <h3>世界定位已就緒</h3>
           <p>
-            點擊下方按鈕後，將鏡頭對準地面或桌面。AR Quick Look 會偵測平面，
-            點一下即可把生物放在該平面上。
+            點擊下方按鈕後，將鏡頭對準地面或桌面。AR Quick Look 會自動把生物
+            定位到偵測到的第一個平面。
           </p>
           <a
             rel="ar"
