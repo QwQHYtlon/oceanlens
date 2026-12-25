@@ -3,6 +3,7 @@ import './SliderControl.css';
 
 const SliderControl = ({
   label,
+  labelEn = '',
   value,
   min,
   max,
@@ -18,9 +19,12 @@ const SliderControl = ({
   return (
     <div className="slider-control">
       <div className="slider-control__header">
-        <label className="slider-control__label" htmlFor={inputId}>
-          {label}
-        </label>
+        <div className="slider-control__labels">
+          <label className="slider-control__label" htmlFor={inputId}>
+            {label}
+          </label>
+          {labelEn && <span className="slider-control__label-en">{labelEn}</span>}
+        </div>
         <output className="slider-control__value" htmlFor={inputId} aria-live="off">
           {valueText}
         </output>

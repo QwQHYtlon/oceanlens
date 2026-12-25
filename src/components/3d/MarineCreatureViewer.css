@@ -223,3 +223,8 @@
     transition: none;
   }
 }
+
+
+.creature-viewer__control {
+  min-height: 44px;
+}

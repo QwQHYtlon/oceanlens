@@ -300,3 +300,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+.models-page__chip {
+  min-height: 44px;
+}

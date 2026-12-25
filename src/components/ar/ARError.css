@@ -55,9 +55,13 @@
 }
 
 .ar-error__debug-title {
-  margin: 0 0 0.5rem;
   color: #ea8b7e;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.ar-error__debug[open] .ar-error__debug-title {
+  margin-bottom: 0.5rem;
 }
 
 .ar-error__debug-item {

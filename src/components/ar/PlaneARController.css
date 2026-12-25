@@ -32,25 +32,87 @@
   touch-action: none;
 }
 
-.plane-ar__loading,
-.plane-ar__error {
+/* Initialising / camera permission panel */
+
+.plane-ar__loading {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 10;
   width: min(21rem, calc(100% - 2rem));
   max-width: 100%;
-  padding: 1.15rem 1.2rem;
+  padding: 1.1rem 1.15rem 1.18rem;
   transform: translate(-50%, -50%);
   color: var(--color-text);
   text-align: center;
-  border: 1px solid rgba(234, 247, 250, 0.15);
-  border-radius: var(--radius-lg);
-  background: rgba(6, 24, 39, 0.92);
-  box-shadow: 0 24px 70px rgba(0, 7, 14, 0.45);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(234, 247, 250, 0.14);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(25, 197, 216, 0.15), transparent 52%),
+    rgba(4, 20, 32, 0.82);
+  box-shadow:
+    0 24px 70px rgba(0, 5, 10, 0.42),
+    inset 0 1px 0 rgba(234, 247, 250, 0.055);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
   box-sizing: border-box;
+}
+
+.plane-ar__loading-orbit {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.68rem;
+  border: 1px solid rgba(123, 231, 224, 0.26);
+  border-radius: 50%;
+}
+
+.plane-ar__loading-orbit::before,
+.plane-ar__loading-orbit::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(123, 231, 224, 0.3);
+}
+
+.plane-ar__loading-orbit::before {
+  inset: 8px;
+  animation: plane-ar-orbit 1.7s ease-in-out infinite;
+}
+
+.plane-ar__loading-orbit::after {
+  inset: 17px;
+  background: rgba(123, 231, 224, 0.85);
+  border: 0;
+  box-shadow: 0 0 18px rgba(25, 197, 216, 0.7);
+}
+
+.plane-ar__loading-orbit span {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--color-highlight);
+}
+
+@keyframes plane-ar-orbit {
+  0%, 100% { transform: scale(0.86); opacity: 0.35; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+.plane-ar__loading-kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--color-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  line-height: 1.45;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
 .plane-ar__loading-step {
@@ -63,8 +125,8 @@
 .plane-ar__loading-hint {
   margin: 0.55rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.74rem;
-  line-height: 1.5;
+  font-size: 0.7rem;
+  line-height: 1.55;
 }
 
 .plane-ar__loading-timeout,
@@ -75,68 +137,84 @@
   line-height: 1.55;
 }
 
+.plane-ar__start-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.9rem;
+  padding: 0.72rem 1rem;
+  color: var(--color-bg-deep);
+  background: linear-gradient(135deg, #8df0ea, #3bd4df);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.85rem;
+  box-shadow: 0 10px 26px rgba(0, 7, 14, 0.22);
+  font-size: 0.86rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition-base), transform var(--transition-fast);
+}
+
+.plane-ar__start-button:hover {
+  background: linear-gradient(135deg, #a3f5f0, #5de0e8);
+}
+
+.plane-ar__start-button:active {
+  transform: scale(0.98);
+}
+
+.plane-ar__start-button:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+/* Error surface used if the controller is ever mounted without ARScene. */
+.plane-ar__error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: min(21rem, calc(100% - 2rem));
+  padding: 1rem 1.1rem;
+  transform: translate(-50%, -50%);
+  color: var(--color-text);
+  text-align: center;
+  border: 1px solid rgba(234, 247, 250, 0.14);
+  border-radius: 1.3rem;
+  background: rgba(6, 24, 39, 0.92);
+  box-shadow: 0 24px 70px rgba(0, 7, 14, 0.45);
+}
+
 .plane-ar__error > p:first-child {
   margin: 0;
   color: var(--color-text);
   font-weight: 550;
 }
 
-.plane-ar__instruction,
-.plane-ar__status {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 4.8rem);
-  left: 50%;
-  z-index: 10;
-  width: max-content;
-  max-width: calc(100% - 4.5rem);
-  padding: 0.55rem 0.95rem;
-  transform: translateX(-50%);
-  color: var(--color-text);
-  text-align: center;
-  border: 1px solid rgba(234, 247, 250, 0.14);
-  border-radius: 0.85rem;
-  background: rgba(6, 24, 39, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px rgba(0, 7, 14, 0.22);
-}
-
-.plane-ar__instruction p,
-.plane-ar__status p {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.plane-ar__status {
-  top: calc(env(safe-area-inset-top, 0px) + 4.9rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.16rem;
-}
-
-.plane-ar__status span {
-  color: var(--color-text-secondary);
-  font-size: 0.68rem;
-  line-height: 1.45;
-}
+/* iPhone AR Quick Look hand-off panel */
 
 .plane-ar__quicklook {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 10;
-  width: min(370px, calc(100% - 2rem));
-  padding: 1.35rem;
+  width: min(360px, calc(100% - 2rem));
+  max-height: calc(100dvh - 9rem);
+  padding: 1.15rem 1.2rem;
   transform: translate(-50%, -50%);
+  overflow-y: auto;
   color: var(--color-text);
   text-align: center;
-  border: 1px solid rgba(234, 247, 250, 0.15);
-  border-radius: var(--radius-xl);
-  background: rgba(6, 24, 39, 0.95);
+  border: 1px solid rgba(234, 247, 250, 0.14);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(25, 197, 216, 0.16), transparent 50%),
+    rgba(4, 20, 32, 0.87);
   box-shadow: 0 26px 75px rgba(0, 7, 14, 0.5);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
   box-sizing: border-box;
 }
 
@@ -144,23 +222,24 @@
   margin: 0 0 0.3rem;
   color: var(--color-highlight);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .plane-ar__quicklook h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.7rem;
   color: var(--color-text);
-  font-size: 1.3rem;
-  font-weight: 560;
+  font-size: 1.2rem;
+  font-weight: 570;
+  letter-spacing: -0.02em;
 }
 
 .plane-ar__quicklook p {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.72rem;
   color: var(--color-text-secondary);
-  font-size: 0.8rem;
-  line-height: 1.65;
+  font-size: 0.77rem;
+  line-height: 1.62;
 }
 
 .plane-ar__quicklook-link {
@@ -172,10 +251,10 @@
   min-height: 48px;
   padding: 0.75rem 1rem;
   color: var(--color-bg-deep);
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   font-weight: 650;
   text-decoration: none;
-  border-radius: 0.8rem;
+  border-radius: 0.82rem;
   background: linear-gradient(135deg, #8df0ea, #3bd4df);
   box-shadow: 0 10px 26px rgba(0, 7, 14, 0.2);
   box-sizing: border-box;
@@ -188,9 +267,9 @@
 }
 
 .plane-ar__quicklook-hint {
-  margin: 0.85rem 0 0 !important;
+  margin: 0.8rem 0 0 !important;
   color: var(--color-text-muted) !important;
-  font-size: 0.69rem !important;
+  font-size: 0.67rem !important;
   line-height: 1.6 !important;
 }
 
@@ -204,44 +283,22 @@
 }
 
 .plane-ar__quicklook-private {
-  margin: 0 0 0.75rem !important;
+  margin: 0 0 0.7rem !important;
   padding: 0.55rem 0.65rem;
   color: #f0d799 !important;
-  font-size: 0.73rem !important;
+  font-size: 0.71rem !important;
   line-height: 1.55 !important;
   background: rgba(233, 199, 131, 0.09);
   border: 1px solid rgba(233, 199, 131, 0.24);
   border-radius: 0.6rem;
 }
 
-.plane-ar__start-button {
-  min-height: 48px;
-  margin-top: 0.95rem;
-  padding: 0.72rem 1.35rem;
-  color: var(--color-bg-deep);
-  background: linear-gradient(135deg, #8df0ea, #3bd4df);
-  border: 0;
-  border-radius: 999px;
-  font-size: 0.94rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.plane-ar__start-button:active {
-  background: #6edbe5;
-  transform: scale(0.98);
-}
-
-@media (min-width: 769px) {
-  .plane-ar__instruction,
-  .plane-ar__status {
-    top: 4.2rem;
+@media (prefers-reduced-motion: reduce) {
+  .plane-ar__loading-orbit::before {
+    animation: none;
   }
 
-  .plane-ar__status {
-    top: 5rem;
+  .plane-ar__start-button {
+    transition: none;
   }
 }

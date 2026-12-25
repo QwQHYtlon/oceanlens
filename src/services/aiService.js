@@ -2,12 +2,15 @@ import { chatData } from '../data/chatData';
 import { isOceanRelated, OFF_TOPIC_RESPONSE } from '../utils/oceanTopic.js';
 
 const KEYWORD_RULES = [
+  { keywords: ['珊瑚是動物', '動物還是植物', '珊瑚是植物'], responseKey: '珊瑚是動物還是植物？' },
+  { keywords: ['鯊魚', '鰓'], responseKey: '鯊魚如何呼吸？' },
   { keywords: ['珊瑚'], responseKey: '珊瑚白化是什麼原因造成的？' },
   { keywords: ['鮟鱇', '發光', '燈籠魚'], responseKey: '為什麼鮟鱇魚會發光？' },
   { keywords: ['深海', '陽光', '黑暗'], responseKey: '為什麼深海沒有陽光？' },
   { keywords: ['升溫', '暖化', '溫度', '氣候'], responseKey: '海水升溫會造成什麼影響？' },
   { keywords: ['最深', '海溝', '馬里亞納', '深度'], responseKey: '海洋最深的地方有多深？' },
   { keywords: ['塑膠', '垃圾', '微塑膠'], responseKey: '塑膠污染如何影響海洋生物？' },
+  { keywords: ['海洋污染', '污染'], responseKey: '海洋污染會如何影響生態？' },
 ];
 
 const DEFAULT_RESPONSE =

@@ -868,3 +868,11 @@
     flex-basis: 140px;
   }
 }
+
+
+.species__category-chip,
+.species__filter-chip,
+.species__advanced-toggle,
+.species__sort select {
+  min-height: 44px;
+}

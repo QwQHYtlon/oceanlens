@@ -3,12 +3,28 @@ import OceanAiMark from '../OceanAiMark/OceanAiMark';
 import MessageContent from './MessageContent';
 import './ChatMessage.css';
 
+const getMessageTime = (timestamp) => {
+  if (typeof timestamp !== 'number' || Number.isNaN(timestamp)) return null;
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return null;
+  return {
+    iso: date.toISOString(),
+    label: date.toLocaleTimeString('zh-TW', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }),
+    full: date.toLocaleString('zh-TW'),
+  };
+};
+
 const ChatMessage = ({
   message,
   isUser,
   isDemo = false,
   isGuardrail = false,
   isError = false,
+  timestamp,
 }) => {
   const classes = [
     'chat-message',
@@ -18,13 +34,23 @@ const ChatMessage = ({
   ]
     .filter(Boolean)
     .join(' ');
+  const time = getMessageTime(timestamp);
 
   return (
-    <div className={classes}>
+    <article className={classes}>
       <div className="chat-message__avatar" aria-hidden="true">
-        {isUser ? <User size={17} /> : isError ? <CircleAlert size={19} /> : <OceanAiMark size={28} />}
+        {isUser ? <User size={17} /> : isError ? <CircleAlert size={19} /> : <OceanAiMark size={30} />}
       </div>
       <div className="chat-message__content">
+        <div className="chat-message__meta">
+          <span className="chat-message__sender">{isUser ? '你' : 'OceanLens AI'}</span>
+          {time && (
+            <time className="chat-message__time" dateTime={time.iso} title={time.full}>
+              {time.label}
+            </time>
+          )}
+        </div>
+
         <div className="chat-message__bubble">
           {isUser ? (
             <div className="chat-message__text">{message}</div>
@@ -32,8 +58,9 @@ const ChatMessage = ({
             <MessageContent text={message} />
           )}
         </div>
+
         {(isDemo || isGuardrail || isError) && (
-          <div className="chat-message__meta">
+          <div className="chat-message__badges">
             {isError && (
               <span className="chat-message__badge chat-message__badge--error">
                 回覆失敗
@@ -52,7 +79,7 @@ const ChatMessage = ({
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 };
 

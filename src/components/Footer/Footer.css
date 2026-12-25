@@ -177,7 +177,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.2rem 0.25rem;
   background: transparent;
   color: var(--color-text-secondary);

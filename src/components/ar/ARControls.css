@@ -1,64 +1,127 @@
 .ar-controls {
-  position: fixed;
-  bottom: var(--spacing-lg);
-  right: var(--spacing-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-  z-index: var(--z-fixed);
-}
-
-.ar-controls__group {
-  display: flex;
-  gap: var(--spacing-sm);
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-sm);
-  border: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.42rem;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
 }
 
 .ar-controls__button {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  border: none;
-  background: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition-base);
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 70px;
+  padding: 0.5rem 0.28rem 0.46rem;
+  color: var(--color-text);
+  background: rgba(5, 22, 36, 0.64);
+  border: 1px solid rgba(234, 247, 250, 0.13);
+  border-radius: 0.95rem;
+  box-shadow:
+    0 8px 24px rgba(0, 6, 12, 0.18),
+    inset 0 1px 0 rgba(234, 247, 250, 0.04);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-fast);
 }
 
-.ar-controls__button:hover {
-  background: var(--color-accent);
-  color: var(--color-deep-dark);
-  transform: scale(1.05);
+.ar-controls__button:hover:not(:disabled) {
+  background: rgba(16, 52, 74, 0.76);
+  border-color: rgba(123, 231, 224, 0.28);
+}
+
+.ar-controls__button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ar-controls__button:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
 }
 
 .ar-controls__button--active {
-  background: var(--color-accent);
-  color: var(--color-deep-dark);
+  color: #d8ffff;
+  background: rgba(25, 197, 216, 0.16);
+  border-color: rgba(123, 231, 224, 0.48);
+  box-shadow:
+    0 8px 24px rgba(0, 6, 12, 0.2),
+    inset 0 0 0 1px rgba(123, 231, 224, 0.08);
 }
 
-.ar-controls__button:active {
-  transform: scale(0.95);
+.ar-controls__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-@media (max-width: 768px) {
+.ar-controls__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  color: var(--color-highlight);
+}
+
+.ar-controls__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02rem;
+  min-width: 0;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ar-controls__label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.6rem;
+  font-weight: 570;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-controls__meta {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.49rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-controls__button--active .ar-controls__meta {
+  color: #a9f0ed;
+}
+
+@media (max-width: 350px) {
   .ar-controls {
-    bottom: var(--spacing-md);
-    right: var(--spacing-md);
+    gap: 0.32rem;
   }
-  
+
   .ar-controls__button {
-    width: 40px;
-    height: 40px;
+    min-height: 64px;
+    padding-inline: 0.16rem;
   }
-  
-  .ar-controls__group {
-    padding: var(--spacing-xs);
+
+  .ar-controls__label {
+    font-size: 0.54rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-controls__button {
+    transition: none;
   }
 }

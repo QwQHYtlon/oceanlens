@@ -192,6 +192,8 @@ const startCameraPlane = async ({
   registerCleanup,
   setLoadingStep,
   setEngine,
+  setCameraState,
+  interactionRef,
 }) => {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('此瀏覽器不支援相機，請使用最新版 Safari 或 Chrome。');
@@ -199,16 +201,21 @@ const startCameraPlane = async ({
 
   setEngine('camera');
   setLoadingStep('正在開啟相機…');
+  setCameraState('requesting');
 
   let stream = null;
   let video = null;
   let renderer = null;
   let resizeHandler = null;
   let animationActive = false;
+  let activeControls = null;
   const pointerListeners = [];
 
   const cleanup = () => {
     animationActive = false;
+    if (activeControls && interactionRef?.current === activeControls) {
+      interactionRef.current = null;
+    }
     if (renderer) {
       renderer.setAnimationLoop(null);
       renderer.domElement?.remove();
@@ -270,6 +277,7 @@ const startCameraPlane = async ({
       return cleanup;
     }
 
+    setCameraState('active');
     setLoadingStep('正在載入海洋生物…');
 
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -339,10 +347,19 @@ const startCameraPlane = async ({
     anchor.add(marineSnow);
 
     let autoRotate = true;
-    let resumeTimer = null;
+    let interacting = false;
     let lastFrameTime = performance.now();
     let pinchDistance = 0;
     let pointerMap = new Map();
+    const baseScale = 1;
+
+    const reportControls = () => {
+      callbacksRef.current.onControlsChange?.({
+        autoRotate,
+        scale: anchor.scale.x / baseScale,
+        rotation: anchor.rotation.y,
+      });
+    };
 
     const onPointerDown = (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -352,11 +369,7 @@ const startCameraPlane = async ({
         // Pointer capture is optional for older browsers.
       }
       pointerMap.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      autoRotate = false;
-      if (resumeTimer) {
-        clearTimeout(resumeTimer);
-        resumeTimer = null;
-      }
+      interacting = true;
       if (pointerMap.size === 2) {
         const [a, b] = [...pointerMap.values()];
         pinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
@@ -384,6 +397,7 @@ const startCameraPlane = async ({
             2.2,
           );
           anchor.scale.setScalar(nextScale);
+          reportControls();
         }
         pinchDistance = distance;
       }
@@ -392,11 +406,7 @@ const startCameraPlane = async ({
     const onPointerUp = (event) => {
       pointerMap.delete(event.pointerId);
       pinchDistance = 0;
-      if (pointerMap.size === 0) {
-        resumeTimer = setTimeout(() => {
-          autoRotate = true;
-        }, 2200);
-      }
+      interacting = pointerMap.size > 0;
     };
 
     const addPointerListener = (type, handler) => {
@@ -420,7 +430,7 @@ const startCameraPlane = async ({
       if (!animationActive) return;
       const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
       lastFrameTime = time;
-      if (autoRotate) anchor.rotation.y += delta * 0.16;
+      if (autoRotate && !interacting) anchor.rotation.y += delta * 0.16;
       marineSnow.rotation.y = time * 0.00004;
       renderer.render(scene, camera);
     });
@@ -433,6 +443,32 @@ const startCameraPlane = async ({
 
     anchor.remove(placeholder);
     anchor.add(model);
+
+    const controls = {
+      rotate: (delta = Math.PI / 8) => {
+        anchor.rotation.y += delta;
+        reportControls();
+      },
+      scale: (factor = 1.16) => {
+        anchor.scale.setScalar(
+          THREE.MathUtils.clamp(anchor.scale.x * factor, 0.6, 2.2),
+        );
+        reportControls();
+      },
+      setAutoRotate: (value) => {
+        autoRotate = Boolean(value);
+        reportControls();
+      },
+      reset: () => {
+        anchor.rotation.y = -0.25;
+        anchor.scale.setScalar(baseScale);
+        autoRotate = true;
+        reportControls();
+      },
+    };
+    activeControls = controls;
+    if (interactionRef) interactionRef.current = controls;
+    reportControls();
     callbacksRef.current.onAnchorFound?.();
     callbacksRef.current.onReady?.();
 
@@ -456,6 +492,8 @@ const startWebXR = async ({
   registerCleanup,
   setLoadingStep,
   setEngine,
+  setCameraState,
+  interactionRef,
 }) => {
   if (!navigator.xr) return null;
 
@@ -474,10 +512,14 @@ const startWebXR = async ({
   let endHandler = null;
   let sessionEnded = false;
   let cleanupDone = false;
+  let activeControls = null;
 
   const cleanup = () => {
     if (cleanupDone) return;
     cleanupDone = true;
+    if (activeControls && interactionRef?.current === activeControls) {
+      interactionRef.current = null;
+    }
     if (session) {
       if (selectHandler) session.removeEventListener('select', selectHandler);
       if (endHandler) session.removeEventListener('end', endHandler);
@@ -509,6 +551,7 @@ const startWebXR = async ({
       options.domOverlay = { root: domOverlayRoot };
     }
 
+    setCameraState('requesting');
     try {
       session = await navigator.xr.requestSession('immersive-ar', options);
     } catch (error) {
@@ -542,6 +585,7 @@ const startWebXR = async ({
       cleanup();
       return null;
     }
+    setCameraState('active');
 
     const scene = new THREE.Scene();
     addStageLights(scene);
@@ -564,6 +608,44 @@ const startWebXR = async ({
 
     const placeholder = createPlaceholderCreature();
     anchor.add(placeholder);
+
+    let autoRotate = true;
+    let lastFrameTime = 0;
+    let trackingLost = false;
+    let trackingLostSince = 0;
+    const baseScale = 1;
+    const reportControls = () => {
+      callbacksRef.current.onControlsChange?.({
+        autoRotate,
+        scale: anchor.scale.x / baseScale,
+        rotation: anchor.rotation.y,
+      });
+    };
+    const controls = {
+      rotate: (delta = Math.PI / 8) => {
+        anchor.rotation.y += delta;
+        reportControls();
+      },
+      scale: (factor = 1.16) => {
+        anchor.scale.setScalar(
+          THREE.MathUtils.clamp(anchor.scale.x * factor, 0.5, 1.8),
+        );
+        reportControls();
+      },
+      setAutoRotate: (value) => {
+        autoRotate = Boolean(value);
+        reportControls();
+      },
+      reset: () => {
+        anchor.rotation.y = 0;
+        anchor.scale.setScalar(baseScale);
+        autoRotate = true;
+        reportControls();
+      },
+    };
+    activeControls = controls;
+    if (interactionRef) interactionRef.current = controls;
+    reportControls();
 
     const reticle = new THREE.Mesh(
       new THREE.RingGeometry(0.1, 0.14, 32).rotateX(-Math.PI / 2),
@@ -616,10 +698,31 @@ const startWebXR = async ({
     session.addEventListener('end', endHandler);
 
     renderer.setAnimationLoop((time, frame) => {
+      const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = time;
+      if (placed && autoRotate) anchor.rotation.y += delta * 0.16;
       marineSnow.rotation.y = time * 0.00004;
+
       if (frame) {
         const referenceSpace = renderer.xr.getReferenceSpace();
         if (referenceSpace) {
+          const viewerPose = frame.getViewerPose(referenceSpace);
+          if (placed) {
+            if (!viewerPose) {
+              if (!trackingLostSince) trackingLostSince = time;
+              if (!trackingLost && time - trackingLostSince > 700) {
+                trackingLost = true;
+                callbacksRef.current.onAnchorLost?.();
+              }
+            } else {
+              trackingLostSince = 0;
+              if (trackingLost) {
+                trackingLost = false;
+                callbacksRef.current.onAnchorFound?.();
+              }
+            }
+          }
+
           const results = frame.getHitTestResults(hitTestSource);
           if (results.length > 0) {
             lastHit = results[0];
@@ -669,8 +772,10 @@ const startQuickLook = async ({
   setLoadingStep,
   setEngine,
   setQuickLook,
+  setCameraState,
 }) => {
   setEngine('quicklook');
+  setCameraState('external');
   setLoadingStep('正在準備 iPhone 原生 AR 模型…');
 
   let objectUrl = null;
@@ -727,6 +832,7 @@ const startEightWall = async ({
   setLoadingStep,
   setEngine,
   onPrepared,
+  interactionRef,
 }) => {
   setLoadingStep('正在載入 8th Wall 世界追蹤引擎…');
 
@@ -773,6 +879,13 @@ const startEightWall = async ({
   let readySettled = false;
   let resolveReady;
   let rejectReady;
+  let activeControls = null;
+  let autoRotate = true;
+  let interacting = false;
+  let lastFrameTime = 0;
+  let reportControls = () => {};
+  let trackingLost = false;
+  let trackingLimitedSince = 0;
 
   const ready = new Promise((resolve, reject) => {
     resolveReady = (value) => {
@@ -814,6 +927,9 @@ const startEightWall = async ({
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
+    if (activeControls && interactionRef?.current === activeControls) {
+      interactionRef.current = null;
+    }
     for (const { type, handler } of pointerListeners) {
       canvas.removeEventListener(type, handler);
     }
@@ -882,6 +998,43 @@ const startEightWall = async ({
 
         raycaster = new THREE.Raycaster();
         groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        lastFrameTime = performance.now();
+        autoRotate = true;
+        interacting = false;
+        const baseScale = 0.5;
+
+        reportControls = () => {
+          callbacksRef.current.onControlsChange?.({
+            autoRotate,
+            scale: anchor.scale.x / baseScale,
+            rotation: anchor.rotation.y,
+          });
+        };
+        const controls = {
+          rotate: (delta = Math.PI / 8) => {
+            anchor.rotation.y += delta;
+            reportControls();
+          },
+          scale: (factor = 1.16) => {
+            anchor.scale.setScalar(
+              THREE.MathUtils.clamp(anchor.scale.x * factor, 0.25, 1.25),
+            );
+            reportControls();
+          },
+          setAutoRotate: (value) => {
+            autoRotate = Boolean(value);
+            reportControls();
+          },
+          reset: () => {
+            anchor.rotation.y = 0;
+            anchor.scale.setScalar(baseScale);
+            autoRotate = true;
+            reportControls();
+          },
+        };
+        activeControls = controls;
+        if (interactionRef) interactionRef.current = controls;
+        reportControls();
 
         // One-finger drag rotates the animal in place; two-finger pinch
         // scales it; a short tap on the ground moves the anchor.
@@ -892,6 +1045,7 @@ const startEightWall = async ({
           if (!anchor) return;
           if (event.pointerType === 'mouse' && event.button !== 0) return;
           if (pointers.size >= 2) return;
+          interacting = true;
           try {
             canvas.setPointerCapture?.(event.pointerId);
           } catch {
@@ -945,6 +1099,7 @@ const startEightWall = async ({
               1.25,
             );
             anchor.scale.setScalar(nextScale);
+            reportControls();
           }
         };
 
@@ -957,6 +1112,7 @@ const startEightWall = async ({
             // Pointer capture is optional.
           }
           if (!tracked) return;
+          interacting = pointers.size > 0;
 
           if (gesture?.type === 'rotate' && pointers.size === 0) {
             if (!cancelled && gesture.pointerId === event.pointerId) {
@@ -1017,9 +1173,32 @@ const startEightWall = async ({
       }
     },
 
-    onUpdate: () => {
+    onUpdate: ({ processCpuResult } = {}) => {
       if (!camera || !raycaster || !anchor) return;
       marineSnow.rotation.y = performance.now() * 0.00004;
+      const now = performance.now();
+      const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+      if (autoRotate && !interacting) anchor.rotation.y += delta * 0.16;
+
+      // 8th Wall reports its real tracking quality per frame. Defer briefly
+      // before showing Target Lost so momentary limited frames do not flicker.
+      const trackingStatus = processCpuResult?.reality?.trackingStatus;
+      if (placed && trackingStatus) {
+        if (trackingStatus === 'NORMAL') {
+          trackingLimitedSince = 0;
+          if (trackingLost) {
+            trackingLost = false;
+            callbacksRef.current.onAnchorFound?.();
+          }
+        } else if (!trackingLost) {
+          if (!trackingLimitedSince) trackingLimitedSince = now;
+          if (now - trackingLimitedSince > 700) {
+            trackingLost = true;
+            callbacksRef.current.onAnchorLost?.();
+          }
+        }
+      }
 
       const point = getGroundPoint(0, 0);
       if (!point) {
@@ -1095,6 +1274,9 @@ const PlaneARController = ({
   onError,
   onReady,
   onSessionEnd,
+  onStatusChange,
+  onControlsChange,
+  interactionRef,
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isTracking, setIsTracking] = useState(false);
@@ -1104,6 +1286,7 @@ const PlaneARController = ({
   const [loadingTimeout, setLoadingTimeout] = useState(false);
   const [quickLook, setQuickLook] = useState(null);
   const [eightWallStart, setEightWallStart] = useState(null);
+  const [cameraState, setCameraState] = useState('idle');
   const eightWallStartTimerRef = useRef(null);
 
   const containerRef = useRef(null);
@@ -1114,6 +1297,7 @@ const PlaneARController = ({
     onError,
     onReady,
     onSessionEnd,
+    onControlsChange,
   });
   const callbacksRef = useRef({
     onAnchorFound: () => {
@@ -1127,6 +1311,7 @@ const PlaneARController = ({
     onError: (err) => propCallbacksRef.current.onError?.(err),
     onReady: () => propCallbacksRef.current.onReady?.(),
     onSessionEnd: () => propCallbacksRef.current.onSessionEnd?.(),
+    onControlsChange: (state) => propCallbacksRef.current.onControlsChange?.(state),
   });
   const stepRef = useRef('正在啟動 AR…');
 
@@ -1137,8 +1322,22 @@ const PlaneARController = ({
       onError,
       onReady,
       onSessionEnd,
+      onControlsChange,
     };
-  }, [onAnchorFound, onAnchorLost, onError, onReady, onSessionEnd]);
+  }, [onAnchorFound, onAnchorLost, onError, onReady, onSessionEnd, onControlsChange]);
+
+  useEffect(() => {
+    onStatusChange?.({
+      engine,
+      isLoaded,
+      isTracking,
+      loadingStep,
+      loadingTimeout,
+      cameraState,
+      waitingForCameraStart: Boolean(eightWallStart),
+      quickLookReady: Boolean(quickLook),
+    });
+  }, [engine, isLoaded, isTracking, loadingStep, loadingTimeout, cameraState, eightWallStart, quickLook, onStatusChange]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1207,6 +1406,8 @@ const PlaneARController = ({
         setLoadingStep: setStep,
         setEngine,
         setQuickLook,
+        setCameraState,
+        interactionRef,
       };
 
       let cleanup = null;
@@ -1279,7 +1480,7 @@ const PlaneARController = ({
         cleanupRef.current = null;
       }
     };
-  }, [domOverlayRootRef, speciesId]);
+  }, [domOverlayRootRef, speciesId, interactionRef]);
 
   useEffect(
     () => () => {
@@ -1296,6 +1497,7 @@ const PlaneARController = ({
     if (!startCamera) return;
     setEightWallStart(null);
     setLoadingStep('正在啟動 8th Wall 相機與世界追蹤…');
+    setCameraState('requesting');
 
     if (eightWallStartTimerRef.current) clearTimeout(eightWallStartTimerRef.current);
     eightWallStartTimerRef.current = setTimeout(() => {
@@ -1314,6 +1516,7 @@ const PlaneARController = ({
         eightWallStartTimerRef.current = null;
       }
       setLoadingStep('');
+      setCameraState('active');
       setIsLoaded(true);
     } catch (startError) {
       if (eightWallStartTimerRef.current) {
@@ -1339,6 +1542,14 @@ const PlaneARController = ({
     <div className="plane-ar">
       {!isLoaded && (
         <div className="plane-ar__loading" role="status" aria-live="polite">
+          <span className="plane-ar__loading-orbit" aria-hidden="true">
+            <span />
+          </span>
+          <span className="plane-ar__loading-kicker">
+            {eightWallStart || cameraState === 'requesting'
+              ? 'Camera Permission'
+              : 'Initializing AR'}
+          </span>
           <p className="plane-ar__loading-step">{loadingStep}</p>
           {eightWallStart && (
             <>

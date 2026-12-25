@@ -587,3 +587,8 @@
     border-bottom: 0;
   }
 }
+
+
+.ar-hub__chip {
+  min-height: 44px;
+}

@@ -62,8 +62,8 @@ const ARError = ({
       <h3 className="ar-error__title">{title}</h3>
       <p className="ar-error__message">{displayMessage}</p>
       {errorDetails && (
-        <div className="ar-error__debug">
-          <p className="ar-error__debug-title">錯誤詳情：</p>
+        <details className="ar-error__debug">
+          <summary className="ar-error__debug-title">技術詳情</summary>
           <p className="ar-error__debug-item">步驟: {errorDetails.step}</p>
           <p className="ar-error__debug-item">時間: {errorDetails.timestamp}</p>
           <p className="ar-error__debug-item">設備: {errorDetails.userAgent}</p>
@@ -74,7 +74,7 @@ const ARError = ({
               <pre>{errorDetails.stack}</pre>
             </details>
           )}
-        </div>
+        </details>
       )}
       <div className="ar-error__actions">
         {onRetry && (

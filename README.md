@@ -11,8 +11,8 @@
 - **互動式海洋深度探索** - 探索不同深度的海洋環境與生物（含 3D 場景）
 - **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；頁面下方提供相關物種
-- **生態系統模擬** - 即時模擬環境變化對海洋生態的影響
-- **AI 科普助手** - DeepSeek 驅動的海洋限定問答（含 Vercel Serverless 代理與無金鑰示範模式）
+- **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；所有數據明確標示為模擬推演，不是真實監測
+- **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 未接上時明確顯示示範模式，使用策劃好的海洋 Mock 問答
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
 - **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類篩選與載入更多
@@ -404,18 +404,18 @@ npm run dev
 - ✅ 3D 粒子效果與氣泡動畫
 - ✅ 3D 生物模型檢視器（4 個珊瑚掃描 + 352 個低多邊形 GLB，356 種全部完成）
 - ✅ Placeholder 海洋生物（使用幾何體）
-- ⏳ TODO: 其餘珊瑚與海洋生物替換為授權 GLB/GLTF 模型
+- ◐ 待改善：352 個物種使用低多邊形代表模型，可再替換為物種專屬掃描 GLB
 
 ### Phase 3: WebAR ✅ 已完成
 - ✅ 跨平台世界鎖定 AR（8th Wall SLAM；WebXR / AR Quick Look / 相機平面備援）
-- ✅ 相機權限請求處理
+- ✅ 相機權限說明與請求處理（ARPermission）
 - ✅ AR 場景與模型載入
-- ✅ AR 控制器 UI 元件（尚未接入 AR 場景）
+- ✅ AR 控制器 UI 元件（Rotate / Scale / Auto Rotate / Reset 已接入 AR 場景）
 - ✅ AR 資訊卡（生物資訊）
 - ✅ 桌面 Fallback（QR Code）
 - ✅ 載入/錯誤狀態處理
 - ✅ 響應式 AR UI
-- ⏳ TODO: 替換為授權 GLB/GLTF 模型
+- ◐ 待改善：以物種專屬掃描模型取代部分代表模型
 
 ### Phase 3.5: WebAR 優化 ✅ 已完成
 - ✅ AR 使用說明流程（三步驟教學）
@@ -427,9 +427,9 @@ npm run dev
 - ✅ Lazy loading 3D/AR 元件
 - ✅ HTTPS 部署說明文件
 - ✅ Accessibility 改善
-- ⏳ TODO: 替換為授權 GLB/GLTF 模型
-- ⏳ TODO: 實機測試（iOS/Android）
-- ⏳ TODO: HTTPS 生產環境部署
+- ◐ 待改善：以物種專屬掃描模型取代部分代表模型
+- ◐ 實機測試：iPhone Safari 的 8th Wall 相機啟動與 AR 手勢已實測；Android 實機、WebXR 與 Quick Look 備援待多機型驗證
+- ✅ HTTPS 生產環境部署（Vercel）
 
 ### Phase 4: AI API
 - DeepSeek API 整合
@@ -521,8 +521,8 @@ npm run dev
 ### AR 功能特性
 - **相機權限**: 自動請求相機權限，友善處理拒絕
 - **裝置檢測**: 自動檢測 Mobile/Desktop，Desktop 顯示 Fallback
-- **AR 控制器 UI**: 元件已建立，尚未接入 AR 場景
-- **AR 資訊卡**: 顯示生物名稱、英文名稱、深度、簡介
+- **AR 控制器 UI**: `ARControls` 的 Rotate / Scale / Auto Rotate / Reset 已接入目前 anchor，並與拖曳／雙指手勢共用狀態
+- **AR 資訊卡**: `ARInfoCard` 顯示當前生物名稱、英文名稱、深度與簡介
 - **載入狀態**: 優雅的載入動畫
 - **錯誤處理**: 友善的錯誤回退與重試機制
 - **桌面 Fallback**: QR Code placeholder，提示使用手機
@@ -533,21 +533,22 @@ npm run dev
 1. 使用者在 SpeciesDetail 頁面點擊「AR 探索」
 2. 檢測裝置類型（Mobile/Desktop）
 3. Desktop: 顯示 Fallback 與 QR Code
-4. Mobile: 顯示 AR 使用說明
-5. 使用者點擊「開始 AR」
-6. 請求相機權限
-7. 載入 AR 場景與 3D 模型
-8. 模型直接投影到平面後顯示 AR 資訊卡
-9. 使用者可互動操作模型
+4. Mobile: 顯示 Camera Permission 說明畫面
+5. 使用者點擊「允許相機」
+6. 載入 AR 引擎與 3D 模型（Initializing）
+7. Scanning 掃描地面；8th Wall 需要「開啟相機並開始 AR」手勢時會顯示對應按鈕
+8. Tracking 平面鎖定後顯示 Target Found、AR 資訊卡與底部控制
+9. 追蹤品質下降時顯示 Target Lost；可旋轉、縮放或重置模型
 
 ### 平面投影 AR 流程
 
+- **WebAR 體驗介面**：`ARScene` 以全螢幕相機畫面為主體，頂部 OceanLens AR 列顯示實際的 Camera Status／Tracking Status 與關閉按鈕；中間依狀態顯示 Camera Permission、Initializing、Target Scanning、Target Found、Target Lost、Camera Preview 提示；底部提供 Rotate、Scale、Auto Rotate、Reset 大型觸控按鈕與 `ARInfoCard`。狀態文字完全由控制器回報（8th Wall `trackingStatus`、WebXR viewer pose、相機權限事件）驅動，不使用假追蹤畫面，也沒有第二個 `getUserMedia` stream。支援 safe-area insets、100dvh、iPhone Safari 手勢啟動與 Android Chrome。
 - **主要路徑：8th Wall SLAM（Android Chrome 與 iPhone Safari 都可以用）**：動態載入 8th Wall Distributed Engine Binary，使用 6DoF 世界追蹤。畫面中央的準星對準地面平面，約 1.2 秒後模型自動放到該平面；模型、光環、陰影與海洋雪粒子都綁在同一個 anchor，之後手機前後左右移動，模型會留在世界空間中的原位置。在 AR 畫面：單指拖曳可旋轉模型、雙指捏合可縮放、輕點地面可重新定位。引擎第一次使用會從 CDN 下載，需等待數秒；iOS Safari 的相機 API 需要直接的使用者手勢，因此引擎與模型就緒後會出現「開啟相機並開始 AR」按鈕，點擊按鈕並允許相機（及動作與方向）權限後才會啟動世界追蹤。
 - **備援 WebXR**（支援的 Android Chrome）：8th Wall 無法使用時，使用 `immersive-ar` + `hit-test` 偵測平面並建立世界 anchor。
 - **備援 iPhone AR Quick Look**（Safari 且 8th Wall 無法使用時）：請使用一般（非私密瀏覽）分頁；以 `USDZExporter` 產生 USDZ，透過 `rel="ar"` 的 AR Quick Look 連結交給 ARKit。
 - **最後備援：相機平面預覽**（沒有世界追蹤的瀏覽器）：使用後置相機作為背景，提供拖曳旋轉與雙指縮放；畫面會明確標示此模式不支援世界追蹤。
 - 模型載入後會依包圍盒置中、底部對齊平面；AR 場景加入水面光環、模型陰影與海洋雪粒子來模擬水下環境。
-- 原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。
+- 目前架構使用 `PlaneARController`（不是 `MindARController`）；原本的 MindAR 圖片追蹤、`.mind` target 與 marker 檔案已移除。
 
 ### Phase 3.5 完成項目
 
@@ -591,11 +592,20 @@ npm run dev
 ## 目前限制
 
 - **3D 模型**：4 個珊瑚使用真實掃描 GLB，其餘 352 個物種使用 CC0 / CC-BY 低多邊形 GLB；部分物種為相近物種代表，詳情頁會標示。
-- **AR 模型**：356 種全部都有 AR 模型資料與專屬 GLB；採代表模型者已在詳情頁標示。
-- **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。不再需要 AR Marker 或圖片；桌面顯示 QR Code fallback。
-- **AI 助手**：DeepSeek API 與海洋限定已完成；部署環境需設定 `DEEPSEEK_API_KEY`，未設定時使用示範模式。
-- **後端 / 資料庫**：尚未實作登入、學習進度與資料持久化。
-- **AR 控制器元件**：ARControls / ARPermission 尚未接入實際 AR 場景。
+- **AR 模型**：356 種全部都有 AR 模型資料與 GLB；採代表模型者已在詳情頁標示。
+- **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。
+- **AI 助手**：程式與海洋限定規則已完成，但目前線上 `/api/chat` 回報 `configured: false`，因此實際使用「示範模式」的策劃問答；需在 Vercel 設定 `DEEPSEEK_API_KEY` 才會切換即時 DeepSeek 回覆。
+- **後端 / 資料庫**：尚未實作會員登入、雲端資料庫、學習進度、收藏或聊天紀錄持久化。
+
+## 尚未完成 / 建議下一步
+
+1. **接上真正的 AI API（優先）**：在 Vercel 設定 `DEEPSEEK_API_KEY`；目前未設定金鑰時收到的是 Mock 回覆。串流回覆與智譜 API 尚未實作。
+2. **帳號與資料持久化**：登入、收藏、學習進度、對話歷史、跨裝置同步都還沒有；重整頁面後狀態會消失。
+3. **3D / AR 模型精確度**：4 個珊瑚使用掃描 GLB，其餘 352 種為低多邊形代表模型；部分物種共用相近模型。若需要競賽等級的物種辨識，需補物種專屬掃描或授權模型。
+4. **AR 多機型 QA**：Android 實機、WebXR / AR Quick Look 備援流程、低階手機效能與不同光線環境尚未全面測試。
+5. **測試與 CI**：目前 63 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
+6. **模擬實驗室**：目前是前端簡化公式推演，不是真實監測資料；尚未提供儲存情境、匯出、分享或重播。
+7. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
 
 ## 授權
 

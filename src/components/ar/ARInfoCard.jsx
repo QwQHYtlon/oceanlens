@@ -1,20 +1,18 @@
 import './ARInfoCard.css';
 
-const ARInfoCard = ({ 
-  name, 
-  englishName, 
-  depth, 
-  description 
-}) => {
+const ARInfoCard = ({ name, englishName, depth, description }) => {
   return (
-    <div className="ar-info-card">
-      <h3 className="ar-info-card__name">{name}</h3>
-      <p className="ar-info-card__english">{englishName}</p>
-      <div className="ar-info-card__meta">
-        <span className="ar-info-card__depth">深度：{depth}</span>
+    <aside className="ar-info-card" aria-label={`${name} 生物資訊`}>
+      <div className="ar-info-card__head">
+        <div className="ar-info-card__title-group">
+          <span className="ar-info-card__eyebrow">Current Species</span>
+          <h3 className="ar-info-card__name">{name}</h3>
+          {englishName && <p className="ar-info-card__english">{englishName}</p>}
+        </div>
+        {depth && <span className="ar-info-card__depth">深度 · {depth}</span>}
       </div>
       <p className="ar-info-card__description">{description}</p>
-    </div>
+    </aside>
   );
 };
 
