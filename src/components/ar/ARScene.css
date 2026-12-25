@@ -2,7 +2,6 @@
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100dvh;
   background: var(--color-deep-dark);
   z-index: var(--z-modal);
   display: flex;

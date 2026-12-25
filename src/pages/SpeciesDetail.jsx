@@ -1,4 +1,5 @@
 import { useMemo, useState, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Box, Ruler, Utensils, Shield, Smartphone } from 'lucide-react';
@@ -247,17 +248,19 @@ const SpeciesDetail = () => {
         </motion.div>
       </div>
 
-      {showAR && (
-        <Suspense
-          fallback={
-            <div className="species-detail__ar-loading">
-              <Loading3D message="正在載入 AR 體驗…" />
-            </div>
-          }
-        >
-          <ARScene speciesId={id} onClose={() => setShowAR(false)} />
-        </Suspense>
-      )}
+      {showAR &&
+        createPortal(
+          <Suspense
+            fallback={
+              <div className="species-detail__ar-loading">
+                <Loading3D message="正在載入 AR 體驗…" />
+              </div>
+            }
+          >
+            <ARScene speciesId={id} onClose={() => setShowAR(false)} />
+          </Suspense>,
+          document.body,
+        )}
     </div>
   );
 };

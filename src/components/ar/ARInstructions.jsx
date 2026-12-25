@@ -18,7 +18,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">允許相機權限</h3>
               <p className="ar-instructions__step-desc">
-                點擊「開始 AR」並允許瀏覽器使用相機
+                點「開始 AR」並允許相機權限
               </p>
             </div>
           </div>
@@ -28,7 +28,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">對準地面或桌面</h3>
               <p className="ar-instructions__step-desc">
-                將手機鏡頭稍微朝下，對準平坦的地面或桌面
+                鏡頭稍微朝下，對準平坦的地面或桌面
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
             <div className="ar-instructions__step-content">
               <h3 className="ar-instructions__step-title">觀看海洋生物</h3>
               <p className="ar-instructions__step-desc">
-                模型會直接投影到平面上，不需要圖片或 QR Code；iPhone 的 AR Quick Look 請在偵測到平面後輕點螢幕放置
+                模型會投影到平面。iPhone AR Quick Look 偵測到平面後，輕點螢幕放置。
               </p>
             </div>
           </div>
@@ -46,7 +46,7 @@ const ARInstructions = ({ onStart, onCancel }) => {
         
         <div className="ar-instructions__note">
           <Eye size={16} />
-          <span>提示：光線充足、平坦的表面能讓投影更穩定</span>
+          <span>提示：選有紋理的地面或桌面，鏡頭慢速左右移動，更容易偵測平面</span>
         </div>
         
         <div className="ar-instructions__actions">

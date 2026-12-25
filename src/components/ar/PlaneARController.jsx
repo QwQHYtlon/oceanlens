@@ -941,7 +941,8 @@ const PlaneARController = ({
             <span>在 AR 中查看</span>
           </a>
           <p className="plane-ar__quicklook-hint">
-            模型由 ARKit 鎖定在平面上，移動手機時位置不會跟著畫面移動。
+            若輕點後沒有反應：請把鏡頭對著有紋理的地面或桌面，慢慢左右移動手機，
+            等 ARKit 重新偵測平面。模型鎖定後，移動手機時位置不會跟著畫面移動。
           </p>
         </div>
       )}
