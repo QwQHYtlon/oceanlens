@@ -157,6 +157,34 @@
   border-color: rgba(123, 231, 224, 0.28);
 }
 
+.models-page__accuracy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  padding: 0.15rem 0.05rem 0.3rem;
+}
+
+.models-page__accuracy-label {
+  margin-right: 0.15rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.models-page__chip--accuracy {
+  min-height: 34px;
+}
+
+.models-page__chip--accuracy[data-accuracy-filter="representative"]:not(.models-page__chip--active) {
+  color: #e8c895;
+  border-color: rgba(255, 204, 102, 0.18);
+}
+
 .models-page__chip--active {
   color: var(--color-bg-deep);
   background: linear-gradient(135deg, #8df0ea, #3bd4df);

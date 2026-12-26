@@ -6,14 +6,18 @@ import Button from '../components/Button/Button';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData } from '../data/speciesData';
 import { getSpecies3DModel } from '../data/species3D';
+import {
+  MODEL_ACCURACY_SUMMARY,
+  getSpeciesModelAccuracy,
+} from '../utils/modelAccuracy';
 import './ModelGallery.css';
 
 const PAGE_SIZE = 24;
-const SCANNED_CORAL_IDS = ['coral', 'red-coral', 'cold-water-coral', 'indian-ocean-coral'];
 
 const ModelGallery = () => {
   useDocumentTitle('3D 模型圖鑑');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [accuracyFilter, setAccuracyFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const deferredSearch = useDeferredValue(searchTerm);
@@ -24,10 +28,6 @@ const ModelGallery = () => {
     () => speciesData.filter((species) => getSpecies3DModel(species.id)),
     [],
   );
-
-  const scannedCount = modeledSpecies.filter((species) =>
-    SCANNED_CORAL_IDS.includes(species.id),
-  ).length;
 
   const categories = useMemo(() => {
     const counts = new Map();
@@ -47,14 +47,17 @@ const ModelGallery = () => {
           `${species.name} ${species.englishName} ${species.category} ${species.habitat}`
             .toLowerCase()
             .includes(normalizedQuery);
-        return matchesCategory && matchesQuery;
+        const matchesAccuracy =
+          accuracyFilter === 'all' || getSpeciesModelAccuracy(species.id).key === accuracyFilter;
+        return matchesCategory && matchesQuery && matchesAccuracy;
       }),
-    [modeledSpecies, normalizedQuery, selectedCategory],
+    [accuracyFilter, modeledSpecies, normalizedQuery, selectedCategory],
   );
 
   const visible = filtered.slice(0, visibleCount);
   const remaining = Math.max(filtered.length - visible.length, 0);
-  const hasFilters = selectedCategory !== 'all' || searchTerm.trim() !== '';
+  const hasFilters =
+    selectedCategory !== 'all' || accuracyFilter !== 'all' || searchTerm.trim() !== '';
 
   const selectCategory = (category) => {
     setSelectedCategory(category);
@@ -74,8 +77,16 @@ const ModelGallery = () => {
   const clearAll = () => {
     setSearchTerm('');
     setSelectedCategory('all');
+    setAccuracyFilter('all');
     setVisibleCount(PAGE_SIZE);
   };
+
+  const accuracyFilters = [
+    { key: 'all', label: '全部', count: MODEL_ACCURACY_SUMMARY.total },
+    { key: 'scan', label: '掃描標本', count: MODEL_ACCURACY_SUMMARY.scan },
+    { key: 'dedicated', label: '專屬模型', count: MODEL_ACCURACY_SUMMARY.dedicated },
+    { key: 'representative', label: '代表模型', count: MODEL_ACCURACY_SUMMARY.representative },
+  ];
 
   return (
     <div className="models-page">
@@ -98,8 +109,10 @@ const ModelGallery = () => {
         <div className="models-page__note">
           <Sparkles size={16} aria-hidden="true" />
           <p>
-            {scannedCount} 個真實珊瑚掃描 + {modeledSpecies.length - scannedCount} 個 CC0 / CC-BY
-            低多邊形模型。部分物種使用相近物種代表，詳情頁會清楚標示。
+            356 種物種中，{MODEL_ACCURACY_SUMMARY.scan} 種使用研究機構掃描標本、
+            {MODEL_ACCURACY_SUMMARY.dedicated} 種使用專屬模型、
+            {MODEL_ACCURACY_SUMMARY.representative} 種使用代表模型；代表模型以相近物種示意，
+            詳情頁與 AR 資訊卡會清楚標示。所有模型展示比例已正規化，非真實尺寸。
           </p>
         </div>
 
@@ -155,6 +168,35 @@ const ModelGallery = () => {
           </div>
         </div>
 
+        <div
+          className="models-page__accuracy-row"
+          role="group"
+          aria-label="依模型精確度篩選 3D 模型"
+        >
+          <span className="models-page__accuracy-label">模型精確度</span>
+          {accuracyFilters.map((item) => {
+            const active = accuracyFilter === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                className={`models-page__chip models-page__chip--accuracy ${
+                  active ? 'models-page__chip--active' : ''
+                }`}
+                onClick={() => {
+                  setAccuracyFilter(item.key);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                aria-pressed={active}
+                data-accuracy-filter={item.key}
+              >
+                {item.label}
+                <span>{item.count}</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="models-page__meta">
           <span className="models-page__count" aria-live="polite">
             <Box size={15} aria-hidden="true" />
@@ -164,7 +206,7 @@ const ModelGallery = () => {
           <span className="models-page__meta-side">
             {hasFilters ? (
               <button type="button" className="models-page__clear" onClick={clearAll}>
-                清除搜尋與分類
+                清除搜尋與篩選
               </button>
             ) : (
               '所有模型皆可在詳情頁以 3D 或 AR 開啟'
@@ -184,9 +226,9 @@ const ModelGallery = () => {
               <Search size={28} />
             </span>
             <h2>找不到符合條件的 3D 模型</h2>
-            <p>試試其他關鍵字，或切換分類。</p>
+            <p>試試其他關鍵字，或切換分類與模型精確度。</p>
             <Button variant="secondary" size="medium" onClick={clearAll}>
-              清除搜尋與分類
+              清除搜尋與篩選
             </Button>
           </div>
         )}

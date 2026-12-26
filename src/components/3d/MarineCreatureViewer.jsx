@@ -2,11 +2,12 @@ import { Suspense, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Box3, Vector3 } from 'three';
-import { RefreshCw, RotateCcw } from 'lucide-react';
+import { Info, RefreshCw, RotateCcw } from 'lucide-react';
 import MarineCreature from './MarineCreature';
 import CameraController from './CameraController';
 import Fallback3D from './Fallback3D';
 import { getSpecies3DModel } from '../../data/species3D';
+import { getModelAccuracy } from '../../utils/modelAccuracy';
 import './MarineCreatureViewer.css';
 
 const FALLBACK_CAMERA = {
@@ -96,6 +97,7 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId, variant = 'def
   const isHero = variant === 'hero';
   const [error, setError] = useState(false);
   const modelConfig = getSpecies3DModel(speciesId);
+  const modelAccuracy = getModelAccuracy(modelConfig);
   const [dpr] = useState(() => {
     if (typeof window === 'undefined') return [1, 2];
     return window.matchMedia('(max-width: 768px)').matches ? [1, 1.5] : [1, 2];
@@ -120,7 +122,15 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId, variant = 'def
         <div className="creature-viewer__header">
           <div className="creature-viewer__heading">
             <span className="creature-viewer__eyebrow">Interactive 3D specimen</span>
-            <p className="creature-viewer__title">3D 模型</p>
+            <p className="creature-viewer__title">
+              3D 模型
+              <span
+                className={`creature-viewer__accuracy-badge creature-viewer__accuracy-badge--${modelAccuracy.tone}`}
+                data-model-accuracy={modelAccuracy.key}
+              >
+                {modelAccuracy.label}
+              </span>
+            </p>
             <p className="creature-viewer__model">
               {modelConfig ? modelConfig.modelName : '示意模型'}
             </p>
@@ -173,6 +183,14 @@ const MarineCreatureViewer = ({ creatureType = 'fish', speciesId, variant = 'def
       {!isHero && (
         <div className="creature-viewer__hints">
           <p className="creature-viewer__hint">拖曳以旋轉 · 滾輪或雙指縮放</p>
+          <p className={`creature-viewer__accuracy-note creature-viewer__accuracy-note--${modelAccuracy.tone}`}>
+            <Info size={12} aria-hidden="true" />
+            <span>
+              {modelAccuracy.description}
+              {modelAccuracy.referenceText ? `（${modelAccuracy.referenceText}）` : ''}
+              {' '}展示比例已正規化，非真實尺寸。
+            </span>
+          </p>
           {modelConfig ? (
             <p className="creature-viewer__credit">
               3D 模型：{modelConfig.modelName} · {modelConfig.credit} ·{' '}

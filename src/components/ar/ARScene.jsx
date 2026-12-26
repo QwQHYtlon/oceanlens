@@ -7,6 +7,7 @@ import ARPermission from './ARPermission';
 import ARInfoCard from './ARInfoCard';
 import ARControls from './ARControls';
 import { getARModelData, getARModelInfo } from '../../data/arModels';
+import { getSpeciesModelAccuracy } from '../../utils/modelAccuracy';
 import './ARScene.css';
 
 const detectMobileOrTablet = () => {
@@ -382,6 +383,7 @@ const ARScene = ({ speciesId, onClose }) => {
               englishName={arModelInfo.englishName}
               depth={arModelInfo.depth}
               description={arModelInfo.description}
+              modelAccuracy={getSpeciesModelAccuracy(speciesId)}
             />
           )}
 

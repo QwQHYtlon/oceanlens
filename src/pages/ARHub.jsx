@@ -19,6 +19,7 @@ import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData } from '../data/speciesData';
 import { getARModelData } from '../data/arModels';
+import { getSpeciesModelAccuracy } from '../utils/modelAccuracy';
 import './ARHub.css';
 
 const MarineCreatureViewer = lazy(() => import('../components/3d/MarineCreatureViewer'));
@@ -40,6 +41,7 @@ const ARHub = () => {
   const [showAR, setShowAR] = useState(false);
   const selectedSpecies = getSpecies(initialId) ?? getSpecies(FEATURED_IDS[0]);
   const hasARModel = Boolean(getARModelData(selectedSpecies.id));
+  const modelAccuracy = getSpeciesModelAccuracy(selectedSpecies.id);
   const featuredSpecies = FEATURED_IDS.map(getSpecies).filter(Boolean);
 
   const handleSelect = (speciesId) => {
@@ -139,6 +141,19 @@ const ARHub = () => {
             <h2 className="ar-hub__panel-title">{selectedSpecies.name}</h2>
             <p className="ar-hub__panel-english">{selectedSpecies.englishName}</p>
             <p className="ar-hub__panel-description">{selectedSpecies.description}</p>
+
+            <p
+              className={`ar-hub__accuracy ar-hub__accuracy--${modelAccuracy.tone}`}
+              data-model-accuracy={modelAccuracy.key}
+            >
+              <span className="ar-hub__accuracy-label">{modelAccuracy.label}</span>
+              <span>
+                {modelAccuracy.referenceText
+                  ? `${modelAccuracy.referenceText}，非本物種精確形態。`
+                  : modelAccuracy.description}
+              </span>
+              <span className="ar-hub__accuracy-scale">展示比例非真實尺寸</span>
+            </p>
 
             <dl className="ar-hub__meta">
               <div>

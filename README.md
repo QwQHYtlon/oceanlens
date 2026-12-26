@@ -10,14 +10,14 @@
 - **Premium Deep Ocean 設計系統** - Inter / Noto Sans TC、深海藍黑背景、青藍強調色、玻璃表面與一致的互動層級
 - **互動式海洋深度探索** - 探索不同深度的海洋環境與生物（含 3D 場景）
 - **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹；可用愛心收藏物種，並以「我的收藏」篩選；登入後可同步到其他裝置（未登入時儲存在本機瀏覽器）
-- **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；頁面下方提供相關物種
+- **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；檢視器會標示掃描標本／專屬模型／代表模型，頁面下方提供相關物種
 - **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；所有數據明確標示為模擬推演，不是真實監測
 - **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
-- **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類篩選與載入更多
+- **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類與模型精確度篩選（掃描標本／專屬模型／代表模型）與載入更多
 - **模型導覽** - 物種詳情頁可跳到上一個／下一個 3D 模型，或返回 3D 圖鑑
-- **模型狀態標示** - 無專屬 GLB 的物種顯示「示意模型」；AR 入口依裝置支援度顯示「AR 體驗 · 開發中」或 WebXR／Quick Look 狀態，不會在未取得世界追蹤時回報鎖定狀態
+- **模型精確度標示** - 356 種全部有 GLB，但僅 4 種為掃描標本、150 種為專屬模型、202 種為代表模型；詳情頁、3D 圖鑑、AR Hub 與 AR 資訊卡都會清楚標示，並註明展示比例非真實尺寸。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)
 - **Supabase 帳號與雲端同步** - `/account` 提供 Email／密碼註冊、登入與登出；收藏與 AI 對話跨裝置同步，並以 Row Level Security 保護每位使用者自己的資料。未登入時仍使用本機模式。
 - **WebAR 探索體驗** - `/ar` AR 入口可選擇 6 種展示生物、預覽 3D 模型並開啟 AR；物種詳情頁提供「進入 AR 體驗」入口與明確的開發狀態。4 個珊瑚 + 352 個低多邊形物種已接入專用 GLB
 
@@ -54,6 +54,12 @@
 - 來源：[8th Wall Distributed Engine Binary](https://8thwall.org/docs/engine/overview)（`@8thwall/engine-binary`，Niantic Spatial，binary-only license）
 - 動態從 `https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js` 載入，無需 App Key
 - 用途：iOS Safari 與 Android Chrome 的 6DoF 世界追蹤（SLAM）
+
+## 3D / AR 模型精確度
+
+- **現況**：356 種物種、150 個 GLB；4 個掃描標本、150 個專屬模型、202 個代表模型，67 組模型為多物種共用。所有模型展示比例已正規化，非真實尺寸。
+- **UI 揭露**：物種詳情 3D 檢視器、`/3d-models` 精確度篩選、AR Hub 與 AR 資訊卡都會顯示精度等級與「代表模型」說明。
+- **完整審計、代表模型分布與升級順序**：[docs/3D_MODEL_ACCURACY.md](docs/3D_MODEL_ACCURACY.md)
 
 ## 首頁圖片來源
 
@@ -114,6 +120,8 @@ src/
 │   ├── species3D.js    # 3D 模型資料（含四個珊瑚 GLB）
 │   └── arModels.js     # AR 模型資料
 ├── services/           # 服務層
+│   ├── cloudState.js   # Supabase 雲端狀態讀寫
+│   ├── syncLogic.js    # 同步合併與衝突策略
 │   └── aiService.js    # AI 服務（DeepSeek + 示範模式）
 ├── styles/             # 樣式檔案
 │   ├── variables.css   # CSS 變數
@@ -635,18 +643,18 @@ npm run dev
 
 ## 目前限制
 
-- **3D 模型**：4 個珊瑚使用真實掃描 GLB，其餘 352 個物種使用 CC0 / CC-BY 低多邊形 GLB；部分物種為相近物種代表，詳情頁會標示。
+- **3D 模型**：4 個珊瑚使用掃描 GLB，150 種使用專屬低多邊形模型，202 種使用代表模型（以相近物種示意）；所有模型展示比例已正規化，非真實尺寸。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 - **AR 模型**：356 種全部都有 AR 模型資料與 GLB；採代表模型者已在詳情頁標示。
 - **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。
 - **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`）；若之後移除金鑰，會自動退回示範模式。
-- **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已接入（需依 `supabase/README.md` 完成專案與環境變數設定）；學習進度、最近瀏覽、模擬情境存檔等其他資料尚未持久化。
+- **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已設定並使用中；學習進度、最近瀏覽、模擬情境存檔等其他資料尚未持久化。
 
 ## 尚未完成 / 建議下一步
 
-1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已接入、待完成 Supabase 專案設定與線上驗證；學習進度、最近瀏覽與模擬情境存檔尚未實作。
-2. **3D / AR 模型精確度**：4 個珊瑚使用掃描 GLB，其餘 352 種為低多邊形代表模型；部分物種共用相近模型。若需要競賽等級的物種辨識，需補物種專屬掃描或授權模型。
+1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已完成並於線上驗證；學習進度、最近瀏覽與模擬情境存檔尚未實作。
+2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露與尺度說明；實際替換 202 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 3. **AR 多機型 QA**：Android 實機、WebXR / AR Quick Look 備援流程、低階手機效能與不同光線環境尚未全面測試。
-4. **測試與 CI**：目前 68 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
+4. **測試與 CI**：目前 70 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
 5. **模擬實驗室**：目前是前端簡化公式推演，不是真實監測資料；尚未提供儲存情境、匯出、分享或重播。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
 7. **AI 進階功能**：DeepSeek 已接通；串流回覆與智譜 API 尚未實作。

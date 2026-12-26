@@ -308,6 +308,48 @@
   line-height: 1.78;
 }
 
+.ar-hub__accuracy {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin: 0.8rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.64rem;
+  line-height: 1.6;
+}
+
+.ar-hub__accuracy-label {
+  flex-shrink: 0;
+  padding: 0.1rem 0.35rem;
+  color: var(--color-highlight);
+  border: 1px solid rgba(123, 231, 224, 0.2);
+  border-radius: 999px;
+  background: rgba(25, 197, 216, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  line-height: 1.55;
+}
+
+.ar-hub__accuracy--representative .ar-hub__accuracy-label {
+  color: #ffd08a;
+  border-color: rgba(255, 204, 102, 0.28);
+  background: rgba(255, 204, 102, 0.08);
+}
+
+.ar-hub__accuracy--scan .ar-hub__accuracy-label {
+  color: #b9f5cf;
+  border-color: rgba(102, 216, 193, 0.3);
+  background: rgba(102, 216, 193, 0.09);
+}
+
+.ar-hub__accuracy-scale {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  opacity: 0.8;
+}
+
 .ar-hub__meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
