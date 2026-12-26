@@ -1,5 +1,6 @@
-import { chatData } from '../data/chatData';
+import { chatData } from '../data/chatData.js';
 import { isOceanRelated, OFF_TOPIC_RESPONSE } from '../utils/oceanTopic.js';
+import { readSseStream } from '../utils/sse.js';
 
 const KEYWORD_RULES = [
   { keywords: ['珊瑚是動物', '動物還是植物', '珊瑚是植物'], responseKey: '珊瑚是動物還是植物？' },
@@ -75,6 +76,7 @@ export const aiService = {
           state: 'configured',
           configured: true,
           model: data.model || 'deepseek-chat',
+          streaming: Boolean(data.streaming),
         };
       }
 
@@ -86,9 +88,9 @@ export const aiService = {
         };
       }
 
-      return { state: 'demo', configured: false, model: 'demo' };
+      return { state: 'demo', configured: false, model: 'demo', streaming: false };
     } catch {
-      return { state: 'offline', configured: false, model: 'demo' };
+      return { state: 'offline', configured: false, model: 'demo', streaming: false };
     }
   },
 
@@ -155,6 +157,125 @@ export const aiService = {
       blocked: Boolean(data.blocked),
       isDemo: false,
       model: data.model || 'deepseek-chat',
+    };
+  },
+
+  async sendMessageStream(message, history = [], { onDelta, signal } = {}) {
+    const text = message.trim();
+    if (!text) {
+      throw new AiServiceError('EMPTY_MESSAGE', '請輸入問題。');
+    }
+
+    if (!isOceanRelated(text)) {
+      return {
+        success: true,
+        response: OFF_TOPIC_RESPONSE,
+        blocked: true,
+        isDemo: false,
+        model: 'ocean-guard',
+      };
+    }
+
+    let response;
+    try {
+      response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'text/event-stream, application/json',
+        },
+        body: JSON.stringify({ message: text, history, stream: true }),
+        signal,
+      });
+    } catch (error) {
+      if (error?.name === 'AbortError') throw error;
+      throw new AiServiceError(
+        'NETWORK_ERROR',
+        '目前無法連線到 AI 服務，請確認網路後再試。',
+      );
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('text/event-stream') && response.body) {
+      let fullText = '';
+      let model = 'deepseek-chat';
+      let streamError = null;
+
+      try {
+        await readSseStream(response.body, (event) => {
+          if (!event || typeof event !== 'object') return;
+          if (event.type === 'delta' && typeof event.text === 'string') {
+            fullText += event.text;
+            onDelta?.(event.text, fullText);
+          } else if (event.type === 'done') {
+            if (event.model) model = event.model;
+          } else if (event.type === 'error') {
+            streamError = new AiServiceError(
+              event.code || 'AI_STREAM_ERROR',
+              event.message || 'AI 回覆中斷，請稍後再試。',
+            );
+            streamError.partialText = fullText;
+          }
+        });
+      } catch (error) {
+        if (error?.name === 'AbortError') throw error;
+        const streamFailure = new AiServiceError(
+          'AI_STREAM_ERROR',
+          'AI 串流回覆中斷，請稍後再試。',
+        );
+        streamFailure.partialText = fullText;
+        throw streamFailure;
+      }
+
+      if (streamError) throw streamError;
+      if (!fullText.trim()) {
+        throw new AiServiceError(
+          'AI_EMPTY_RESPONSE',
+          'AI 目前沒有產生回覆，請換個方式再問一次。',
+        );
+      }
+
+      return {
+        success: true,
+        response: fullText,
+        blocked: false,
+        isDemo: false,
+        model,
+        streamed: true,
+      };
+    }
+
+    const data = await readJson(response);
+
+    if (response.status === 503 && data?.code === 'AI_NOT_CONFIGURED') {
+      return {
+        ...createDemoResponse(text),
+        reason: 'not_configured',
+      };
+    }
+
+    if (!data) {
+      // Local `vite` preview has no serverless function; keep the demo usable.
+      return {
+        ...createDemoResponse(text),
+        reason: 'api_unavailable',
+      };
+    }
+
+    if (!response.ok || data.success === false) {
+      throw new AiServiceError(
+        data.code || 'AI_ERROR',
+        data.message || 'AI 服務暫時無法回應，請稍後再試。',
+      );
+    }
+
+    return {
+      success: true,
+      response: data.response,
+      blocked: Boolean(data.blocked),
+      isDemo: false,
+      model: data.model || 'deepseek-chat',
+      streamed: false,
     };
   },
 

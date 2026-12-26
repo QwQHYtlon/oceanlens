@@ -24,6 +24,7 @@ const ChatMessage = ({
   isDemo = false,
   isGuardrail = false,
   isError = false,
+  isStreaming = false,
   timestamp,
 }) => {
   const classes = [
@@ -31,19 +32,25 @@ const ChatMessage = ({
     `chat-message--${isUser ? 'user' : 'ai'}`,
     isGuardrail ? 'chat-message--guardrail' : '',
     isError ? 'chat-message--error' : '',
+    isStreaming ? 'chat-message--streaming' : '',
   ]
     .filter(Boolean)
     .join(' ');
   const time = getMessageTime(timestamp);
 
   return (
-    <article className={classes}>
+    <article className={classes} aria-busy={isStreaming || undefined}>
       <div className="chat-message__avatar" aria-hidden="true">
         {isUser ? <User size={17} /> : isError ? <CircleAlert size={19} /> : <OceanAiMark size={30} />}
       </div>
       <div className="chat-message__content">
         <div className="chat-message__meta">
           <span className="chat-message__sender">{isUser ? '你' : 'OceanLens AI'}</span>
+          {isStreaming && (
+            <span className="chat-message__streaming" aria-hidden="true">
+              正在回覆…
+            </span>
+          )}
           {time && (
             <time className="chat-message__time" dateTime={time.iso} title={time.full}>
               {time.label}
@@ -55,7 +62,10 @@ const ChatMessage = ({
           {isUser ? (
             <div className="chat-message__text">{message}</div>
           ) : (
-            <MessageContent text={message} />
+            <>
+              <MessageContent text={message} />
+              {isStreaming && <span className="chat-message__cursor" aria-hidden="true" />}
+            </>
           )}
         </div>
 

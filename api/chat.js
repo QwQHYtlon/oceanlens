@@ -11,6 +11,8 @@ const DEFAULT_API_URL = 'https://api.deepseek.com/chat/completions';
 const MODEL = process.env.DEEPSEEK_MODEL?.trim() || DEFAULT_MODEL;
 const API_URL = process.env.DEEPSEEK_API_URL?.trim() || DEFAULT_API_URL;
 const REQUEST_TIMEOUT_MS = 30_000;
+const STREAM_TIMEOUT_MS = 55_000;
+const STREAM_HEARTBEAT_MS = 15_000;
 const RATE_LIMIT = 12;
 const RATE_WINDOW_MS = 60_000;
 const MAX_HISTORY = 8;
@@ -124,12 +126,171 @@ const getUpstreamError = (status) => {
   };
 };
 
+const writeSseEvent = (res, payload) => {
+  if (res.writableEnded || res.destroyed) return false;
+  try {
+    res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// Proxy DeepSeek's OpenAI-compatible SSE stream into a small OceanLens event
+// protocol: {type:'delta', text}, {type:'done', model, usage}, {type:'error'}.
+// Keeping the mapping here means the browser never sees provider credentials
+// or raw upstream error details.
+const streamUpstreamToSse = async ({ upstream, res, controller, timeout }) => {
+  let clientClosed = false;
+  let heartbeat = null;
+  const handleClientClose = () => {
+    clientClosed = true;
+    controller.abort();
+  };
+  res.on?.('close', handleClientClose);
+
+  const finish = () => {
+    if (heartbeat) clearInterval(heartbeat);
+    res.off?.('close', handleClientClose);
+    clearTimeout(timeout);
+    if (!clientClosed && !res.writableEnded && !res.destroyed) res.end();
+  };
+
+  try {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders?.();
+    res.write(': oceanlens-stream\n\n');
+    heartbeat = setInterval(() => {
+      if (!res.writableEnded && !res.destroyed) res.write(': ping\n\n');
+    }, STREAM_HEARTBEAT_MS);
+
+    const contentType = upstream.headers.get('content-type') || '';
+    if (!contentType.includes('text/event-stream')) {
+      // Compatible providers may ignore stream:true and return one JSON body.
+      let data;
+      try {
+        data = await upstream.json();
+      } catch {
+        writeSseEvent(res, {
+          type: 'error',
+          code: 'AI_INVALID_RESPONSE',
+          message: 'AI 服務回傳格式異常，請稍後再試。',
+        });
+        return;
+      }
+      const text = data?.choices?.[0]?.message?.content?.trim();
+      if (!text) {
+        writeSseEvent(res, {
+          type: 'error',
+          code: 'AI_EMPTY_RESPONSE',
+          message: 'AI 目前沒有產生回覆，請換個方式再問一次。',
+        });
+        return;
+      }
+      writeSseEvent(res, { type: 'delta', text });
+      writeSseEvent(res, {
+        type: 'done',
+        model: data.model || MODEL,
+        usage: data.usage || null,
+      });
+      return;
+    }
+
+    if (!upstream.body) {
+      writeSseEvent(res, {
+        type: 'error',
+        code: 'AI_EMPTY_RESPONSE',
+        message: 'AI 目前沒有產生回覆，請換個方式再問一次。',
+      });
+      return;
+    }
+
+    const reader = upstream.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullText = '';
+    let responseModel = MODEL;
+    let usage = null;
+
+    const handleData = (dataText) => {
+      if (!dataText || dataText === '[DONE]') return;
+      let packet;
+      try {
+        packet = JSON.parse(dataText);
+      } catch {
+        return;
+      }
+      if (packet?.error) {
+        const error = new Error(packet.error.message || 'Upstream stream error');
+        error.upstreamEvent = true;
+        throw error;
+      }
+      if (packet?.model) responseModel = packet.model;
+      if (packet?.usage) usage = packet.usage;
+      const delta = packet?.choices?.[0]?.delta?.content;
+      if (typeof delta === 'string' && delta) {
+        fullText += delta;
+        writeSseEvent(res, { type: 'delta', text: delta });
+      }
+    };
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let newlineIndex;
+      while ((newlineIndex = buffer.indexOf('\n')) !== -1) {
+        const line = buffer.slice(0, newlineIndex).trim();
+        buffer = buffer.slice(newlineIndex + 1);
+        if (line.startsWith('data:')) handleData(line.slice(5).trim());
+      }
+    }
+    buffer += decoder.decode();
+    if (buffer.trim()) {
+      for (const line of buffer.split('\n')) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('data:')) handleData(trimmed.slice(5).trim());
+      }
+    }
+
+    if (!fullText.trim()) {
+      writeSseEvent(res, {
+        type: 'error',
+        code: 'AI_EMPTY_RESPONSE',
+        message: 'AI 目前沒有產生回覆，請換個方式再問一次。',
+      });
+    } else {
+      writeSseEvent(res, { type: 'done', model: responseModel, usage });
+    }
+  } catch (error) {
+    if (!clientClosed) {
+      const isAbort = error?.name === 'AbortError';
+      console.error(
+        '[OceanLens AI] Streaming failed:',
+        isAbort ? 'aborted/timeout' : error?.message || 'unknown',
+      );
+      writeSseEvent(res, {
+        type: 'error',
+        code: isAbort ? 'AI_STREAM_TIMEOUT' : 'AI_STREAM_ERROR',
+        message: isAbort ? 'AI 回覆逾時，請稍後再試。' : 'AI 回覆中斷，請稍後再試。',
+      });
+    }
+  } finally {
+    finish();
+  }
+};
+
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     return send(res, 200, {
       configured: Boolean(normalizeApiKey(process.env.DEEPSEEK_API_KEY)),
       model: MODEL,
       scope: 'ocean',
+      streaming: true,
     });
   }
 
@@ -144,6 +305,7 @@ export default async function handler(req, res) {
 
   const body = getBody(req);
   const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const wantsStream = body.stream === true;
 
   if (!message) {
     return send(res, 400, {
@@ -196,7 +358,10 @@ export default async function handler(req, res) {
   ];
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeout = setTimeout(
+    () => controller.abort(),
+    wantsStream ? STREAM_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
+  );
 
   let upstream;
   try {
@@ -211,7 +376,7 @@ export default async function handler(req, res) {
         messages,
         temperature: 0.5,
         max_tokens: 700,
-        stream: false,
+        stream: wantsStream,
       }),
       signal: controller.signal,
     });
@@ -224,9 +389,9 @@ export default async function handler(req, res) {
       message: 'AI 服務連線失敗，請稍後再試。',
     });
   }
-  clearTimeout(timeout);
 
   if (!upstream.ok) {
+    clearTimeout(timeout);
     let upstreamBody;
     try {
       upstreamBody = (await upstream.text()).slice(0, 300);
@@ -242,6 +407,12 @@ export default async function handler(req, res) {
       upstreamStatus: upstream.status,
     });
   }
+
+  if (wantsStream) {
+    await streamUpstreamToSse({ upstream, res, controller, timeout });
+    return;
+  }
+  clearTimeout(timeout);
 
   let data;
   try {

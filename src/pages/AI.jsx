@@ -87,7 +87,7 @@ const getStatusCopy = (apiStatus) => {
         label: 'AI 已連線',
         tone: 'online',
         title: 'AI 服務已連線',
-        body: `已接上可用的 AI API；回覆由 ${apiStatus.model || 'AI 模型'} 產生，並限定在海洋與水域科學。`,
+        body: `已接上可用的 AI API；回覆由 ${apiStatus.model || 'AI 模型'} 產生${apiStatus.streaming ? '，以 SSE 逐字串流顯示' : ''}，並限定在海洋與水域科學。`,
         note: 'AI 已連線 · 回覆僅供科普參考',
       };
     case 'offline':
@@ -232,7 +232,10 @@ const AI = () => {
     state: 'checking',
     configured: false,
     model: 'deepseek-chat',
+    streaming: false,
   });
+  const [streamingText, setStreamingText] = useState('');
+  const streamAbortRef = useRef(null);
 
   const suggestedQuestions = aiService.getSuggestedQuestions();
   const status = getStatusCopy(apiStatus);
@@ -245,7 +248,7 @@ const AI = () => {
 
   const serviceSubtitle =
     status.tone === 'online'
-      ? `${apiStatus.model || 'AI 模型'} · 海洋知識限定`
+      ? `${apiStatus.model || 'AI 模型'}${apiStatus.streaming ? ' · 串流' : ''} · 海洋知識限定`
       : status.tone === 'demo'
         ? '示範模式 · 策劃好的 Mock 問答'
         : status.tone === 'offline'
@@ -275,6 +278,13 @@ const AI = () => {
     };
   }, []);
 
+  useEffect(
+    () => () => {
+      streamAbortRef.current?.abort();
+    },
+    [],
+  );
+
   useEffect(() => {
     const container = messagesRef.current;
     if (!container) return;
@@ -285,9 +295,9 @@ const AI = () => {
     }
     container.scrollTo({
       top: container.scrollHeight,
-      behavior: reduceMotion ? 'auto' : 'smooth',
+      behavior: reduceMotion || isLoading ? 'auto' : 'smooth',
     });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, streamingText]);
 
   const handleSend = async (rawText) => {
     const text = (rawText ?? input).trim();
@@ -305,9 +315,15 @@ const AI = () => {
     setInput('');
     setMessages((prev) => [...prev, userMessage]);
     setIsLoading(true);
+    setStreamingText('');
+    const controller = new AbortController();
+    streamAbortRef.current = controller;
 
     try {
-      const result = await aiService.sendMessage(text, history);
+      const result = await aiService.sendMessageStream(text, history, {
+        signal: controller.signal,
+        onDelta: (_delta, fullText) => setStreamingText(fullText),
+      });
       setMessages((prev) => [
         ...prev,
         createMessage(result.response, false, {
@@ -324,19 +340,31 @@ const AI = () => {
         });
       }
     } catch (error) {
+      if (error?.name === 'AbortError') return;
+
+      // If the stream already delivered part of an answer, keep that text as
+      // an assistant message before the error notice instead of discarding it.
+      const partialText =
+        typeof error?.partialText === 'string' ? error.partialText.trim() : '';
+      if (partialText) {
+        setMessages((prev) => [...prev, createMessage(partialText, false)]);
+      }
+
       setMessages((prev) => [
         ...prev,
         createMessage(
-          error.message || '抱歉，目前無法取得回覆。請稍後再試一次。',
+          error?.message || '抱歉，目前無法取得回覆。請稍後再試一次。',
           false,
           { isError: true },
         ),
       ]);
-      if (error.code === 'NETWORK_ERROR') {
+      if (error?.code === 'NETWORK_ERROR') {
         setApiStatus((prev) => ({ ...prev, state: 'offline' }));
       }
     } finally {
+      if (streamAbortRef.current === controller) streamAbortRef.current = null;
       setIsLoading(false);
+      setStreamingText('');
     }
   };
 
@@ -348,6 +376,10 @@ const AI = () => {
   };
 
   const handleClear = () => {
+    streamAbortRef.current?.abort();
+    streamAbortRef.current = null;
+    setStreamingText('');
+    setIsLoading(false);
     setMessages([]);
     setInput('');
     inputRef.current?.focus();
@@ -441,7 +473,10 @@ const AI = () => {
                     />
                   ))
                 )}
-                {isLoading && <TypingIndicator />}
+                {isLoading && streamingText && (
+                  <ChatMessage message={streamingText} isStreaming />
+                )}
+                {isLoading && !streamingText && <TypingIndicator />}
               </div>
 
               <div className="ai__input-area">
