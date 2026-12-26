@@ -578,7 +578,6 @@ const AI = () => {
                         key={species.id}
                         to={`/species/${species.id}`}
                         className="ai__species-link"
-                        aria-label={`查看 ${species.name} 的物種資料`}
                       >
                         <span className="ai__species-thumb" aria-hidden="true">
                           {thumbnail ? (

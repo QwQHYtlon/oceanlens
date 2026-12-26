@@ -309,7 +309,7 @@ const SpeciesDetail = () => {
                     size="large"
                     onClick={() => setShowAR(true)}
                     className="species-detail__ar-button"
-                    aria-label={`進入 ${species.name} 的 AR 體驗`}
+                    aria-label={`進入 AR 體驗：${species.name}`}
                   >
                     <Smartphone size={19} aria-hidden="true" />
                     進入 AR 體驗
@@ -320,7 +320,7 @@ const SpeciesDetail = () => {
                     variant="secondary"
                     size="large"
                     className="species-detail__ai-button"
-                    aria-label={`用 AI 認識 ${species.name}`}
+                    aria-label={`問 AI：認識 ${species.name}`}
                   >
                     <Bot size={18} aria-hidden="true" />
                     問 AI

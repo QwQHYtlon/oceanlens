@@ -35,7 +35,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <Link to="/" className="footer__brand-link" aria-label="OceanLens 首頁">
+          <Link to="/" className="footer__brand-link" aria-label="OceanLens 海洋透視鏡 — 首頁">
             <BrandMark size={44} />
             <span className="footer__brand-copy">
               <span className="footer__title">OceanLens</span>
@@ -74,7 +74,7 @@ const Footer = () => {
         <div className="footer__bottom">
           <p className="footer__copyright">© {year} OceanLens. All rights reserved.</p>
           <p className="footer__note">海洋科普內容僅供學習參考 · 模型授權依物種頁標示</p>
-          <button type="button" className="footer__top" onClick={scrollToTop} aria-label="回到頁面頂端">
+          <button type="button" className="footer__top" onClick={scrollToTop}>
             回到頂端
             <ArrowUp size={14} aria-hidden="true" />
           </button>

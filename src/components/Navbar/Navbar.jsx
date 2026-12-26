@@ -52,7 +52,7 @@ const Navbar = () => {
   return (
     <nav className="navbar" aria-label="主要導覽">
       <div className="navbar__container">
-        <Link to="/" className="navbar__logo" onClick={closeMenu} aria-label="OceanLens 首頁">
+        <Link to="/" className="navbar__logo" onClick={closeMenu} aria-label="OceanLens 海洋透視鏡 — 首頁">
           <BrandMark size={40} />
           <span className="navbar__logo-copy">
             <span className="navbar__logo-text">OceanLens</span>

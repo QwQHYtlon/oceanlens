@@ -171,7 +171,7 @@ const ARHub = () => {
               size="large"
               onClick={() => setShowAR(true)}
               className="ar-hub__launch"
-              aria-label={`開始 ${selectedSpecies.name} 的 AR 體驗`}
+              aria-label={`開始 AR 體驗：${selectedSpecies.name}`}
             >
               <Smartphone size={18} aria-hidden="true" />
               開始 AR 體驗

@@ -25,6 +25,7 @@ const ARFallback = ({ onView3D, currentUrl }) => {
               bgColor="#ffffff"
               level="M"
               includeMargin={true}
+              title="掃描此 QR Code 在手機上開啟 OceanLens AR 體驗"
             />
           </div>
           <p className="ar-fallback__qr-label">掃描 QR Code 開啟 AR</p>
