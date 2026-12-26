@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('species detail defers 3D on phones while keeping accuracy disclosure', () => {
+  const detail = read('src/pages/SpeciesDetail.jsx');
+  const teaser = read('src/components/3d/MarineCreatureTeaser.jsx');
+  const css = read('src/components/3d/MarineCreatureViewer.css');
+
+  assert.match(detail, /MarineCreatureTeaser/);
+  assert.match(detail, /canAutoLoadDetail3D/);
+  assert.match(detail, /matchMedia\('\(max-width: 768px\)'\)/);
+  assert.match(detail, /loadDetail3D/);
+  assert.match(detail, /setLoadDetail3D\(true\)/);
+  assert.match(detail, /useReducedMotion/);
+
+  assert.match(teaser, /data-viewer-teaser="true"/);
+  assert.match(teaser, /creature-viewer__accuracy-badge/);
+  assert.match(teaser, /getModelAccuracy/);
+  assert.match(teaser, /modelConfig\.credit/);
+  assert.match(teaser, /creature-viewer__teaser-cta/);
+  assert.match(teaser, /載入互動 3D 模型/);
+  assert.match(css, /creature-viewer__teaser-overlay/);
+});
+
+test('list pages provide h2 headings for species card h3s and axe checks best-practice rules', () => {
+  const gallery = read('src/pages/ModelGallery.jsx');
+  const species = read('src/pages/Species.jsx');
+  const card = read('src/components/SpeciesCard/SpeciesCard.jsx');
+  const a11y = read('e2e/a11y.spec.js');
+
+  assert.match(card, /<h3 className="species-card__name">/);
+  assert.match(gallery, /<h2 className="sr-only">3D 模型列表<\/h2>/);
+  assert.match(species, /<h2 className="sr-only">海洋生物列表<\/h2>/);
+  assert.match(a11y, /best-practice/);
+});

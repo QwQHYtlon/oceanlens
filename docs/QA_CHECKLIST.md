@@ -4,17 +4,18 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，82 個）
+### Node 資料與單元測試（`npm test`，84 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - Supabase 同步合併與 RLS 相關規則
 - 模型精度分級、真實尺寸解析與對照佈局
 - 首頁行動版海報、圖片大小、字體與 backdrop-filter 預算
+- 物種詳情 3D teaser、按需載入、heading 層級
 - 模擬情境 URL／localStorage／JSON 報告
 - SSE 解析、AI 串流 API 處理器、前端 service 與串流 UI 接線
 - AR 平面控制器與 WebXR／fallback 相關原始碼規則
 
-### Playwright 瀏覽器 E2E（`npm run test:e2e`，12 個）
+### Playwright 瀏覽器 E2E（`npm run test:e2e`，13 個）
 | 測試 | 覆蓋 |
 | --- | --- |
 | 首頁 → 物種搜尋 → 收藏 → 重新整理 → 我的收藏 | 搜尋、收藏持久化、物種卡片 |
@@ -24,8 +25,9 @@
 | AI 頁（Vite preview 無 Serverless API） | 示範模式、示範回覆、海洋限定拒答、對話持久化 |
 | 手機 viewport（390×844、iPhone UA） | 物種詳情權限閘門、AR Hub 精度顯示、無水平溢出 |
 | 桌面 AR 入口 | QR Code fallback 與「AR 體驗請使用手機開啟」 |
-| 無障礙（2 個） | axe WCAG 2.1 A/AA：10 條路由、AI 對話、已儲存情境、真實尺寸對照、AR fallback |
+| 無障礙（2 個） | axe WCAG 2.1 A/AA + best-practice：10 條路由、AI 對話、已儲存情境、真實尺寸對照、AR fallback |
 | 首頁效能（2 個） | 手機先顯示輕量海報、按鈕才載入 3D；桌面自動載入 3D |
+| 物種詳情效能（1 個） | 手機先顯示靜態 3D 預覽、按鈕才 lazy load viewer；之後可開真實尺寸對照 |
 
 E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
 
@@ -41,6 +43,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - Supabase 真實帳號登入／雙裝置同步（需用自己的測試帳號；E2E 未帶入 Supabase env）
 - 真實 DeepSeek 串流已於 2026-12-26 手動線上驗證（首 delta 約 1 秒），但 CI E2E 只用示範模式
 - 首頁 Lighthouse 基線：mobile Performance 58–61、LCP 2.7–2.9s、bytes 398KB；TBT 仍高（8.7–9.1s，SwiftShader 限制），詳見 `docs/PERFORMANCE.md`
+- 物種詳情 Lighthouse mobile：Performance 47→78、LCP 5.5→1.4s、TBT 7.7→0.94s、bytes 676→316KB；3D 圖鑑 a11y 98→100（heading-order 修正）
 - 完整鍵盤焦點巡覽、螢幕閱讀器（VoiceOver／TalkBack）、200% 縮放與對比度人工審查
 - Lighthouse 效能／無障礙分數（尚未跑正式 baseline）
 
@@ -72,8 +75,8 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 82 unit tests + build
-npm run test:e2e     # build + 12 Playwright tests（含 axe、首頁效能）
+npm run check        # lint + validate + 84 unit tests + build
+npm run test:e2e     # build + 13 Playwright tests（含 axe、效能）
 ```
 
 Linux CI 額外需要 `npx playwright install --with-deps chromium`（workflow 已處理）。

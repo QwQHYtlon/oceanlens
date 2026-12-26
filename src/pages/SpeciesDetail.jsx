@@ -1,7 +1,7 @@
 import { useMemo, useState, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowDown,
   ArrowLeft,
@@ -23,6 +23,7 @@ import Card from '../components/Card/Card';
 import Button from '../components/Button/Button';
 import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Loading3D from '../components/3d/Loading3D';
+import MarineCreatureTeaser from '../components/3d/MarineCreatureTeaser';
 import DepthGauge from '../components/DepthGauge/DepthGauge';
 import Fallback3D from '../components/3d/Fallback3D';
 import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
@@ -133,10 +134,18 @@ const getRelatedSpecies = (species) => {
     .map(({ item }) => item);
 };
 
+const canAutoLoadDetail3D = () => {
+  if (typeof window === 'undefined') return true;
+  if (navigator.connection?.saveData) return false;
+  return !window.matchMedia('(max-width: 768px)').matches;
+};
+
 const SpeciesDetail = () => {
   const { id } = useParams();
   const species = speciesData.find((item) => item.id === id);
   const [showAR, setShowAR] = useState(false);
+  const [loadDetail3D, setLoadDetail3D] = useState(canAutoLoadDetail3D);
+  const reduceMotion = useReducedMotion();
   const arAvailability = useARAvailability();
   const { favorites, toggleFavorite } = useFavorites();
   const favorite = species ? favorites.includes(species.id) : false;
@@ -203,33 +212,44 @@ const SpeciesDetail = () => {
         </nav>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          {...(reduceMotion
+            ? {}
+            : {
+                initial: { opacity: 0, y: 14 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+              })}
         >
           <section className="species-detail__hero" aria-labelledby="species-name">
             <div className="species-detail__viewer-column">
-              <ErrorBoundary
-                key={species.id}
-                fallback={({ reset }) => (
-                  <Fallback3D message="3D 模型載入失敗，請重試。" onRetry={reset} />
-                )}
-              >
-                <Suspense
+              {loadDetail3D ? (
+                <ErrorBoundary
                   key={species.id}
-                  fallback={
-                    <div className="species-detail__viewer-loading">
-                      <Loading3D message="正在載入 3D 模型…" />
-                    </div>
-                  }
+                  fallback={({ reset }) => (
+                    <Fallback3D message="3D 模型載入失敗，請重試。" onRetry={reset} />
+                  )}
                 >
-                  <MarineCreatureViewer
+                  <Suspense
                     key={species.id}
-                    creatureType={creatureType}
-                    speciesId={species.id}
-                  />
-                </Suspense>
-              </ErrorBoundary>
+                    fallback={
+                      <div className="species-detail__viewer-loading">
+                        <Loading3D message="正在載入 3D 模型…" />
+                      </div>
+                    }
+                  >
+                    <MarineCreatureViewer
+                      key={species.id}
+                      creatureType={creatureType}
+                      speciesId={species.id}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              ) : (
+                <MarineCreatureTeaser
+                  species={species}
+                  onLoad3D={() => setLoadDetail3D(true)}
+                />
+              )}
 
               <div
                 className={`species-detail__model-nav ${

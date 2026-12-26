@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+const AXE_TAGS = [...WCAG_TAGS, 'best-practice'];
 
 const formatViolations = (violations) =>
   violations
@@ -15,7 +16,7 @@ const formatViolations = (violations) =>
     .join('\n');
 
 const audit = async (page) => {
-  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
   expect(results.violations, formatViolations(results.violations)).toEqual([]);
 };
 

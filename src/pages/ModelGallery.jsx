@@ -197,6 +197,8 @@ const ModelGallery = () => {
           })}
         </div>
 
+        <h2 className="sr-only">3D 模型列表</h2>
+
         <div className="models-page__meta">
           <span className="models-page__count" aria-live="polite">
             <Box size={15} aria-hidden="true" />

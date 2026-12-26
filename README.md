@@ -176,9 +176,9 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（82 個）
+npm test          # Node 內建 test runner（84 個）
 npm run check     # lint + validate + unit tests + build
-npm run test:e2e  # build + Playwright E2E（12 個，含 axe 無障礙與首頁效能回歸）
+npm run test:e2e  # build + Playwright E2E（13 個，含 axe 無障礙與效能回歸）
 ```
 
 第一次跑 E2E 前先安裝 Chromium：`npx playwright install chromium`。
@@ -188,8 +188,8 @@ npm run test:e2e  # build + Playwright E2E（12 個，含 axe 無障礙與首頁
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、82 個 Node 測試、build）
-4. `npx playwright test`（12 個 Playwright E2E，含 axe WCAG A/AA 與首頁效能回歸）
+3. `npm run check`（lint、資料驗證、84 個 Node 測試、build）
+4. `npx playwright test`（13 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
 E2E 覆蓋首頁、搜尋收藏、物種詳情真實尺寸對照、3D 圖鑑精度篩選、模擬情境儲存／分享／匯出、AI 示範模式、手機 AR 權限閘門／桌面 QR fallback，以及手機首頁輕量 3D 預覽。另以 `@axe-core/playwright` 對 10 條路由與動態狀態（AI 對話、已儲存情境、真實尺寸對照、AR fallback）執行 WCAG 2.1 A/AA 自動化檢查，目前 0 violations。實機 AR 與 Supabase 登入仍需人工 QA，清單見 [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)。
@@ -690,13 +690,14 @@ npm run dev
 - **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。Real Size 1:1 的自動取景以 8th Wall 為準，尚待 Android／iPhone 實機驗證。
 - **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`），`stream: true` 使用 SSE 逐字回覆；未設定金鑰或 API 不可用時退回策劃好的示範模式。串流中斷時會保留已收到的部分內容並顯示錯誤，不會假裝完成。
 - **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已設定並使用中；模擬情境目前只存在瀏覽器本機，學習進度與最近瀏覽尚未持久化。
-- **無障礙**：axe WCAG 2.1 A/AA 自動化檢查涵蓋 10 條路由與主要動態狀態；尚未完成鍵盤、螢幕閱讀器與 200% 縮放的完整人工審查。
+- **無障礙**：axe 自動化檢查涵蓋 10 條路由與主要動態狀態（WCAG 2.1 A/AA + best-practice，含 heading-order）；2026-12-26 修掉 3D 圖鑑／物種列表缺 h2 的標題層級問題。尚未完成鍵盤、螢幕閱讀器與 200% 縮放的完整人工審查。
 
 ### 首頁效能（Lighthouse）
 - 2026-12-26 以 Lighthouse 13.9.1 行動版量測首頁：**Performance 38 → 58–61**、LCP **8.5s → 2.7–2.9s**、總下載量 **2.48MB → 398KB**（同一台機器、同一 preview 設定；desktop Performance 63）。
 - 主要改動：手機／reduced-motion／save-data 首頁先顯示 2D 座頭鯨海報，按鈕才載入 Three.js 3D；移除 1.55MB 遠端 Noto Sans TC 改用系統繁中字體；行動版 hero 使用 80KB／43KB 圖片並停用 backdrop-filter 與大型 blur；hero 背景改成 CSS background。
 - **TBT 仍高（約 8.7–9.1s）**且主要來自 SwiftShader 長任務，尚未解決；不要把分數當作實機 FPS 保證。完整方法、數據與重現指令見 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)。
-- 其他頁面（尤其物種詳情 3D）尚未做同等優化。
+- 物種詳情行動版：先顯示靜態模型預覽與精度揭露，按「載入互動 3D 模型」才 lazy load viewer；Lighthouse mobile Performance 47→78、LCP 5.5→1.4s、TBT 7.7→0.94s、bytes 676→316KB。
+- 3D 圖鑑 Lighthouse mobile a11y 98→100（補上 sr-only h2 修正 heading-order）。AR Hub 仍為 68（尚未做 3D 預覽延後）。其他頁面尚未做同等優化。
 - **模擬實驗室**：模型是前端簡化公式推演，不是真實監測資料；情境儲存於本機（最多 10 個，換裝置／清除瀏覽器資料後消失），分享依賴 URL 參數，匯出格式為 JSON。
 
 ## 尚未完成 / 建議下一步
@@ -704,7 +705,7 @@ npm run dev
 1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已完成並於線上驗證；模擬情境可儲存於本機，學習進度、最近瀏覽與模擬情境跨裝置同步尚未實作。
 2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 202 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 3. **AR 多機型 QA**：Playwright 已覆蓋手機 AR 權限閘門、AR Hub 與桌面 QR fallback；Android／iPhone 實機、WebXR／AR Quick Look 備援、低階手機效能與不同光線仍待實測（清單：[`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)）。Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
-4. **測試與 CI**：已加入 12 個 Playwright E2E（含 axe 與首頁效能）與 GitHub Actions CI；首頁 Lighthouse 已建立前後基線（Performance 38→58–61、LCP 8.5→2.7–2.9s、bytes 2.48MB→398KB），但 TBT 仍待解；尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
+4. **測試與 CI**：已加入 13 個 Playwright E2E（含 axe 與效能）與 GitHub Actions CI；首頁 Lighthouse 已建立前後基線（Performance 38→58–61、LCP 8.5→2.7–2.9s、bytes 2.48MB→398KB），但 TBT 仍待解；物種詳情行動版已由 Performance 47→78（LCP 5.5→1.4s）、3D 圖鑑 a11y 98→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
 5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
 7. **AI 進階功能**：DeepSeek 已接通並支援 SSE 逐字串流回覆；智譜 API 與串流停止按鈕尚未實作。

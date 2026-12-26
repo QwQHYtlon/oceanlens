@@ -73,4 +73,38 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 
 自動化回歸：`e2e/home-performance.spec.js` 驗證手機先顯示海報、按鈕可按入 3D、桌面自動載入 3D；`tests/home-performance.test.js` 鎖定 mobile 圖片大小與字體設定。
 
-> 這次只量首頁；其他頁面（尤其物種詳情 3D）仍會下載 Three.js 與 GLB，尚未做同等優化。
+## 第二輪：物種詳情、3D 圖鑑與標題層級（2026-12-26）
+
+首頁之外，Lighthouse mobile 量測顯示物種詳情 Performance 47（LCP 5.5s、TBT 7.7s、676KB），主因是初始就 lazy import Three.js + R3F + GLB；3D 圖鑑 a11y 98 則是 `<h3>` 物種卡缺少 h2 的 `heading-order`。
+
+### 物種詳情行動版
+
+- 在 `max-width: 768px` 或 `saveData` 時，先顯示新的 `MarineCreatureTeaser`：
+  - 保留精度徽章（掃描／專屬／代表模型）、代表模型說明與模型 credit
+  - 顯示對應物種的縮圖靜態預覽與「載入互動 3D 模型」按鈕
+  - 按下後才 lazy import 原本的 `MarineCreatureViewer`；之後所有旋轉、縮放、真實尺寸對照功能照舊
+- Desktop（及一般非手機）仍自動載入完整 3D viewer。
+- 物種詳情的入口動畫改為尊重 `prefers-reduced-motion`，避免低階裝置在首次執行時卡在淡入中間。
+- AR 入口不受影響；手機 AR 權限閘門測試仍通過。
+
+| 物種詳情 Lighthouse mobile | 優化前 | 優化後 |
+| --- | ---: | ---: |
+| Performance | 47 | **78** |
+| LCP | 5.5s | **1.4s** |
+| TBT | 7.7s | **0.94s** |
+| Total bytes | 676 KiB | **316 KiB** |
+| Speed Index | 4.2s | **2.1s** |
+| Interactive | 11.1s | **2.4s** |
+| Accessibility | 100 | 100 |
+
+### 3D 圖鑑與標題層級
+
+- 3D 圖鑑加 `<h2 class="sr-only">3D 模型列表</h2>`，物種列表加 `<h2 class="sr-only">海洋生物列表</h2>`；讓卡片 `<h3>` 與 h1 之間有合法 h2。
+- 3D 圖鑑 Lighthouse mobile 可存取性 **98 → 100**；Performance 約 71–73（兩次跑分波動）。
+- axe 測試的 rules 加入 `best-practice`（包含 heading-order），防止回歸。
+
+### AR Hub
+
+- AR Hub mobile Performance 仍約 **68**（3D 預覽尚未延後，TBT 約 5.2s）；本輪未改，列為下一步。
+- 首頁 TBT／LCP 與其餘頁面尚未做同級優化；實機效能仍未量測。
+

@@ -23,6 +23,18 @@ test.describe('AR gate on a mobile viewport', () => {
     await expect(page.locator('.ar-scene')).toHaveAttribute('data-ar-phase', 'permission');
   });
 
+  test('species detail defers 3D on mobile and loads it on demand', async ({ page }) => {
+    await page.goto('/species/manatee');
+    await expect(page.locator('[data-viewer-teaser="true"]')).toBeVisible();
+    await expect(page.locator('.creature-viewer__accuracy-badge')).toHaveText('代表模型');
+    await expect(page.locator('.creature-viewer__canvas canvas')).toHaveCount(0);
+
+    await page.locator('.creature-viewer__teaser-cta').click();
+    await expect(page.locator('.creature-viewer__canvas canvas')).toBeVisible({ timeout: 25_000 });
+    await expect(page.locator('[data-viewer-teaser="true"]')).toHaveCount(0);
+    await expect(page.locator('.creature-viewer__compare-toggle')).toBeEnabled();
+  });
+
   test('AR hub preloads a selectable species and its accuracy disclosure', async ({ page }) => {
     await page.goto('/ar');
     await expect(page.locator('.ar-hub h1')).toContainText('把海洋');
