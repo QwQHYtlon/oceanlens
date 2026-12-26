@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Send,
   Shell,
+  Square,
   Sparkles,
   Waves,
 } from 'lucide-react';
@@ -368,6 +369,21 @@ const AI = () => {
     }
   };
 
+  const handleStop = () => {
+    if (!isLoading) return;
+    const partial = streamingText.trim();
+    streamAbortRef.current?.abort();
+    streamAbortRef.current = null;
+    // Keep whatever was already streamed; if the user stops before the first
+    // token, leave a short note so the turn is not left without an answer.
+    setMessages((prev) => [
+      ...prev,
+      createMessage(partial || '已停止生成。', false),
+    ]);
+    setStreamingText('');
+    setIsLoading(false);
+  };
+
   const handleKeyDown = (event) => {
     if (event.key !== 'Enter' || event.shiftKey) return;
     if (event.nativeEvent?.isComposing || event.keyCode === 229) return;
@@ -498,17 +514,30 @@ const AI = () => {
                     <span>{input.length}/300</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleSend()}
-                  disabled={!input.trim() || isLoading}
-                  className="ai__send-btn"
-                  aria-label="Send — 送出訊息"
-                  title="送出訊息"
-                >
-                  <Send size={17} aria-hidden="true" />
-                  <span>Send</span>
-                </button>
+                {isLoading ? (
+                  <button
+                    type="button"
+                    onClick={handleStop}
+                    className="ai__send-btn ai__send-btn--stop"
+                    aria-label="停止生成回覆"
+                    title="停止生成回覆"
+                  >
+                    <Square size={14} fill="currentColor" aria-hidden="true" />
+                    <span>停止</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleSend()}
+                    disabled={!input.trim()}
+                    className="ai__send-btn"
+                    aria-label="Send — 送出訊息"
+                    title="送出訊息"
+                  >
+                    <Send size={17} aria-hidden="true" />
+                    <span>Send</span>
+                  </button>
+                )}
               </div>
             </div>
 

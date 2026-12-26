@@ -4,7 +4,7 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，86 個）
+### Node 資料與單元測試（`npm test`，87 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - Supabase 同步合併與 RLS 相關規則
@@ -13,6 +13,7 @@
 - 物種詳情 3D teaser、按需載入、heading 層級
 - 模擬情境 URL／localStorage／JSON 報告
 - SSE 解析、AI 串流 API 處理器、前端 service 與串流 UI 接線
+- AI 停止生成控制（保留 partial text、無 token 時的終止訊息、縮短串流、還原 Send）
 - AR 平面控制器與 WebXR／fallback 相關原始碼規則
 
 ### Playwright 瀏覽器 E2E（`npm run test:e2e`，14 個）
@@ -49,6 +50,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - AR Hub Lighthouse mobile：Performance 68→73、TBT 5.2→1.58s、bytes 634→299KB、Speed Index 4.0→2.2s；3D 預覽改為按需載入
 - Explore Lighthouse mobile：Performance 67→74、TBT 9.25→1.40s、bytes 442→281KB；3D 場景改為按需載入
 - AI Best Practices：96→100（本機 preview 的 /api/chat demo stub 移除 console 404）
+- 串流中按「停止」的實機行為（以本地 mock SSE 已手動驗證：保留 partial、停止後 1.6 秒無新訊息、Send 恢復；正式部署可再抽測）
 - 完整鍵盤焦點巡覽、螢幕閱讀器（VoiceOver／TalkBack）、200% 縮放與對比度人工審查
 - Lighthouse 效能／無障礙分數（尚未跑正式 baseline）
 
@@ -80,7 +82,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 86 unit tests + build
+npm run check        # lint + validate + 87 unit tests + build
 npm run test:e2e     # build + 14 Playwright tests（含 axe、效能）
 ```
 

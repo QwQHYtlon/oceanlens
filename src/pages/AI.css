@@ -1331,3 +1331,22 @@
     animation: none;
   }
 }
+
+/* Stop control shown in place of Send while a reply is streaming. */
+.ai__send-btn--stop {
+  color: var(--color-text);
+  background: rgba(234, 247, 250, 0.09);
+  border-color: rgba(234, 247, 250, 0.2);
+  box-shadow: none;
+}
+
+.ai__send-btn--stop:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(234, 139, 126, 0.18);
+  border-color: rgba(234, 139, 126, 0.44);
+}
+
+.ai__send-btn--stop:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+}

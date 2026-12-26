@@ -14,7 +14,7 @@
 - **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹；可用愛心收藏物種，並以「我的收藏」篩選；登入後可同步到其他裝置（未登入時儲存在本機瀏覽器）
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera、**真實尺寸對照**），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；檢視器會標示掃描標本／專屬模型／代表模型，頁面下方提供相關物種
 - **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；可儲存情境（本機，最多 10 個）、載入重播、以 URL 分享及匯出 JSON 報告；所有數據明確標示為模擬推演，不是真實監測
-- **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上，回覆以 **SSE 逐字串流**顯示；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
+- **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上，回覆以 **SSE 逐字串流**顯示，串流中可「停止」並保留已收到的部分內容；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
 - **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類與模型精確度篩選（掃描標本／專屬模型／代表模型）與載入更多
@@ -176,7 +176,7 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（86 個）
+npm test          # Node 內建 test runner（87 個）
 npm run check     # lint + validate + unit tests + build
 npm run test:e2e  # build + Playwright E2E（14 個，含 axe 無障礙與效能回歸）
 ```
@@ -188,7 +188,7 @@ npm run test:e2e  # build + Playwright E2E（14 個，含 axe 無障礙與效能
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、86 個 Node 測試、build）
+3. `npm run check`（lint、資料驗證、87 個 Node 測試、build）
 4. `npx playwright test`（14 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
@@ -474,6 +474,7 @@ npm run dev
 - Mock 回應系統
 - DeepSeek API 整合（Vercel Serverless `/api/chat`）
 - SSE 逐字串流回覆：顯示「正在回覆…」與閃爍游標；完成後才寫入對話紀錄
+- 串流中可按「停止」：立即 abort、把已收到的部分回覆存成正式訊息（尚未收到 token 時顯示「已停止生成。」），並恢復輸入
 - 串流中斷時保留已收到的部分內容並顯示錯誤；「清除對話」會中止串流
 - 無金鑰時自動使用示範模式
 - 海洋主題限制與拒答
@@ -714,7 +715,7 @@ npm run dev
 4. **測試與 CI**：已加入 14 個 Playwright E2E（含 axe 與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
 5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
-7. **AI 進階功能**：DeepSeek 已接通並支援 SSE 逐字串流回覆；智譜 API 與串流停止按鈕尚未實作。
+7. **AI 進階功能**：DeepSeek 已接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 API 尚未實作。
 
 ## 授權
 
