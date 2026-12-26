@@ -1,5 +1,7 @@
 # OceanLens 海洋透視鏡
 
+[![CI](https://github.com/QwQHYtlon/oceanlens/actions/workflows/ci.yml/badge.svg)](https://github.com/QwQHYtlon/oceanlens/actions/workflows/ci.yml)
+
 > 一個結合海洋科普、互動學習、生態環境模擬及資料視覺化的海洋教育 Web Application。
 
 **核心概念：** 讓不能潛水的人，也能探索海洋。
@@ -130,7 +132,14 @@ src/
 └── App.jsx             # 應用程式入口
 
 api/
-└── chat.js              # Vercel Serverless：DeepSeek 代理與海洋限定
+└── chat.js              # Vercel Serverless：DeepSeek 代理、SSE 串流與海洋限定
+
+e2e/
+├── app.spec.js          # Playwright：搜尋收藏、真實尺寸、圖鑑、模擬情境、AI
+└── ar-mobile.spec.js    # Playwright：手機 AR 閘門、桌面 QR fallback
+
+playwright.config.js     # Playwright 設定（webServer、Chromium、trace）
+.github/workflows/ci.yml # GitHub Actions：check + E2E + 失敗報告
 
 scripts/
 └── validate-data.mjs    # 生物／模擬／導覽資料驗證
@@ -166,9 +175,23 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner
-npm run check     # lint + validate + test + build
+npm test          # Node 內建 test runner（81 個）
+npm run check     # lint + validate + unit tests + build
+npm run test:e2e  # build + Playwright E2E（8 個）
 ```
+
+第一次跑 E2E 前先安裝 Chromium：`npx playwright install chromium`。
+
+### CI（GitHub Actions）
+`.github/workflows/ci.yml` 會在 push／PR 執行：
+
+1. `npm ci`
+2. `npx playwright install --with-deps chromium`
+3. `npm run check`（lint、資料驗證、81 個 Node 測試、build）
+4. `npx playwright test`（8 個 Playwright E2E）
+5. 失敗時上傳 `playwright-report/` 與 `test-results/`
+
+E2E 覆蓋首頁、搜尋收藏、物種詳情真實尺寸對照、3D 圖鑑精度篩選、模擬情境儲存／分享／匯出、AI 示範模式，以及手機 AR 權限閘門／桌面 QR fallback。實機 AR 與 Supabase 登入仍需人工 QA，清單見 [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)。
 
 ## AI 助手 API 設定（DeepSeek）
 
@@ -667,8 +690,8 @@ npm run dev
 
 1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已完成並於線上驗證；模擬情境可儲存於本機，學習進度、最近瀏覽與模擬情境跨裝置同步尚未實作。
 2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 202 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
-3. **AR 多機型 QA**：Android 實機、WebXR / AR Quick Look 備援流程、低階手機效能與不同光線環境尚未全面測試；Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
-4. **測試與 CI**：目前 81 個測試主要驗證資料與原始碼層級規則；尚無瀏覽器 E2E、AR 實機自動化、Lighthouse 效能／無障礙分數或 CI workflow。
+3. **AR 多機型 QA**：Playwright 已覆蓋手機 AR 權限閘門、AR Hub 與桌面 QR fallback；Android／iPhone 實機、WebXR／AR Quick Look 備援、低階手機效能與不同光線仍待實測（清單：[`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)）。Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
+4. **測試與 CI**：已加入 8 個 Playwright E2E 與 GitHub Actions CI（lint／validate／unit＋build／E2E）；尚無 AR 實機自動化、Lighthouse 效能／無障礙分數與 Supabase 登入 E2E。
 5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
 7. **AI 進階功能**：DeepSeek 已接通並支援 SSE 逐字串流回覆；智譜 API 與串流停止按鈕尚未實作。

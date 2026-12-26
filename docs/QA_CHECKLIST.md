@@ -1,0 +1,73 @@
+# 測試矩陣與 AR 實機 QA 清單
+
+這份文件區分「已自動化驗證」與「仍需要真機／人工」的項目，避免把 headless 模擬當成實機通過。
+
+## 1. 已自動化
+
+### Node 資料與單元測試（`npm test`，81 個）
+- 356 種物種資料結構、導覽、分類與模型資料
+- 收藏／對話本機持久化與合併邏輯
+- Supabase 同步合併與 RLS 相關規則
+- 模型精度分級、真實尺寸解析與對照佈局
+- 模擬情境 URL／localStorage／JSON 報告
+- SSE 解析、AI 串流 API 處理器、前端 service 與串流 UI 接線
+- AR 平面控制器與 WebXR／fallback 相關原始碼規則
+
+### Playwright 瀏覽器 E2E（`npm run test:e2e`，8 個）
+| 測試 | 覆蓋 |
+| --- | --- |
+| 首頁 → 物種搜尋 → 收藏 → 重新整理 → 我的收藏 | 搜尋、收藏持久化、物種卡片 |
+| 物種詳情 | 精度徽章、代表模型說明、真實尺寸對照開關、HUD、珊瑚群落尺度停用 |
+| 3D 模型圖鑑 | 精度篩選：掃描 4／專屬 150／代表 202、卡片數量 |
+| 模擬實驗室情境 | 分享 URL 載入、儲存、重新整理保留、滑桿 URL 同步、分享按鈕、重播、JSON 下載與欄位、刪除 |
+| AI 頁（Vite preview 無 Serverless API） | 示範模式、示範回覆、海洋限定拒答、對話持久化 |
+| 手機 viewport（390×844、iPhone UA） | 物種詳情權限閘門、AR Hub 精度顯示、無水平溢出 |
+| 桌面 AR 入口 | QR Code fallback 與「AR 體驗請使用手機開啟」 |
+
+E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
+
+## 2. 仍需實機 / 人工 QA
+
+自動化測試**沒有**覆蓋以下 AR 實機行為；不要在沒有實測的情況下標記為完成：
+
+- 8th Wall 在真實 Android Chrome 與 iPhone Safari 的相機授權與世界追蹤
+- 平面掃描速度、遮擋、不同光線、低階手機效能
+- 8th Wall 無法使用時的 WebXR Hit Test、AR Quick Look 與相機平面備援
+- Real Size 1:1 的實際視覺大小、自動觀察距離（FOV 估計）與大尺度模型（藍鯨約 65m）
+- AR 工作階段結束後 anchor 不保留（現有已知限制）
+- Supabase 真實帳號登入／雙裝置同步（需用自己的測試帳號；E2E 未帶入 Supabase env）
+- 真實 DeepSeek 串流已於 2026-12-26 手動線上驗證（首 delta 約 1 秒），但 CI E2E 只用示範模式
+
+### 實機 AR 檢查步驟
+
+每一台裝置依序確認：
+
+1. **權限**：物種詳情 → 進入 AR 體驗 → 允許相機 → 開啟相機並開始 AR；拒絕權限時有清楚說明與重試。
+2. **追蹤**：相機狀態＝已開啟、Tracking Status 進入 6DoF；移動手機時模型留在世界座標。
+3. **放置**：自動放置於平面；點擊地面可重新定位；平面遺失顯示 Target Lost 並可恢復。
+4. **互動**：單指旋轉、雙指縮放、Scale 按鈕、Auto Rotate、Reset 皆有效。
+5. **資訊**：AR 資訊卡顯示物種、深度、代表模型／掃描標本說明。
+6. **Real Size 1:1**：按 Real Size → Scale 顯示 1:1 並停用、資訊卡顯示實際體長與觀察距離；退出後回到原本 anchor 位置與展示比例。
+7. **邊界**：珊瑚（群落尺度）等不可換算物種的 Real Size 停用；WebXR／Quick Look／相機平面備援路徑不顯示 1:1 啟動狀態。
+8. **效能**：中低階 Android 至少記錄首次載入、追蹤穩定度、FPS 與發熱；結果回填下表。
+
+### 裝置結果表（待填）
+
+| 日期 | 裝置 / OS / 瀏覽器 | 8th Wall | Real Size 1:1 | WebXR / Quick Look fallback | 備註 |
+| --- | --- | --- | --- | --- | --- |
+| 待測 | Android Chrome | 待測 | 待測 | 待測 | |
+| 待測 | iPhone Safari | 待測 | 待測 | 待測 | |
+| 待測 | 低階 Android | 待測 | 待測 | 待測 | |
+| 2026-12-26 | macOS Chrome headless（非實機） | 模擬通過 | 切換、狀態、還原通過 | 桌面 QR fallback 通過 | 不代表實機 AR 品質 |
+| 2026-12-26 | Chromium iPhone UA（非實機） | 權限閘門通過 | 未測 | 未測 | 僅 Playwright E2E gate |
+
+## 3. 本機重現
+
+```bash
+npm ci
+npx playwright install chromium
+npm run check        # lint + validate + 81 unit tests + build
+npm run test:e2e     # build + 8 Playwright tests
+```
+
+Linux CI 額外需要 `npx playwright install --with-deps chromium`（workflow 已處理）。
