@@ -36,3 +36,16 @@ test('list pages provide h2 headings for species card h3s and axe checks best-pr
   assert.match(species, /<h2 className="sr-only">海洋生物列表<\/h2>/);
   assert.match(a11y, /best-practice/);
 });
+
+
+test('AR hub defers its 3D preview on phones and keeps AR launch available', () => {
+  const hub = read('src/pages/ARHub.jsx');
+  const css = read('src/pages/ARHub.css');
+  assert.match(hub, /canAutoLoadARPreview3D/);
+  assert.match(hub, /data-ar-preview-mode/);
+  assert.match(hub, /ar-hub__poster/);
+  assert.match(hub, /載入互動 3D 預覽/);
+  assert.match(hub, /matchMedia\('\(max-width: 768px\)'\)/);
+  assert.match(hub, /setLoadPreview3D\(true\)/);
+  assert.match(css, /ar-hub__poster-image/);
+});

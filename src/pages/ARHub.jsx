@@ -19,6 +19,7 @@ import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { speciesData } from '../data/speciesData';
 import { getARModelData } from '../data/arModels';
+import { getSpecies3DModel } from '../data/species3D';
 import { getSpeciesModelAccuracy } from '../utils/modelAccuracy';
 import './ARHub.css';
 
@@ -29,10 +30,24 @@ const FEATURED_IDS = ['whale', 'manta-ray', 'turtle', 'jellyfish', 'coral', 'orc
 
 const getSpecies = (id) => speciesData.find((species) => species.id === id);
 
+const canAutoLoadARPreview3D = () => {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if (navigator.connection?.saveData) return false;
+  return !window.matchMedia('(max-width: 768px)').matches;
+};
+
+const getPreviewThumbnail = (speciesId) => {
+  const config = getSpecies3DModel(speciesId);
+  if (!config?.model) return null;
+  return `/species-thumbs/${config.model.split('/').pop().replace(/\.glb$/i, '.webp')}`;
+};
+
 const ARHub = () => {
   useDocumentTitle('AR 體驗');
   const { id } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [loadPreview3D, setLoadPreview3D] = useState(canAutoLoadARPreview3D);
   const queryId = searchParams.get('species');
   const initialId =
     (queryId && getSpecies(queryId)?.id) ||
@@ -91,10 +106,12 @@ const ARHub = () => {
         <div className="ar-hub__layout">
           <section className="ar-hub__stage" aria-label={`${selectedSpecies.name} 的 3D 預覽`}>
             <div className="ar-hub__stage-hud">
-              <span className="ar-hub__stage-label">WebAR specimen · 3D preview</span>
+              <span className="ar-hub__stage-label">
+                WebAR specimen · {loadPreview3D ? '3D preview' : 'Preview'}
+              </span>
               <span className="ar-hub__stage-live">
                 <span aria-hidden="true" />
-                Live 3D
+                {loadPreview3D ? 'Live 3D' : 'Lite'}
               </span>
             </div>
 
@@ -103,36 +120,71 @@ const ARHub = () => {
               <span />
             </div>
 
-            <div className="ar-hub__stage-viewer">
-              <ErrorBoundary
-                fallback={({ reset }) => (
-                  <Fallback3D
-                    message="3D 預覽載入失敗，你仍然可以嘗試開啟 AR。"
-                    onRetry={reset}
-                  />
-                )}
-              >
-                <Suspense
-                  fallback={
-                    <div className="ar-hub__stage-loading">
-                      <Loading3D message="正在準備 AR 生物模型…" />
-                    </div>
-                  }
+            <div
+              className="ar-hub__stage-viewer"
+              data-ar-preview-mode={loadPreview3D ? '3d' : 'poster'}
+            >
+              {loadPreview3D ? (
+                <ErrorBoundary
+                  fallback={({ reset }) => (
+                    <Fallback3D
+                      message="3D 預覽載入失敗，你仍然可以嘗試開啟 AR。"
+                      onRetry={reset}
+                    />
+                  )}
                 >
-                  <MarineCreatureViewer
-                    speciesId={selectedSpecies.id}
-                    creatureType="fish"
-                    variant="hero"
-                  />
-                </Suspense>
-              </ErrorBoundary>
+                  <Suspense
+                    fallback={
+                      <div className="ar-hub__stage-loading">
+                        <Loading3D message="正在準備 AR 生物模型…" />
+                      </div>
+                    }
+                  >
+                    <MarineCreatureViewer
+                      speciesId={selectedSpecies.id}
+                      creatureType="fish"
+                      variant="hero"
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              ) : (
+                <div className="ar-hub__poster">
+                  {getPreviewThumbnail(selectedSpecies.id) ? (
+                    <img
+                      className="ar-hub__poster-image"
+                      src={getPreviewThumbnail(selectedSpecies.id)}
+                      alt={`${selectedSpecies.name} 的 3D 模型靜態預覽`}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
+                      onError={(event) => {
+                        event.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <span className="ar-hub__poster-symbol" aria-hidden="true">
+                      {selectedSpecies.image}
+                    </span>
+                  )}
+                  <div className="ar-hub__poster-copy">
+                    <Button
+                      variant="primary"
+                      size="medium"
+                      onClick={() => setLoadPreview3D(true)}
+                    >
+                      載入互動 3D 預覽
+                    </Button>
+                    <p>行動裝置先顯示輕量預覽，避免下載 3D 引擎拖慢 AR 入口。</p>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="ar-hub__stage-foot">
               <span>
                 {selectedSpecies.image} {selectedSpecies.name}
               </span>
-              <span>3D 預覽 · 拖曳可旋轉</span>
+              <span>{loadPreview3D ? '3D 預覽 · 拖曳可旋轉' : '輕量預覽 · 可載入 3D'}</span>
             </div>
           </section>
 

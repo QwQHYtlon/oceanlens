@@ -4,7 +4,7 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，84 個）
+### Node 資料與單元測試（`npm test`，85 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - Supabase 同步合併與 RLS 相關規則
@@ -28,6 +28,7 @@
 | 無障礙（2 個） | axe WCAG 2.1 A/AA + best-practice：10 條路由、AI 對話、已儲存情境、真實尺寸對照、AR fallback |
 | 首頁效能（2 個） | 手機先顯示輕量海報、按鈕才載入 3D；桌面自動載入 3D |
 | 物種詳情效能（1 個） | 手機先顯示靜態 3D 預覽、按鈕才 lazy load viewer；之後可開真實尺寸對照 |
+| AR Hub 行動版 | 先顯示輕量預覽、按鈕才 lazy load 3D；accuracy 揭露與 AR 啟動仍可用 |
 
 E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
 
@@ -44,6 +45,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - 真實 DeepSeek 串流已於 2026-12-26 手動線上驗證（首 delta 約 1 秒），但 CI E2E 只用示範模式
 - 首頁 Lighthouse 基線：mobile Performance 58–61、LCP 2.7–2.9s、bytes 398KB；TBT 仍高（8.7–9.1s，SwiftShader 限制），詳見 `docs/PERFORMANCE.md`
 - 物種詳情 Lighthouse mobile：Performance 47→78、LCP 5.5→1.4s、TBT 7.7→0.94s、bytes 676→316KB；3D 圖鑑 a11y 98→100（heading-order 修正）
+- AR Hub Lighthouse mobile：Performance 68→73、TBT 5.2→1.58s、bytes 634→299KB、Speed Index 4.0→2.2s；3D 預覽改為按需載入
 - 完整鍵盤焦點巡覽、螢幕閱讀器（VoiceOver／TalkBack）、200% 縮放與對比度人工審查
 - Lighthouse 效能／無障礙分數（尚未跑正式 baseline）
 
@@ -75,7 +77,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 84 unit tests + build
+npm run check        # lint + validate + 85 unit tests + build
 npm run test:e2e     # build + 13 Playwright tests（含 axe、效能）
 ```
 

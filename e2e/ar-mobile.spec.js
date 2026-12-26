@@ -35,13 +35,21 @@ test.describe('AR gate on a mobile viewport', () => {
     await expect(page.locator('.creature-viewer__compare-toggle')).toBeEnabled();
   });
 
-  test('AR hub preloads a selectable species and its accuracy disclosure', async ({ page }) => {
+  test('AR hub shows a lightweight preview first and loads the 3D stage on demand', async ({ page }) => {
     await page.goto('/ar');
     await expect(page.locator('.ar-hub h1')).toContainText('把海洋');
     await expect(page.locator('.ar-hub__accuracy')).toBeVisible();
     await expect(page.locator('.ar-hub__accuracy-label')).toHaveText(/代表模型|專屬模型|掃描標本/);
+    await expect(page.locator('[data-ar-preview-mode="poster"]')).toBeVisible();
+    await expect(page.locator('.ar-hub__poster-image')).toBeVisible();
+    await expect(page.locator('.ar-hub__stage-viewer canvas')).toHaveCount(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
+
+    await page.getByRole('button', { name: '載入互動 3D 預覽' }).click();
+    await expect(page.locator('.ar-hub__stage-viewer canvas')).toBeVisible({ timeout: 25_000 });
+    await expect(page.locator('[data-ar-preview-mode="3d"]')).toBeVisible();
+    await expect(page.locator('.ar-hub__accuracy')).toBeVisible();
   });
 });
 

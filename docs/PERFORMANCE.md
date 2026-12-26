@@ -103,8 +103,23 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 - 3D 圖鑑 Lighthouse mobile 可存取性 **98 → 100**；Performance 約 71–73（兩次跑分波動）。
 - axe 測試的 rules 加入 `best-practice`（包含 heading-order），防止回歸。
 
-### AR Hub
+### AR Hub 行動版（第三輪）
 
-- AR Hub mobile Performance 仍約 **68**（3D 預覽尚未延後，TBT 約 5.2s）；本輪未改，列為下一步。
-- 首頁 TBT／LCP 與其餘頁面尚未做同級優化；實機效能仍未量測。
+AR Hub 的手機入口原本會直接 lazy load 3D 預覽；改成跟首頁、物種詳情一致：
+
+- `max-width: 768px`、`prefers-reduced-motion` 或 `saveData` 時，先顯示所選物種的 WebP 縮圖與「載入互動 3D 預覽」按鈕。
+- 按鈕才載入 `MarineCreatureViewer`；AR 啟動按鈕、精度揭露、選擇其他物種、物種資料連結都不受影響。
+- 3D 載入後 HUD 由 `Preview / Lite` 切回 `3D preview / Live 3D`。
+
+| AR Hub Lighthouse mobile | 優化前 | 優化後 |
+| --- | ---: | ---: |
+| Performance | 68 | **73** |
+| TBT | 5.21s | **1.58s** |
+| Total bytes | 634 KiB | **299 KiB** |
+| Speed Index | 4.0s | **2.2s** |
+| Interactive | 9.1s | **3.1s** |
+| LCP | 1.4s | 1.4s |
+| Accessibility | 100 | 100 |
+
+- 首頁 TBT／LCP 與其餘頁面（AI、模擬、Explore）尚未做同級優化；實機效能仍未量測。
 
