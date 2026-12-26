@@ -35,6 +35,20 @@ test.describe('AR gate on a mobile viewport', () => {
     await expect(page.locator('.creature-viewer__compare-toggle')).toBeEnabled();
   });
 
+  test('explore page defers the 3D ocean scene on mobile and loads it on demand', async ({ page }) => {
+    await page.goto('/explore');
+    await expect(page.locator('.explore__preview')).toBeVisible();
+    await expect(page.locator('.explore__preview-creature')).toHaveAttribute('src', /species-thumbs/);
+    await expect(page.locator('.explore__preview-cta')).toHaveText(/載入 3D 海洋場景/);
+    await expect(page.locator('.explore__stage canvas')).toHaveCount(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBe(false);
+
+    await page.locator('.explore__preview-cta').click();
+    await expect(page.locator('.explore__stage canvas')).toBeVisible({ timeout: 25_000 });
+    await expect(page.locator('.explore__preview')).toHaveCount(0);
+  });
+
   test('AR hub shows a lightweight preview first and loads the 3D stage on demand', async ({ page }) => {
     await page.goto('/ar');
     await expect(page.locator('.ar-hub h1')).toContainText('把海洋');

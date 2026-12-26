@@ -617,3 +617,120 @@
     padding: 0.55rem 0.58rem;
   }
 }
+
+/* Mobile/deferred Explore stage: static depth preview before loading Three.js. */
+.explore__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 6.5rem 1rem 3.5rem;
+  pointer-events: none;
+  text-align: center;
+}
+
+.explore__preview-creature {
+  flex: 1;
+  width: min(72vw, 520px);
+  min-height: 0;
+  max-height: 46vh;
+  object-fit: contain;
+  opacity: 0.92;
+  filter: drop-shadow(0 24px 42px rgba(0, 7, 14, 0.45));
+}
+
+.explore__preview-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.38rem;
+  pointer-events: auto;
+}
+
+.explore__preview-kicker {
+  color: var(--color-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.51rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.explore__preview-species {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.explore__preview-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 42px;
+  padding: 0.5rem 1.05rem;
+  color: #052431;
+  background: linear-gradient(135deg, #a6f5ef, #56dce6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-base);
+}
+
+.explore__preview-cta:hover {
+  filter: brightness(1.06);
+}
+
+.explore__preview-cta:active {
+  transform: scale(0.97);
+}
+
+.explore__preview-cta:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.explore__preview-copy small {
+  color: var(--color-text-muted);
+  font-size: 0.56rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .explore__preview {
+    padding: 8rem 1rem 16.5rem;
+    gap: 0.2rem;
+  }
+
+  .explore__preview-creature {
+    flex: 0 1 auto;
+    width: min(64vw, 300px);
+    min-height: 0;
+    max-height: 28vh;
+  }
+
+  .explore__preview-species,
+  .explore__preview-copy small {
+    display: none;
+  }
+
+  .explore__preview-copy {
+    gap: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore__preview-cta {
+    transition: none;
+  }
+}

@@ -123,3 +123,46 @@ AR Hub 的手機入口原本會直接 lazy load 3D 預覽；改成跟首頁、�
 
 - 首頁 TBT／LCP 與其餘頁面（AI、模擬、Explore）尚未做同級優化；實機效能仍未量測。
 
+
+
+## 第四輪：Explore 3D 場景與 AI 本機 demo stub（2026-12-26）
+
+### Explore 行動版
+
+- 手機／reduced-motion／saveData 時，不再初始 lazy import `OceanScene`（Three.js + R3F + 環境與生物場景）。
+- 先顯示輕量深度預覽：依所選深度用對應生物縮圖（表層水母、深海鮟鱇魚、深層燈籠魚等）、深度帶生物名稱與「載入 3D 海洋場景」按鈕。
+- 底部深度選擇器、深度資訊面板、深度切換仍可使用；切換深度時預覽會更新。按下按鈕才載入完整 3D 場景。
+- 桌機仍自動載入 3D 場景；行動版將 CTA 排在 depth panel 上方，避免被面板遮擋。
+
+| Explore Lighthouse mobile | 優化前 | 優化後 |
+| --- | ---: | ---: |
+| Performance | 67 | **74** |
+| TBT | 9.25s | **1.40s** |
+| Total bytes | 442 KiB | **281 KiB** |
+| Speed Index | 4.7s | **2.0s** |
+| Interactive | 11.9s | **2.9s** |
+| LCP | 1.4s | 1.4s |
+| Accessibility | 100 | 100 |
+
+### AI 頁本機 404 修正
+
+- Lighthouse 對 AI 頁的 Best Practices 原本是 96，唯一問題是 Vite preview 沒有 `/api/chat`，console 記錄了一個 404。
+- `vite.config.js` 新增僅限 dev/preview 的 `/api/chat` demo stub：GET 回 `configured:false`、POST 回 `503 AI_NOT_CONFIGURED`，讓前端進入既有示範模式，不再產生 404。
+- 正式 Vercel 部署仍由 `api/chat.js` 提供真實 DeepSeek API／SSE；本地要測真實 API 請照 README 用 `vercel dev`。
+- AI 頁 Lighthouse mobile：Best Practices **96 → 100**、Performance 71→72、TBT 2.31→1.84s；a11y 維持 100。
+
+### 目前各頁 Lighthouse Mobile 現況
+
+| 頁面 | Performance | Accessibility | 備註 |
+| --- | ---: | ---: | --- |
+| `/` 首頁 | 58–61 | 100 | TBT 仍 8.7–9.1s（未解） |
+| `/species/manatee` | 78 | 100 | 3D 改按需載入 |
+| `/ar` | 73 | 100 | 3D 預覽改按需載入 |
+| `/explore` | 74 | 100 | 3D 場景改按需載入 |
+| `/3d-models` | 71–73 | 100 | heading-order 已修 |
+| `/species` | 72 | 100 |  |
+| `/ai` | 72 | 100 | 本機 demo stub；正式環境用真實 API |
+| `/simulation` | 72 | 100 |  |
+| `/account` | 71 | 100 | 本機沒有 Supabase env；線上帳號頁先前已抽測 a11y 0 violations |
+
+這些都是 Lighthouse 模擬／SwiftShader 條件下的單機數字，不是實機 FPS；TBT 波動大，應以 LCP、bytes 與實際互動為主要參考。

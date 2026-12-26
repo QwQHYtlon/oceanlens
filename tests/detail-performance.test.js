@@ -49,3 +49,18 @@ test('AR hub defers its 3D preview on phones and keeps AR launch available', () 
   assert.match(hub, /setLoadPreview3D\(true\)/);
   assert.match(css, /ar-hub__poster-image/);
 });
+
+
+test('Explore defers its 3D ocean scene on phones behind a depth preview', () => {
+  const explore = read('src/pages/Explore.jsx');
+  const css = read('src/pages/Explore.css');
+  assert.match(explore, /canAutoLoadExplore3D/);
+  assert.match(explore, /loadScene3D/);
+  assert.match(explore, /explore__preview/);
+  assert.match(explore, /explore__preview-cta/);
+  assert.match(explore, /載入 3D 海洋場景/);
+  assert.match(explore, /setLoadScene3D\(true\)/);
+  assert.match(explore, /PREVIEW_SPECIES_BY_TYPE/);
+  assert.match(css, /explore__preview-cta/);
+  assert.match(css, /padding: 8rem 1rem 16\.5rem/);
+});
