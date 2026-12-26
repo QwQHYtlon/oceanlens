@@ -4,7 +4,7 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，89 個）
+### Node 資料與單元測試（`npm test`，92 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - 最近瀏覽排序、去重、重新瀏覽置頂與清除
@@ -15,6 +15,7 @@
 - 模擬情境 URL／localStorage／JSON 報告
 - SSE 解析、AI 串流 API 處理器、前端 service 與串流 UI 接線
 - AI 停止生成控制（保留 partial text、無 token 時的終止訊息、縮短串流、還原 Send）
+- AI 供應商選擇：DeepSeek／智譜 GLM 端點、模型、金鑰環境變數、別名與未設定錯誤
 - AR 平面控制器與 WebXR／fallback 相關原始碼規則
 
 ### Playwright 瀏覽器 E2E（`npm run test:e2e`，15 個）
@@ -47,6 +48,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - AR 工作階段結束後 anchor 不保留（現有已知限制）
 - Supabase 真實帳號登入／雙裝置同步（需用自己的測試帳號；E2E 未帶入 Supabase env）
 - 真實 DeepSeek 串流已於 2026-12-26 手動線上驗證（首 delta 約 1 秒），但 CI E2E 只用示範模式
+- 智譜 GLM：provider 選擇與 handler 已用 mock 上游測試；尚未以真實 `ZHIPU_API_KEY` 線上驗證，CI 也沒有金鑰
 - 首頁 Lighthouse 基線：mobile Performance 58–61、LCP 2.7–2.9s、bytes 398KB；TBT 仍高（8.7–9.1s，SwiftShader 限制），詳見 `docs/PERFORMANCE.md`
 - 物種詳情 Lighthouse mobile：Performance 47→78、LCP 5.5→1.4s、TBT 7.7→0.94s、bytes 676→316KB；3D 圖鑑 a11y 98→100（heading-order 修正）
 - AR Hub Lighthouse mobile：Performance 68→73、TBT 5.2→1.58s、bytes 634→299KB、Speed Index 4.0→2.2s；3D 預覽改為按需載入
@@ -84,7 +86,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 89 unit tests + build
+npm run check        # lint + validate + 92 unit tests + build
 npm run test:e2e     # build + 15 Playwright tests（含 axe、效能）
 ```
 

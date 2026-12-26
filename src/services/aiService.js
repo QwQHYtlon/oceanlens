@@ -75,6 +75,8 @@ export const aiService = {
         return {
           state: 'configured',
           configured: true,
+          provider: data.provider || 'deepseek',
+          providerLabel: data.providerLabel || 'DeepSeek',
           model: data.model || 'deepseek-chat',
           streaming: Boolean(data.streaming),
         };
@@ -84,13 +86,30 @@ export const aiService = {
         return {
           state: 'demo',
           configured: false,
-          model: data.model || 'deepseek-chat',
+          provider: 'demo',
+          providerLabel: '示範模式',
+          model: data.model || 'demo',
+          streaming: false,
         };
       }
 
-      return { state: 'demo', configured: false, model: 'demo', streaming: false };
+      return {
+        state: 'demo',
+        configured: false,
+        provider: 'demo',
+        providerLabel: '示範模式',
+        model: 'demo',
+        streaming: false,
+      };
     } catch {
-      return { state: 'offline', configured: false, model: 'demo', streaming: false };
+      return {
+        state: 'offline',
+        configured: false,
+        provider: 'demo',
+        providerLabel: '示範模式',
+        model: 'demo',
+        streaming: false,
+      };
     }
   },
 

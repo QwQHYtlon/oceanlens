@@ -127,7 +127,7 @@ src/
 ├── services/           # 服務層
 │   ├── cloudState.js   # Supabase 雲端狀態讀寫
 │   ├── syncLogic.js    # 同步合併與衝突策略
-│   └── aiService.js    # AI 服務（DeepSeek + 示範模式）
+│   └── aiService.js    # AI 服務（DeepSeek／智譜 GLM + 示範模式）
 ├── styles/             # 樣式檔案
 │   ├── variables.css   # CSS 變數
 │   └── global.css      # 全域樣式
@@ -177,7 +177,7 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（89 個）
+npm test          # Node 內建 test runner（92 個）
 npm run check     # lint + validate + unit tests + build
 npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能回歸）
 ```
@@ -189,7 +189,7 @@ npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、89 個 Node 測試、build）
+3. `npm run check`（lint、資料驗證、92 個 Node 測試、build）
 4. `npx playwright test`（15 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
@@ -200,27 +200,36 @@ E2E 覆蓋首頁、搜尋收藏、物種詳情真實尺寸對照、3D 圖鑑精�
 - 已修正：導覽列／頁尾品牌連結、AR Hub 與物種詳情的按鈕、AI 精選物種連結的 accessible-name 不一致，以及桌面 AR QR Code SVG 缺少替代文字。
 - 尚未完成：完整鍵盤焦點巡覽、螢幕閱讀器實測、200% 縮放與 Lighthouse 無障礙分數；自動化 axe 不等於完整人工無障礙驗收。
 
-## AI 助手 API 設定（DeepSeek）
+## AI 助手 API 設定（DeepSeek / 智譜 GLM）
 
-`/ai` 頁面預設會在沒有金鑰時使用「示範模式」；設定金鑰後會自動切換為即時 DeepSeek 回覆。
+`/ai` 頁面在沒有金鑰時使用「示範模式」；設定金鑰後會自動切換為即時 AI 回覆。預設供應商是 DeepSeek；也支援智譜 BigModel 的 OpenAI 相容 Chat Completions API（`AI_PROVIDER=zhipu`），共用同一套 SSE 串流、海洋主題限制、停止生成與錯誤處理。
 
 ### 1. 環境變數
 
-請在 Vercel 專案 → Settings → Environment Variables 新增：
+請在 Vercel 專案 → Settings → Environment Variables 新增（二選一，或都設定後用 `AI_PROVIDER` 指定）：
 
 ```bash
+# 方案 A：DeepSeek（目前線上預設）
 DEEPSEEK_API_KEY=你的金鑰
-DEEPSEEK_MODEL=deepseek-chat   # 選填
+DEEPSEEK_MODEL=deepseek-chat        # 選填
+
+# 方案 B：智譜 GLM；設定 AI_PROVIDER=zhipu 後啟用
+AI_PROVIDER=zhipu
+ZHIPU_API_KEY=你的金鑰
+ZHIPU_MODEL=glm-4-flash             # 選填；可改用其他 GLM 模型
+# ZHIPU_API_URL=https://api.z.ai/api/paas/v4/chat/completions  # 選填：Z.AI 國際金鑰
 ```
 
-`DEEPSEEK_API_KEY` 只供 `api/chat.js` 在伺服器端使用，**不要**加上 `VITE_` 前綴，也不要提交到 Git。
+供應商選擇順序：`AI_PROVIDER` 明確指定（`deepseek` / `zhipu`，也接受 `glm`、`bigmodel`、`zai` 等別名）→ 未指定時優先使用 `DEEPSEEK_API_KEY`；沒有 DeepSeek 金鑰但有 `ZHIPU_API_KEY` 時自動選智譜；兩者皆無則維持 DeepSeek 並進入示範模式。智譜預設端點為 `https://open.bigmodel.cn/api/paas/v4/chat/completions`，可使用 `ZHIPU_API_URL` 覆寫。
+
+這些金鑰只供 `api/chat.js` 在伺服器端使用，**不要**加上 `VITE_` 前綴，也不要提交到 Git。
 
 ### 2. Vercel 部署
 
 將變更 push 到 `main` 後由 Vercel 自動部署。部署完成後：
 
-- `GET /api/chat` → 回傳 `{ configured: true/false, model, streaming: true }`
-- `POST /api/chat` → 送出 `{ message, history }`（預設 JSON）或 `{ message, history, stream: true }`（SSE），由伺服器呼叫 DeepSeek
+- `GET /api/chat` → 回傳 `{ configured: true/false, provider, providerLabel, model, streaming: true }`；`provider` 為 `deepseek` 或 `zhipu`
+- `POST /api/chat` → 送出 `{ message, history }`（預設 JSON）或 `{ message, history, stream: true }`（SSE），由伺服器呼叫目前選定的供應商
 - 串流事件：`{ type: 'delta', text }` → `{ type: 'done', model, usage }`；錯誤時 `{ type: 'error', code, message }`。上游出錯不會把原始供應商訊息或金鑰傳到前端
 - 串流期間每 15 秒送出 SSE comment 心跳，最長 55 秒；客戶端中止連線時會同時 abort 上游請求
 
@@ -234,7 +243,7 @@ DEEPSEEK_MODEL=deepseek-chat   # 選填
 
 ```bash
 cp .env.example .env.local
-# 在 .env.local 填入 DEEPSEEK_API_KEY
+# 在 .env.local 填入 DEEPSEEK_API_KEY（或 AI_PROVIDER=zhipu + ZHIPU_API_KEY）
 npx vercel dev
 ```
 
@@ -530,9 +539,10 @@ npm run dev
 - ✅ HTTPS 生產環境部署（Vercel）
 
 ### Phase 4: AI API
-- DeepSeek API 整合
-- 智譜 API 整合
-- 真實 AI 問答系統（需設定 DEEPSEEK_API_KEY）
+- ✅ DeepSeek API 整合（線上預設）
+- ✅ 智譜 GLM API 整合（`AI_PROVIDER=zhipu`；handler 以 mock 測試通過，待有金鑰時實測）
+- ✅ 真實 AI 問答系統（SSE 串流、停止生成；需設定供應商金鑰）
+- ✅ 未設定金鑰時自動進入示範模式
 
 ### Phase 5: 後端
 - Node.js 後端服務
@@ -692,7 +702,7 @@ npm run dev
 - **3D 模型**：4 個珊瑚使用掃描 GLB，150 種使用專屬低多邊形模型，202 種使用代表模型（以相近物種示意）；預設展示比例已正規化，3D 檢視器可切換真實尺寸對照（以體長區間上限與成人／尺標比較；7 種群落尺度物種停用）。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 - **AR 模型**：356 種全部都有 AR 模型資料與 GLB；採代表模型者已在詳情頁標示。8th Wall 追蹤模式提供 Real Size 1:1 與依相機 FOV 計算的觀察距離；其他 AR 備援模式維持展示比例。AR Hub 在手機／reduced-motion／saveData 先顯示靜態預覽，按鈕才載入 3D 預覽（AR 啟動不受影響）。
 - **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。Real Size 1:1 的自動取景以 8th Wall 為準，尚待 Android／iPhone 實機驗證。
-- **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`），`stream: true` 使用 SSE 逐字回覆；未設定金鑰或 API 不可用時退回策劃好的示範模式。串流中斷時會保留已收到的部分內容並顯示錯誤，不會假裝完成。`vite dev`／`npm run preview` 內建 `/api/chat` demo stub（configured:false），避免本地 404；要測真實 API 請用 `vercel dev`。
+- **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`、`provider: "deepseek"`），`stream: true` 使用 SSE 逐字回覆；另支援智譜 GLM（`AI_PROVIDER=zhipu` 或只設定 `ZHIPU_API_KEY`），共用相同 SSE 協議與海洋主題限制。智譜路徑已以 mock 上游測試，尚未以真實金鑰線上驗證。未設定金鑰或 API 不可用時退回策劃好的示範模式；串流中斷會保留已收到的部分內容並顯示錯誤。`vite dev`／`npm run preview` 內建 `/api/chat` demo stub（configured:false）；要測真實 API 請用 `vercel dev`。
 - **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已設定並使用中；模擬情境、最近瀏覽與探索進度目前只存在瀏覽器本機（localStorage），尚未同步到 Supabase。
 - **無障礙**：axe 自動化檢查涵蓋 10 條路由與主要動態狀態（WCAG 2.1 A/AA + best-practice，含 heading-order）；2026-12-26 修掉 3D 圖鑑／物種列表缺 h2 的標題層級問題。尚未完成鍵盤、螢幕閱讀器與 200% 縮放的完整人工審查。
 
@@ -716,7 +726,7 @@ npm run dev
 4. **測試與 CI**：已加入 15 個 Playwright E2E（含 axe 與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
 5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
 6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
-7. **AI 進階功能**：DeepSeek 已接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 API 尚未實作。
+7. **AI 進階功能**：DeepSeek 已線上接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 GLM 已實作可切換供應商並通過 mock 測試，待有金鑰時線上實測。
 
 ## 授權
 

@@ -3,31 +3,16 @@ import {
   MAX_MESSAGE_LENGTH,
   OFF_TOPIC_RESPONSE,
 } from '../src/utils/oceanTopic.js';
+import { resolveAiProvider } from './aiProviders.js';
 
 export const config = { maxDuration: 60 };
 
-const DEFAULT_MODEL = 'deepseek-chat';
-const DEFAULT_API_URL = 'https://api.deepseek.com/chat/completions';
-const MODEL = process.env.DEEPSEEK_MODEL?.trim() || DEFAULT_MODEL;
-const API_URL = process.env.DEEPSEEK_API_URL?.trim() || DEFAULT_API_URL;
 const REQUEST_TIMEOUT_MS = 30_000;
 const STREAM_TIMEOUT_MS = 55_000;
 const STREAM_HEARTBEAT_MS = 15_000;
 const RATE_LIMIT = 12;
 const RATE_WINDOW_MS = 60_000;
 const MAX_HISTORY = 8;
-
-// Be tolerant of common environment-variable paste formats: quoted values,
-// a leading `DEEPSEEK_API_KEY=` / `export ` line, or a `Bearer ` prefix. The
-// Authorization header below adds `Bearer ` itself.
-const normalizeApiKey = (value) => {
-  if (typeof value !== 'string') return '';
-  let key = value.trim();
-  key = key.replace(/^(?:export\s+)?DEEPSEEK_API_KEY\s*=\s*/i, '').trim();
-  key = key.replace(/^['"]|['"]$/g, '').trim();
-  key = key.replace(/^Bearer\s+/i, '').trim();
-  return key;
-};
 
 const SYSTEM_PROMPT = `你是 OceanLens AI，一位專注於海洋與水域科學的繁體中文科普助手。
 
@@ -104,12 +89,12 @@ const isRateLimited = (ip) => {
   return existing.count > RATE_LIMIT;
 };
 
-const getUpstreamError = (status) => {
+const getUpstreamError = (status, provider) => {
   if (status === 401 || status === 403) {
     return {
       status: 502,
       code: 'AI_AUTH_ERROR',
-      message: 'AI 服務金鑰無效，請確認 Vercel 的 DEEPSEEK_API_KEY。',
+      message: `AI 服務金鑰無效，請確認 Vercel 的 ${provider.keyEnvName}。`,
     };
   }
   if (status === 429) {
@@ -140,7 +125,7 @@ const writeSseEvent = (res, payload) => {
 // protocol: {type:'delta', text}, {type:'done', model, usage}, {type:'error'}.
 // Keeping the mapping here means the browser never sees provider credentials
 // or raw upstream error details.
-const streamUpstreamToSse = async ({ upstream, res, controller, timeout }) => {
+const streamUpstreamToSse = async ({ upstream, res, controller, timeout, fallbackModel }) => {
   let clientClosed = false;
   let heartbeat = null;
   const handleClientClose = () => {
@@ -194,7 +179,7 @@ const streamUpstreamToSse = async ({ upstream, res, controller, timeout }) => {
       writeSseEvent(res, { type: 'delta', text });
       writeSseEvent(res, {
         type: 'done',
-        model: data.model || MODEL,
+        model: data.model || fallbackModel,
         usage: data.usage || null,
       });
       return;
@@ -213,7 +198,7 @@ const streamUpstreamToSse = async ({ upstream, res, controller, timeout }) => {
     const decoder = new TextDecoder();
     let buffer = '';
     let fullText = '';
-    let responseModel = MODEL;
+    let responseModel = fallbackModel;
     let usage = null;
 
     const handleData = (dataText) => {
@@ -285,10 +270,15 @@ const streamUpstreamToSse = async ({ upstream, res, controller, timeout }) => {
 };
 
 export default async function handler(req, res) {
+  const provider = resolveAiProvider(process.env);
+  const { apiKey, model, apiUrl } = provider;
+
   if (req.method === 'GET') {
     return send(res, 200, {
-      configured: Boolean(normalizeApiKey(process.env.DEEPSEEK_API_KEY)),
-      model: MODEL,
+      configured: provider.configured,
+      provider: provider.id,
+      providerLabel: provider.label,
+      model,
       scope: 'ocean',
       streaming: true,
     });
@@ -329,17 +319,15 @@ export default async function handler(req, res) {
       response: OFF_TOPIC_RESPONSE,
       blocked: true,
       reason: 'off_topic',
-      model: MODEL,
+      model,
     });
   }
 
-  const apiKey = normalizeApiKey(process.env.DEEPSEEK_API_KEY);
   if (!apiKey) {
     return send(res, 503, {
       success: false,
       code: 'AI_NOT_CONFIGURED',
-      message:
-        '尚未設定 DEEPSEEK_API_KEY。請在 Vercel 專案設定環境變數後重新部署。',
+      message: `尚未設定 ${provider.keyEnvName}。請在 Vercel 專案設定環境變數後重新部署。`,
     });
   }
 
@@ -365,14 +353,14 @@ export default async function handler(req, res) {
 
   let upstream;
   try {
-    upstream = await fetch(API_URL, {
+    upstream = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: MODEL,
+        model,
         messages,
         temperature: 0.5,
         max_tokens: 700,
@@ -399,7 +387,7 @@ export default async function handler(req, res) {
       upstreamBody = '';
     }
     console.error('[OceanLens AI] Upstream status:', upstream.status, upstreamBody);
-    const mapped = getUpstreamError(upstream.status);
+    const mapped = getUpstreamError(upstream.status, provider);
     return send(res, mapped.status, {
       success: false,
       code: mapped.code,
@@ -409,7 +397,13 @@ export default async function handler(req, res) {
   }
 
   if (wantsStream) {
-    await streamUpstreamToSse({ upstream, res, controller, timeout });
+    await streamUpstreamToSse({
+      upstream,
+      res,
+      controller,
+      timeout,
+      fallbackModel: model,
+    });
     return;
   }
   clearTimeout(timeout);
@@ -438,7 +432,8 @@ export default async function handler(req, res) {
     success: true,
     response,
     blocked: false,
-    model: data.model || MODEL,
+    model: data.model || model,
     usage: data.usage || null,
+    provider: provider.id,
   });
 }

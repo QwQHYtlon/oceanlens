@@ -83,14 +83,16 @@ const featuredSpecies = FEATURED_SPECIES_IDS.map((id) =>
 
 const getStatusCopy = (apiStatus) => {
   switch (apiStatus.state) {
-    case 'configured':
+    case 'configured': {
+      const providerName = apiStatus.providerLabel || 'AI 服務';
       return {
         label: 'AI 已連線',
         tone: 'online',
         title: 'AI 服務已連線',
-        body: `已接上可用的 AI API；回覆由 ${apiStatus.model || 'AI 模型'} 產生${apiStatus.streaming ? '，以 SSE 逐字串流顯示' : ''}，並限定在海洋與水域科學。`,
+        body: `已接上 ${providerName}（${apiStatus.model || 'AI 模型'}）；回覆${apiStatus.streaming ? '以 SSE 逐字串流顯示' : '以一般回應顯示'}，並限定在海洋與水域科學。`,
         note: 'AI 已連線 · 回覆僅供科普參考',
       };
+    }
     case 'offline':
       return {
         label: 'AI 離線',
@@ -232,6 +234,8 @@ const AI = () => {
   const [apiStatus, setApiStatus] = useState({
     state: 'checking',
     configured: false,
+    provider: null,
+    providerLabel: '',
     model: 'deepseek-chat',
     streaming: false,
   });
@@ -249,7 +253,7 @@ const AI = () => {
 
   const serviceSubtitle =
     status.tone === 'online'
-      ? `${apiStatus.model || 'AI 模型'}${apiStatus.streaming ? ' · 串流' : ''} · 海洋知識限定`
+      ? `${apiStatus.providerLabel ? `${apiStatus.providerLabel} · ` : ''}${apiStatus.model || 'AI 模型'}${apiStatus.streaming ? ' · 串流' : ''} · 海洋知識限定`
       : status.tone === 'demo'
         ? '示範模式 · 策劃好的 Mock 問答'
         : status.tone === 'offline'
@@ -337,7 +341,10 @@ const AI = () => {
         setApiStatus({
           state: 'demo',
           configured: false,
+          provider: 'demo',
+          providerLabel: '示範模式',
           model: 'demo',
+          streaming: false,
         });
       }
     } catch (error) {
