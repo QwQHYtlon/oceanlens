@@ -185,3 +185,34 @@ test('AI page demo fallback and ocean guardrail work without a serverless API', 
   expect(stored.length).toBe(4);
   expect(stored.at(-1).isGuardrail).toBe(true);
 });
+
+
+test('recently viewed species power the recent filter and account progress', async ({ page }) => {
+  await page.goto('/species/manatee');
+  await expect(page.locator('.species-detail__name')).toHaveText('海牛');
+  await page.goto('/species/clownfish');
+  await expect(page.locator('.species-detail__name')).toHaveText('小丑魚');
+
+  await page.goto('/species?recent=1');
+  await expect(page.locator('.species-card')).toHaveCount(2);
+  await expect(page.locator('.species-card__name').first()).toHaveText('小丑魚');
+  await expect(page.locator('.species__recent-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.species__intro-stats')).toContainText(/2\s*種已探索/);
+  await expect(page.locator('.species__result-count')).toContainText('最近瀏覽');
+
+  await page.locator('.species__recent-toggle').click();
+  await expect(page.locator('.species__recent-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.species-card')).toHaveCount(24);
+
+  await page.goto('/account');
+  await expect(page.locator('.account__progress')).toContainText('2 / 356');
+  await expect(page.locator('.account__progress-track')).toHaveAttribute('aria-valuenow', '2');
+  await expect(page.locator('.account__progress a')).toHaveAttribute('href', '/species?recent=1');
+
+  await page.getByRole('button', { name: '清除瀏覽紀錄' }).click();
+  await expect(page.locator('.account__progress')).toContainText('0 / 356');
+  expect(await page.evaluate(() => localStorage.getItem('oceanlens.recentlyViewed.v1'))).toBeNull();
+
+  await page.goto('/species?recent=1');
+  await expect(page.locator('.species__empty-title')).toHaveText('還沒有瀏覽紀錄');
+});

@@ -6,6 +6,7 @@ import {
   Box,
   ChevronDown,
   Heart,
+  History,
   RotateCcw,
   Search,
   SlidersHorizontal,
@@ -17,6 +18,7 @@ import SpeciesCard from '../components/SpeciesCard/SpeciesCard';
 import Button from '../components/Button/Button';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useFavorites } from '../hooks/useFavorites';
+import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
 import { speciesData, speciesCategories } from '../data/speciesData';
 import { getSpecies3DModel } from '../data/species3D';
 import { OCEAN_TAGS, speciesMatchesOcean } from '../data/oceanTags';
@@ -48,6 +50,7 @@ const Species = () => {
   );
   const initialCategoryId = initialCategoryEntry?.id ?? 'all';
   const hasInitialDepth = DEPTH_ZONES.some((zone) => zone.id === initialDepth);
+  const initialRecentOnly = searchParams.get('recent') === '1';
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(initialCategoryId);
@@ -56,7 +59,9 @@ const Species = () => {
   const [sortBy, setSortBy] = useState('default');
   const [modelOnly, setModelOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [recentlyViewedOnly, setRecentlyViewedOnly] = useState(initialRecentOnly);
   const { favorites } = useFavorites();
+  const { recentlyViewed } = useRecentlyViewed();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [extraCategoriesOpen, setExtraCategoriesOpen] = useState(
     Boolean(initialCategoryEntry && !PRIMARY_CATEGORY_IDS.has(initialCategoryEntry.id)),
@@ -122,13 +127,25 @@ const Species = () => {
       next = next.filter((species) => favorites.includes(species.id));
     }
 
+    if (recentlyViewedOnly) {
+      const byId = new Map(next.map((species) => [species.id, species]));
+      next = recentlyViewed.map((id) => byId.get(id)).filter(Boolean);
+    }
+
     return next;
-  }, [categoryFilter, favorites, favoritesOnly, modelOnly, normalizedQuery, selectedOcean, selectedDepth]);
+  }, [categoryFilter, favorites, favoritesOnly, modelOnly, normalizedQuery, recentlyViewed, recentlyViewedOnly, selectedOcean, selectedDepth]);
 
   const sortedSpecies = useMemo(
-    () => sortSpecies(filteredSpecies, sortBy),
-    [filteredSpecies, sortBy],
+    () => (recentlyViewedOnly && sortBy === 'default'
+      ? filteredSpecies
+      : sortSpecies(filteredSpecies, sortBy)),
+    [filteredSpecies, recentlyViewedOnly, sortBy],
   );
+
+  const viewedSpeciesCount = useMemo(() => {
+    const ids = new Set(speciesData.map((species) => species.id));
+    return recentlyViewed.filter((id) => ids.has(id)).length;
+  }, [recentlyViewed]);
 
   const visibleSpecies = sortedSpecies.slice(0, visibleCount);
   const hasFilters =
@@ -137,19 +154,22 @@ const Species = () => {
     selectedOcean !== 'all' ||
     selectedDepth !== 'all' ||
     modelOnly ||
-    favoritesOnly;
+    favoritesOnly ||
+    recentlyViewedOnly;
   const activeFilterCount =
     Number(selectedCategory !== 'all') +
     Number(selectedOcean !== 'all') +
     Number(selectedDepth !== 'all') +
     Number(modelOnly) +
     Number(favoritesOnly) +
+    Number(recentlyViewedOnly) +
     Number(searchTerm.trim() !== '');
   const advancedFilterCount =
     Number(selectedOcean !== 'all') +
     Number(selectedDepth !== 'all') +
     Number(modelOnly);
   const remainingCount = Math.max(sortedSpecies.length - visibleSpecies.length, 0);
+  const emptyRecentHistory = recentlyViewedOnly && viewedSpeciesCount === 0;
   const selectedExtraCategory = EXTRA_CATEGORIES.find(
     (category) => category.id === selectedCategory,
   );
@@ -189,6 +209,11 @@ const Species = () => {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const handleRecentlyViewedOnlyChange = () => {
+    setRecentlyViewedOnly((value) => !value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
   const handleSortChange = (event) => {
     setSortBy(event.target.value);
     setVisibleCount(PAGE_SIZE);
@@ -201,6 +226,7 @@ const Species = () => {
     setSelectedDepth('all');
     setModelOnly(false);
     setFavoritesOnly(false);
+    setRecentlyViewedOnly(false);
     setSortBy('default');
     setVisibleCount(PAGE_SIZE);
   };
@@ -229,6 +255,10 @@ const Species = () => {
             <div>
               <strong>{DEPTH_ZONES.length}</strong>
               <span>個深度分層</span>
+            </div>
+            <div>
+              <strong>{viewedSpeciesCount}</strong>
+              <span>種已探索</span>
             </div>
           </div>
           <Button to="/3d-models" variant="secondary" size="medium">
@@ -336,6 +366,19 @@ const Species = () => {
               />
               我的收藏
               <span className="species__filter-count">{favorites.length}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`species__advanced-toggle species__recent-toggle ${
+                recentlyViewedOnly ? 'species__recent-toggle--active' : ''
+              }`}
+              onClick={handleRecentlyViewedOnlyChange}
+              aria-pressed={recentlyViewedOnly}
+            >
+              <History size={15} aria-hidden="true" />
+              最近瀏覽
+              <span className="species__filter-count">{viewedSpeciesCount}</span>
             </button>
 
             <button
@@ -521,6 +564,7 @@ const Species = () => {
               {normalizedQuery && ` · 搜尋「${deferredSearch.trim()}」`}
               {modelOnly && ' · 僅顯示 3D 模型'}
               {favoritesOnly && ' · 我的收藏'}
+              {recentlyViewedOnly && ' · 最近瀏覽'}
               {isSearchPending && (
                 <span className="species__pending" role="status">
                   <span aria-hidden="true" />
@@ -566,21 +610,27 @@ const Species = () => {
           ) : (
             <div className="species__empty">
               <span className="species__empty-icon" aria-hidden="true">
-                {favoritesOnly && favorites.length === 0 ? (
+                {emptyRecentHistory ? (
+                  <History size={28} aria-hidden="true" />
+                ) : favoritesOnly && favorites.length === 0 ? (
                   <Heart size={28} aria-hidden="true" />
                 ) : (
                   <Search size={28} aria-hidden="true" />
                 )}
               </span>
               <h2 className="species__empty-title">
-                {favoritesOnly && favorites.length === 0
-                  ? '還沒有收藏任何海洋生物'
-                  : '沒有找到符合條件的海洋生物'}
+                {emptyRecentHistory
+                  ? '還沒有瀏覽紀錄'
+                  : favoritesOnly && favorites.length === 0
+                    ? '還沒有收藏任何海洋生物'
+                    : '沒有找到符合條件的海洋生物'}
               </h2>
               <p className="species__empty-text">
-                {favoritesOnly && favorites.length === 0
-                  ? '點擊物種卡片或詳情頁上的愛心，把想再次觀察的海洋生物收藏起來。'
-                  : '試試其他關鍵字，或放寬分類、海域與深度條件。'}
+                {emptyRecentHistory
+                  ? '打開任一物種的詳情頁後，這裡會依觀看順序保留最近的瀏覽紀錄。'
+                  : favoritesOnly && favorites.length === 0
+                    ? '點擊物種卡片或詳情頁上的愛心，把想再次觀察的海洋生物收藏起來。'
+                    : '試試其他關鍵字，或放寬分類、海域與深度條件。'}
               </p>
               <Button variant="secondary" size="medium" onClick={handleClearFilters}>
                 <RotateCcw size={15} aria-hidden="true" />

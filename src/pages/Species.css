@@ -882,3 +882,9 @@
 .species__sort select {
   min-height: 44px;
 }
+
+.species__advanced-toggle.species__recent-toggle--active {
+  color: #d8ffff;
+  border-color: rgba(123, 231, 224, 0.5);
+  background: rgba(25, 197, 216, 0.12);
+}

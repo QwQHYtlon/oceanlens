@@ -6,6 +6,7 @@ import {
   Cloud,
   CloudOff,
   Heart,
+  History,
   KeyRound,
   LoaderCircle,
   Lock,
@@ -22,6 +23,8 @@ import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useAuth } from '../contexts/authContext';
 import { useFavorites } from '../hooks/useFavorites';
 import { useChatHistory } from '../hooks/useChatHistory';
+import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
+import { speciesData } from '../data/speciesData';
 import './Account.css';
 
 const SYNC_LABELS = {
@@ -62,6 +65,14 @@ const Account = () => {
   } = useAuth();
   const { favorites } = useFavorites();
   const [messages] = useChatHistory();
+  const { recentlyViewed, clearRecentlyViewed } = useRecentlyViewed();
+  const speciesIds = new Set(speciesData.map((species) => species.id));
+  const viewedCount = recentlyViewed.filter((id) => speciesIds.has(id)).length;
+  const viewedPercent = Math.round((viewedCount / speciesData.length) * 100);
+  const recentNames = recentlyViewed
+    .slice(0, 4)
+    .map((id) => speciesData.find((species) => species.id === id)?.name)
+    .filter(Boolean);
 
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('');
@@ -443,6 +454,52 @@ const Account = () => {
                 <span>
                   <MessageSquare size={14} aria-hidden="true" /> {messages.length} 則對話
                 </span>
+                <span>
+                  <History size={14} aria-hidden="true" /> {viewedCount} 種已探索
+                </span>
+              </div>
+              <div className="account__progress">
+                <div className="account__progress-head">
+                  <span>探索進度 · 此裝置</span>
+                  <strong>{viewedCount} / {speciesData.length}</strong>
+                </div>
+                <div
+                  className="account__progress-track"
+                  role="progressbar"
+                  aria-label="已探索物種進度"
+                  aria-valuemin={0}
+                  aria-valuemax={speciesData.length}
+                  aria-valuenow={viewedCount}
+                >
+                  <span style={{ width: `${viewedPercent}%` }} />
+                </div>
+                {recentNames.length > 0 ? (
+                  <p className="account__progress-recent">
+                    最近瀏覽：{recentNames.join('、')}
+                    {recentlyViewed.length > recentNames.length ? '…' : ''}
+                  </p>
+                ) : (
+                  <p className="account__progress-recent">
+                    打開任一物種詳情頁後，這裡會開始記錄你的探索進度。
+                  </p>
+                )}
+                <div className="account__progress-actions">
+                  {viewedCount > 0 && (
+                    <Link to="/species?recent=1" className="account__inline-link">
+                      查看最近瀏覽
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </Link>
+                  )}
+                  {recentlyViewed.length > 0 && (
+                    <button
+                      type="button"
+                      className="account__progress-clear"
+                      onClick={clearRecentlyViewed}
+                    >
+                      清除瀏覽紀錄
+                    </button>
+                  )}
+                </div>
               </div>
               <p className="account__fineprint account__fineprint--local">
                 尚未登入時，這些資料會留在這台裝置的瀏覽器。登入後會合併到雲端；登出後仍可繼續以訪客模式使用。

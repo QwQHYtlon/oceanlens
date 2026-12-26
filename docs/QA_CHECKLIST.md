@@ -4,9 +4,10 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，87 個）
+### Node 資料與單元測試（`npm test`，89 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
+- 最近瀏覽排序、去重、重新瀏覽置頂與清除
 - Supabase 同步合併與 RLS 相關規則
 - 模型精度分級、真實尺寸解析與對照佈局
 - 首頁行動版海報、圖片大小、字體與 backdrop-filter 預算
@@ -16,7 +17,7 @@
 - AI 停止生成控制（保留 partial text、無 token 時的終止訊息、縮短串流、還原 Send）
 - AR 平面控制器與 WebXR／fallback 相關原始碼規則
 
-### Playwright 瀏覽器 E2E（`npm run test:e2e`，14 個）
+### Playwright 瀏覽器 E2E（`npm run test:e2e`，15 個）
 | 測試 | 覆蓋 |
 | --- | --- |
 | 首頁 → 物種搜尋 → 收藏 → 重新整理 → 我的收藏 | 搜尋、收藏持久化、物種卡片 |
@@ -31,6 +32,7 @@
 | 物種詳情效能（1 個） | 手機先顯示靜態 3D 預覽、按鈕才 lazy load viewer；之後可開真實尺寸對照 |
 | AR Hub 行動版 | 先顯示輕量預覽、按鈕才 lazy load 3D；accuracy 揭露與 AR 啟動仍可用 |
 | Explore 行動版 | 先顯示輕量深度預覽、按鈕才 lazy load OceanScene；深度控制仍可用 |
+| 最近瀏覽與學習進度 | 詳情頁記錄順序、`?recent=1` 篩選與排序、N 種已探索、帳號頁進度條/連結/清除與空狀態 |
 
 E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
 
@@ -82,8 +84,8 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 87 unit tests + build
-npm run test:e2e     # build + 14 Playwright tests（含 axe、效能）
+npm run check        # lint + validate + 89 unit tests + build
+npm run test:e2e     # build + 15 Playwright tests（含 axe、效能）
 ```
 
 Linux CI 額外需要 `npx playwright install --with-deps chromium`（workflow 已處理）。

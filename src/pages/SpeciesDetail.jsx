@@ -1,4 +1,4 @@
-import { useMemo, useState, lazy, Suspense } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -30,6 +30,7 @@ import ErrorBoundary from '../components/ErrorBoundary/ErrorBoundary';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useARAvailability } from '../hooks/useARAvailability';
 import { useFavorites } from '../hooks/useFavorites';
+import { recordRecentlyViewed } from '../hooks/useRecentlyViewed';
 import { speciesData } from '../data/speciesData';
 import { getSpeciesScientificName } from '../data/speciesScientificNames';
 import { getOceanLabels, getSpeciesOceans } from '../data/oceanTags';
@@ -157,6 +158,10 @@ const SpeciesDetail = () => {
   const relatedSpecies = useMemo(() => getRelatedSpecies(species), [species]);
 
   useDocumentTitle(species ? species.name : '找不到海洋生物');
+
+  useEffect(() => {
+    if (species?.id) recordRecentlyViewed(species.id);
+  }, [species?.id]);
 
   if (!species) {
     return (
