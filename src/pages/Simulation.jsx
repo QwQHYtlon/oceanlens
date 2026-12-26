@@ -1,13 +1,18 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
+  Download,
   Droplets,
   Fish,
   FlaskConical,
   Info,
+  Link2,
+  Play,
   RotateCcw,
+  Save,
   Thermometer,
   Trash2,
   Waves,
@@ -18,6 +23,21 @@ import SliderControl from '../components/SliderControl/SliderControl';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import useAnimatedNumber from '../hooks/useAnimatedNumber';
 import { simulationData } from '../data/simulationData';
+import {
+  MAX_SAVED_SCENARIOS,
+  addScenarioToList,
+  buildSimulationFilename,
+  buildSimulationReport,
+  buildSimulationSearch,
+  buildSimulationShareUrl,
+  createScenario,
+  formatScenarioDate,
+  formatScenarioSummary,
+  loadSavedScenarios,
+  parseSimulationSearch,
+  persistSavedScenarios,
+  sanitizeScenarioName,
+} from '../utils/simulationScenarios';
 import './Simulation.css';
 
 const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, value));
@@ -333,11 +353,52 @@ const MetricRow = ({ metric, value, baseline }) => {
   );
 };
 
+const copyTextToClipboard = async (text) => {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    textarea.remove();
+    return copied;
+  } catch {
+    return false;
+  }
+};
+
 const Simulation = () => {
   useDocumentTitle('海洋生態模擬實驗室');
-  const [temperature, setTemperature] = useState(simulationData.initial.temperature);
-  const [pollution, setPollution] = useState(simulationData.initial.pollution);
-  const [plastic, setPlastic] = useState(simulationData.initial.plastic);
+  const [initialShared] = useState(() =>
+    parseSimulationSearch(typeof window === 'undefined' ? '' : window.location.search),
+  );
+  const [temperature, setTemperature] = useState(
+    () => initialShared?.temperature ?? simulationData.initial.temperature,
+  );
+  const [pollution, setPollution] = useState(
+    () => initialShared?.pollution ?? simulationData.initial.pollution,
+  );
+  const [plastic, setPlastic] = useState(
+    () => initialShared?.plastic ?? simulationData.initial.plastic,
+  );
+  const [scenarioName, setScenarioName] = useState(() => initialShared?.name || '');
+  const [savedScenarios, setSavedScenarios] = useState(() => loadSavedScenarios());
+  const [notice, setNotice] = useState(() =>
+    initialShared ? '已套用分享連結的模擬情境。' : '',
+  );
+  const noticeTimerRef = useRef(null);
 
   const metrics = useMemo(
     () => simulationData.calculate(temperature, pollution, plastic),
@@ -353,6 +414,123 @@ const Simulation = () => {
     }),
     [temperature, pollution, plastic],
   );
+
+  const announce = (message) => {
+    setNotice(message);
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = setTimeout(() => setNotice(''), 5200);
+  };
+
+  useEffect(
+    () => () => {
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    },
+    [],
+  );
+
+  // Keep the address bar in sync so sharing/copying the URL reproduces this
+  // exact scenario. Baseline with no name returns to the clean /simulation URL.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const search = buildSimulationSearch(
+      { temperature, pollution, plastic, name: scenarioName },
+      { includeDefaults: false },
+    );
+    const nextUrl = `${window.location.pathname}${search ? `?${search}` : ''}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  }, [temperature, pollution, plastic, scenarioName]);
+
+  const scrollToLab = () => {
+    requestAnimationFrame(() => {
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      document.querySelector('.simulation__lab')?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  };
+
+  const handleSaveScenario = () => {
+    const scenario = createScenario({
+      name: scenarioName,
+      temperature,
+      pollution,
+      plastic,
+    });
+    const nextScenarios = addScenarioToList(savedScenarios, scenario);
+    setSavedScenarios(nextScenarios);
+    setScenarioName(scenario.name);
+    const persisted = persistSavedScenarios(nextScenarios);
+    announce(
+      persisted
+        ? `已儲存「${scenario.name}」，可在下方情境庫重播。`
+        : '已加入情境庫，但無法寫入瀏覽器儲存；重新整理後可能遺失。',
+    );
+  };
+
+  const handleReplayScenario = (scenario) => {
+    setTemperature(scenario.temperature);
+    setPollution(scenario.pollution);
+    setPlastic(scenario.plastic);
+    setScenarioName(scenario.name);
+    announce(`正在重播「${scenario.name}」。`);
+    scrollToLab();
+  };
+
+  const handleDeleteScenario = (scenarioId) => {
+    const nextScenarios = savedScenarios.filter((item) => item.id !== scenarioId);
+    setSavedScenarios(nextScenarios);
+    const persisted = persistSavedScenarios(nextScenarios);
+    announce(persisted ? '已刪除情境。' : '已從清單移除，但無法更新瀏覽器儲存。');
+  };
+
+  const handleShareScenario = async () => {
+    const input = { temperature, pollution, plastic, name: scenarioName };
+    const url = buildSimulationShareUrl(input, window.location.href);
+    const safeName = sanitizeScenarioName(scenarioName);
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'OceanLens 模擬情境',
+          text: `${safeName || '海洋生態模擬情境'} · ${formatScenarioSummary(input)}`,
+          url,
+        });
+        announce('已開啟系統分享。');
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+
+    const copied = await copyTextToClipboard(url);
+    announce(
+      copied
+        ? '已複製分享連結；開啟連結即可重播此情境。'
+        : '無法自動複製連結，請從網址列複製。',
+    );
+  };
+
+  const handleExportScenario = () => {
+    const input = { temperature, pollution, plastic, name: scenarioName };
+    const report = buildSimulationReport(input, {
+      sourceUrl: buildSimulationShareUrl(input, window.location.href),
+    });
+    const blob = new Blob([JSON.stringify(report, null, 2)], {
+      type: 'application/json;charset=utf-8',
+    });
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = buildSimulationFilename(input);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    announce('已匯出 JSON 報告；模擬數據聲明已包含在檔案內。');
+  };
 
   const status = getStatus(metrics.ecosystemHealth);
   const chartConfig = simulationData.charts;
@@ -392,6 +570,8 @@ const Simulation = () => {
     setTemperature(simulationData.initial.temperature);
     setPollution(simulationData.initial.pollution);
     setPlastic(simulationData.initial.plastic);
+    setScenarioName('');
+    announce('已重置為初始基準。');
   };
 
   return (
@@ -477,6 +657,54 @@ const Simulation = () => {
               <span className={`simulation__baseline-state ${hasChanges ? 'is-modified' : ''}`}>
                 {hasChanges ? '已偏離初始' : '初始設定'}
               </span>
+            </div>
+
+            <div className="simulation__scenario-tools" aria-label="情境工具">
+              <div className="simulation__scenario-tools-head">
+                <span className="simulation__scenario-kicker">Scenario Tools</span>
+                <span className="simulation__scenario-local">僅儲存於此裝置</span>
+              </div>
+              <label className="simulation__scenario-name">
+                <span>情境名稱（選填）</span>
+                <input
+                  type="text"
+                  value={scenarioName}
+                  maxLength={48}
+                  onChange={(event) => setScenarioName(event.target.value)}
+                  placeholder="例如：珊瑚白化警戒"
+                />
+              </label>
+              <div className="simulation__scenario-actions">
+                <button
+                  type="button"
+                  className="simulation__scenario-button simulation__scenario-button--primary"
+                  onClick={handleSaveScenario}
+                >
+                  <Save size={15} aria-hidden="true" />
+                  <span>儲存情境</span>
+                </button>
+                <button
+                  type="button"
+                  className="simulation__scenario-button"
+                  onClick={handleShareScenario}
+                >
+                  <Link2 size={15} aria-hidden="true" />
+                  <span>分享連結</span>
+                </button>
+                <button
+                  type="button"
+                  className="simulation__scenario-button"
+                  onClick={handleExportScenario}
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>匯出 JSON</span>
+                </button>
+              </div>
+              {notice && (
+                <p className="simulation__scenario-notice" role="status" aria-live="polite">
+                  {notice}
+                </p>
+              )}
             </div>
 
             <div className="simulation__notice">
@@ -644,10 +872,91 @@ const Simulation = () => {
           </aside>
         </div>
 
+        <section className="simulation__scenarios" aria-labelledby="simulation-scenarios-title">
+          <div className="simulation__charts-head simulation__scenarios-head">
+            <div>
+              <span className="simulation__panel-kicker">04 · Scenario Library</span>
+              <h2 className="simulation__charts-title" id="simulation-scenarios-title">已儲存情境</h2>
+              <p className="simulation__charts-copy">
+                情境儲存在此瀏覽器；「載入重播」會套用當時的三項參數。「分享連結」可把目前情境帶到另一部裝置。
+              </p>
+            </div>
+            <span className="simulation__charts-badge">
+              此裝置 · {savedScenarios.length} / {MAX_SAVED_SCENARIOS}
+            </span>
+          </div>
+
+          {savedScenarios.length === 0 ? (
+            <div className="simulation__scenarios-empty">
+              <Bookmark size={16} aria-hidden="true" />
+              <p>尚未儲存情境。設定三個滑桿後，按左側「儲存情境」。</p>
+            </div>
+          ) : (
+            <ul className="simulation__scenario-grid">
+              {savedScenarios.map((scenario) => {
+                const scenarioMetrics = simulationData.calculate(
+                  scenario.temperature,
+                  scenario.pollution,
+                  scenario.plastic,
+                );
+                const scenarioStatus = getStatus(scenarioMetrics.ecosystemHealth);
+                return (
+                  <li
+                    key={scenario.id}
+                    className="simulation__scenario-card"
+                    data-scenario-id={scenario.id}
+                  >
+                    <div className="simulation__scenario-card-head">
+                      <div>
+                        <span className="simulation__scenario-card-date">
+                          {formatScenarioDate(scenario.createdAt)}
+                        </span>
+                        <h3>{scenario.name}</h3>
+                      </div>
+                      <span
+                        className={`simulation__status simulation__status--${scenarioStatus.tone}`}
+                      >
+                        {scenarioStatus.label} {scenarioMetrics.ecosystemHealth}%
+                      </span>
+                    </div>
+                    <p className="simulation__scenario-card-params">
+                      {formatScenarioSummary(scenario)}
+                    </p>
+                    <p className="simulation__scenario-card-metrics">
+                      珊瑚 {scenarioMetrics.coralHealth}% · 多樣性 {scenarioMetrics.biodiversity}% ·
+                      魚群 {scenarioMetrics.fishPopulation}%
+                    </p>
+                    <div className="simulation__scenario-card-actions">
+                      <button
+                        type="button"
+                        className="simulation__scenario-button simulation__scenario-button--primary"
+                        onClick={() => handleReplayScenario(scenario)}
+                        aria-label={`載入重播情境 ${scenario.name}`}
+                      >
+                        <Play size={14} aria-hidden="true" />
+                        載入重播
+                      </button>
+                      <button
+                        type="button"
+                        className="simulation__scenario-button"
+                        onClick={() => handleDeleteScenario(scenario.id)}
+                        aria-label={`刪除情境 ${scenario.name}`}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                        刪除
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
         <section className="simulation__charts-section" aria-labelledby="simulation-charts-title">
           <div className="simulation__charts-head">
             <div>
-              <span className="simulation__panel-kicker">04 · Data Visualization Charts</span>
+              <span className="simulation__panel-kicker">05 · Data Visualization Charts</span>
               <h2 className="simulation__charts-title" id="simulation-charts-title">模擬參數圖表</h2>
               <p className="simulation__charts-copy">
                 每張圖固定其餘兩個變數，只掃描一個參數。虛線標示目前設定的位置，曲線全部由模型計算。
