@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -9,6 +9,7 @@ import {
   BookOpen,
   Compass,
   Lightbulb,
+  Play,
   Smartphone,
   Users,
   Waves,
@@ -24,8 +25,8 @@ import { oceanData } from '../data/oceanData';
 import { oceanFacts } from '../data/oceanFacts';
 import { simulationData } from '../data/simulationData';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import heroOceanImage from '../assets/home/ocean-reef.jpg';
 import humpbackImage from '../assets/home/humpback-whale.jpg';
+import humpbackMobileImage from '../assets/home/humpback-whale-mobile.jpg';
 import './Home.css';
 
 const MarineCreatureViewer = lazy(() => import('../components/3d/MarineCreatureViewer'));
@@ -155,9 +156,20 @@ const aboutUses = [
   },
 ];
 
+// The home hero 3D whale is the most expensive asset on the landing page
+// (Three.js + WebGL + GLB). Phones and reduced-motion users get a static
+// poster first and can opt in to the interactive model; desktop autoloads it.
+const canAutoLoadHero3D = () => {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if (navigator.connection?.saveData) return false;
+  return !window.matchMedia('(max-width: 768px)').matches;
+};
+
 const Home = () => {
   useDocumentTitle('');
   const reduceMotion = useReducedMotion();
+  const [loadHero3D, setLoadHero3D] = useState(canAutoLoadHero3D);
 
   const fadeUp = (delay = 0) =>
     reduceMotion
@@ -173,16 +185,9 @@ const Home = () => {
       {/* 1. HERO */}
       <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero__bg" aria-hidden="true">
-          <img
-            className="home-hero__bg-image"
-            src={heroOceanImage}
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            onError={(event) => {
-              event.currentTarget.style.display = 'none';
-            }}
-          />
+          {/* Decorative CSS background: discoverable from the stylesheet (not
+              a JS import) and paint-only, so it does not become the LCP image. */}
+          <div className="home-hero__bg-image" />
           <div className="home-hero__shade" />
           <div className="home-hero__rays" />
           <div className="home-hero__particles">
@@ -240,10 +245,12 @@ const Home = () => {
 
           <motion.div className="home-hero__stage" {...fadeUp(0.12)}>
             <div className="home-hero__stage-hud">
-              <span className="home-hero__stage-label">Specimen 01 · 3D</span>
+              <span className="home-hero__stage-label">
+                Specimen 01 · {loadHero3D ? '3D' : 'Preview'}
+              </span>
               <span className="home-hero__stage-live">
                 <span aria-hidden="true" />
-                Live
+                {loadHero3D ? 'Live' : 'Lite'}
               </span>
             </div>
 
@@ -255,28 +262,51 @@ const Home = () => {
             </div>
 
             <div className="home-hero__stage-viewer">
-              <ErrorBoundary
-                fallback={({ reset }) => (
-                  <Fallback3D
-                    message="3D 座頭鯨暫時無法載入，請再試一次。"
-                    onRetry={reset}
-                  />
-                )}
-              >
-                <Suspense
-                  fallback={
-                    <div className="home-hero__stage-loading">
-                      <Loading3D message="正在載入座頭鯨 3D 模型…" />
-                    </div>
-                  }
+              {loadHero3D ? (
+                <ErrorBoundary
+                  fallback={({ reset }) => (
+                    <Fallback3D
+                      message="3D 座頭鯨暫時無法載入，請再試一次。"
+                      onRetry={reset}
+                    />
+                  )}
                 >
-                  <MarineCreatureViewer
-                    speciesId={heroSpecies.id}
-                    creatureType="whale"
-                    variant="hero"
+                  <Suspense
+                    fallback={
+                      <div className="home-hero__stage-loading">
+                        <Loading3D message="正在載入座頭鯨 3D 模型…" />
+                      </div>
+                    }
+                  >
+                    <MarineCreatureViewer
+                      speciesId={heroSpecies.id}
+                      creatureType="whale"
+                      variant="hero"
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              ) : (
+                <div className="home-hero__stage-poster">
+                  <img
+                    className="home-hero__stage-poster-image"
+                    src={humpbackMobileImage}
+                    alt="座頭鯨在深藍海水中游動的靜態預覽"
+                    fetchPriority="high"
+                    decoding="async"
                   />
-                </Suspense>
-              </ErrorBoundary>
+                  <button
+                    type="button"
+                    className="home-hero__stage-load"
+                    onClick={() => setLoadHero3D(true)}
+                  >
+                    <Play size={15} aria-hidden="true" />
+                    載入互動 3D 模型
+                  </button>
+                  <p className="home-hero__stage-poster-note">
+                    此裝置預設使用輕量預覽，避免下載 3D 引擎拖慢首頁。
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="home-hero__stage-meta">
@@ -284,7 +314,9 @@ const Home = () => {
                 <span>{heroSpecies.englishName}</span>
                 <strong>{heroSpecies.name} <em>{heroSpecies.depth}</em></strong>
               </div>
-              <span className="home-hero__stage-hint">拖曳旋轉 · 滾輪／雙指縮放</span>
+              <span className="home-hero__stage-hint">
+                {loadHero3D ? '拖曳旋轉 · 滾輪／雙指縮放' : '輕量預覽 · 可載入 3D'}
+              </span>
             </div>
           </motion.div>
         </div>

@@ -267,3 +267,16 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* On phones, glass blur is the most expensive paint operation and competes
+   with 3D and scrolling. Use the same translucent surfaces without
+   backdrop-filter; desktops keep the full glass effect. */
+@media (max-width: 768px) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
