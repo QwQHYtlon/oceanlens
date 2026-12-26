@@ -7,7 +7,9 @@ import ARPermission from './ARPermission';
 import ARInfoCard from './ARInfoCard';
 import ARControls from './ARControls';
 import { getARModelData, getARModelInfo } from '../../data/arModels';
+import { speciesData } from '../../data/speciesData';
 import { getSpeciesModelAccuracy } from '../../utils/modelAccuracy';
+import { parseSpeciesSize } from '../../utils/speciesSize';
 import './ARScene.css';
 
 const detectMobileOrTablet = () => {
@@ -32,6 +34,12 @@ const INITIAL_CONTROL_STATE = {
   autoRotate: true,
   scale: 1,
   rotation: 0,
+  trueSize: false,
+  trueSizeAvailable: false,
+  comparisonMeters: null,
+  sizeText: '',
+  sizeLabel: '體長',
+  trueSizeViewDistance: null,
 };
 
 const getChromeStatus = (phase, controllerStatus) => {
@@ -101,6 +109,8 @@ const ARScene = ({ speciesId, onClose }) => {
 
   const arModelInfo = getARModelInfo(speciesId);
   const arModel = getARModelData(speciesId);
+  const species = speciesData.find((item) => item.id === speciesId);
+  const sizeInfo = parseSpeciesSize(species?.size, species?.name);
   const isDebug = import.meta.env.VITE_AR_DEBUG === 'true';
 
   useEffect(() => {
@@ -214,12 +224,16 @@ const ARScene = ({ speciesId, onClose }) => {
 
   const handleRotate = () => interactionRef.current?.rotate?.();
   const handleScale = () => {
+    if (controlState.trueSize) return;
     const nextFactor = controlState.scale >= 1.5 ? 1 / controlState.scale : 1.16;
     interactionRef.current?.scale?.(nextFactor);
   };
   const handleResetControls = () => interactionRef.current?.reset?.();
   const handleToggleAutoRotate = () =>
     interactionRef.current?.setAutoRotate?.(!controlState.autoRotate);
+  const handleToggleTrueSize = () => {
+    interactionRef.current?.setTrueSize?.(!controlState.trueSize);
+  };
 
   if (!isMobile) {
     return (
@@ -296,6 +310,8 @@ const ARScene = ({ speciesId, onClose }) => {
       data-ar-scale={Math.round(controlState.scale * 100)}
       data-ar-auto-rotate={controlState.autoRotate ? 'true' : 'false'}
       data-ar-rotation={Number(controlState.rotation || 0).toFixed(3)}
+      data-ar-true-size={controlState.trueSize ? 'true' : 'false'}
+      data-ar-true-size-available={controlState.trueSizeAvailable ? 'true' : 'false'}
     >
       <div className="ar-scene__viewport">
         <PlaneARController
@@ -384,6 +400,9 @@ const ARScene = ({ speciesId, onClose }) => {
               depth={arModelInfo.depth}
               description={arModelInfo.description}
               modelAccuracy={getSpeciesModelAccuracy(speciesId)}
+              trueSize={controlState.trueSize}
+              sizeInfo={sizeInfo}
+              trueSizeViewDistance={controlState.trueSizeViewDistance}
             />
           )}
 
@@ -394,7 +413,16 @@ const ARScene = ({ speciesId, onClose }) => {
               onReset={handleResetControls}
               autoRotate={controlState.autoRotate}
               onToggleAutoRotate={handleToggleAutoRotate}
-              scaleLabel={`${Math.round(controlState.scale * 100)}%`}
+              scaleLabel={controlState.trueSize ? '1:1' : `${Math.round(controlState.scale * 100)}%`}
+              trueSize={controlState.trueSize}
+              trueSizeAvailable={controlState.trueSizeAvailable}
+              trueSizeUnavailableReason={
+                sizeInfo.usable
+                  ? '僅 8th Wall 世界追蹤模式支援 1:1 真實尺寸'
+                  : '此物種為群落尺度或缺少單一長度，無法換算真實比例'
+              }
+              scaleDisabled={controlState.trueSize}
+              onToggleTrueSize={handleToggleTrueSize}
             />
           )}
         </div>

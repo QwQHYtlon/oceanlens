@@ -1,4 +1,4 @@
-import { RefreshCw, RotateCcw, RotateCw, ZoomIn } from 'lucide-react';
+import { RefreshCw, RotateCcw, RotateCw, Ruler, ZoomIn } from 'lucide-react';
 import './ARControls.css';
 
 const ARControls = ({
@@ -9,6 +9,11 @@ const ARControls = ({
   autoRotate = true,
   scaleLabel = '100%',
   disabled = false,
+  trueSize = false,
+  trueSizeAvailable = false,
+  trueSizeUnavailableReason = '目前模式不支援 1:1 真實尺寸',
+  scaleDisabled = false,
+  onToggleTrueSize,
 }) => {
   return (
     <div className="ar-controls" role="group" aria-label="AR 模型控制">
@@ -32,8 +37,12 @@ const ARControls = ({
         type="button"
         className="ar-controls__button"
         onClick={onScale}
-        disabled={disabled}
-        aria-label={`Scale — 縮放模型，目前 ${scaleLabel}`}
+        disabled={disabled || scaleDisabled}
+        aria-label={
+          scaleDisabled
+            ? 'Scale — 目前為 1:1 真實尺寸；雙指縮放或關閉 Real Size 後可調整展示比例'
+            : `Scale — 縮放模型，目前 ${scaleLabel}`
+        }
       >
         <span className="ar-controls__icon" aria-hidden="true">
           <ZoomIn size={21} strokeWidth={1.8} />
@@ -41,6 +50,32 @@ const ARControls = ({
         <span className="ar-controls__copy">
           <span className="ar-controls__label">Scale</span>
           <span className="ar-controls__meta">{scaleLabel}</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        className={`ar-controls__button ${trueSize ? 'ar-controls__button--active' : ''}`}
+        onClick={onToggleTrueSize}
+        disabled={disabled || !trueSizeAvailable}
+        aria-pressed={trueSize}
+        aria-label={
+          trueSizeAvailable
+            ? `Real Size — ${trueSize ? '關閉 1:1 真實尺寸，回到展示比例' : '開啟 1:1 真實尺寸'}`
+            : `Real Size — ${trueSizeUnavailableReason}`
+        }
+        title={
+          trueSizeAvailable
+            ? '以實際體長上限等比例顯示；可再點擊回到展示比例'
+            : trueSizeUnavailableReason
+        }
+      >
+        <span className="ar-controls__icon" aria-hidden="true">
+          <Ruler size={21} strokeWidth={1.8} />
+        </span>
+        <span className="ar-controls__copy">
+          <span className="ar-controls__label">Real Size</span>
+          <span className="ar-controls__meta">{trueSize ? '1:1 開啟' : '1:1'}</span>
         </span>
       </button>
 

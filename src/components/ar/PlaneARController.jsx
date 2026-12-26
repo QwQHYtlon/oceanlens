@@ -4,6 +4,11 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { USDZExporter } from '../../lib/USDZExporter';
 import { loadEightWallEngine } from '../../lib/eightWall';
 import { getARModelData } from '../../data/arModels';
+import { speciesData } from '../../data/speciesData';
+import {
+  getTrueSizeViewDistance,
+  parseSpeciesSize,
+} from '../../utils/speciesSize';
 import './PlaneARController.css';
 
 const DEFAULT_PLANE_SCALE = 0.7;
@@ -849,6 +854,12 @@ const startEightWall = async ({
   const model = await loadCreature(arModel);
   if (isCancelled()) return null;
 
+  // True 1:1 mode uses the upper bound of the species length range. The GLB is
+  // normalized so its longest side is 2 * arModel.scale metres at anchor scale 1.
+  const species = speciesData.find((item) => item.id === (arModel?.speciesId || arModel?.id));
+  const sizeInfo = parseSpeciesSize(species?.size, species?.name);
+  const normalizedLongest = 2 * (arModel.scale ?? DEFAULT_PLANE_SCALE);
+
   if (!window.THREE) window.THREE = {};
   Object.assign(window.THREE, THREE);
   window.THREE.GLTFLoader = GLTFLoader;
@@ -1002,12 +1013,37 @@ const startEightWall = async ({
         autoRotate = true;
         interacting = false;
         const baseScale = 0.5;
+        const trueSizeAnchorScale = sizeInfo.usable
+          ? sizeInfo.comparisonMeters / normalizedLongest
+          : baseScale;
+        let trueSize = false;
+        let trueSizeViewDistance = null;
+        let savedDisplayPosition = null;
+
+        const exitTrueSize = () => {
+          if (!trueSize) return;
+          trueSize = false;
+          trueSizeViewDistance = null;
+          anchor.scale.setScalar(baseScale);
+          // Returning to display mode should not leave a tiny 0.7 m model
+          // quarantined at the far 1:1 viewing distance.
+          if (savedDisplayPosition) {
+            anchor.position.copy(savedDisplayPosition);
+            savedDisplayPosition = null;
+          }
+        };
 
         reportControls = () => {
           callbacksRef.current.onControlsChange?.({
             autoRotate,
             scale: anchor.scale.x / baseScale,
             rotation: anchor.rotation.y,
+            trueSize,
+            trueSizeAvailable: sizeInfo.usable,
+            comparisonMeters: sizeInfo.comparisonMeters,
+            sizeText: sizeInfo.text,
+            sizeLabel: sizeInfo.label,
+            trueSizeViewDistance,
           });
         };
         const controls = {
@@ -1016,9 +1052,55 @@ const startEightWall = async ({
             reportControls();
           },
           scale: (factor = 1.16) => {
+            if (trueSize) exitTrueSize();
             anchor.scale.setScalar(
               THREE.MathUtils.clamp(anchor.scale.x * factor, 0.25, 1.25),
             );
+            reportControls();
+          },
+          setTrueSize: (value) => {
+            if (!sizeInfo.usable) return;
+            const next = Boolean(value);
+            if (next === trueSize) return;
+
+            if (next) {
+              // Frame a 1:1 animal at a comfortable distance: a 4 m manatee no
+              // longer spawns around the camera, and very large species are
+              // intentionally moved far away. Toggling off restores the
+              // original display placement.
+              savedDisplayPosition = anchor.position.clone();
+              const viewDistance = getTrueSizeViewDistance(sizeInfo.comparisonMeters, {
+                aspect: camera.aspect,
+                fovDegrees: camera.fov,
+              });
+              const camPosition = new THREE.Vector3();
+              const forward = new THREE.Vector3();
+              camera.getWorldPosition(camPosition);
+              camera.getWorldDirection(forward);
+              forward.y = 0;
+              // When the phone points almost straight at the floor the look
+              // vector is vertical. In that case use the horizontal direction
+              // of the top of the screen so raising the phone finds the model.
+              if (forward.lengthSq() < 0.09) {
+                const up = new THREE.Vector3(0, 1, 0).applyQuaternion(
+                  camera.getWorldQuaternion(new THREE.Quaternion()),
+                );
+                up.y = 0;
+                if (up.lengthSq() > forward.lengthSq()) forward.copy(up);
+              }
+              if (forward.lengthSq() < 1e-6) forward.set(0, 0, -1);
+              forward.normalize();
+              anchor.position.set(
+                camPosition.x + forward.x * viewDistance,
+                savedDisplayPosition.y,
+                camPosition.z + forward.z * viewDistance,
+              );
+              anchor.scale.setScalar(trueSizeAnchorScale);
+              trueSize = true;
+              trueSizeViewDistance = viewDistance;
+            } else {
+              exitTrueSize();
+            }
             reportControls();
           },
           setAutoRotate: (value) => {
@@ -1026,6 +1108,7 @@ const startEightWall = async ({
             reportControls();
           },
           reset: () => {
+            exitTrueSize();
             anchor.rotation.y = 0;
             anchor.scale.setScalar(baseScale);
             autoRotate = true;
@@ -1093,6 +1176,13 @@ const startEightWall = async ({
           } else if (pointers.size === 2 && gesture?.type === 'pinch') {
             const [a, b] = [...pointers.values()];
             const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            if (trueSize) {
+              // Pinching is a display-scale gesture; leave 1:1, restore the
+              // display placement and resume the normal 0.25–1.25× range
+              // instead of pinching a 17× anchor scale.
+              exitTrueSize();
+              gesture.startScale = baseScale;
+            }
             const nextScale = THREE.MathUtils.clamp(
               gesture.startScale * (distance / gesture.distance),
               0.25,

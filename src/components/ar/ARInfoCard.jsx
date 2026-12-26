@@ -1,6 +1,16 @@
+import { formatViewingDistance } from '../../utils/speciesSize';
 import './ARInfoCard.css';
 
-const ARInfoCard = ({ name, englishName, depth, description, modelAccuracy }) => {
+const ARInfoCard = ({
+  name,
+  englishName,
+  depth,
+  description,
+  modelAccuracy,
+  trueSize = false,
+  sizeInfo = null,
+  trueSizeViewDistance = null,
+}) => {
   return (
     <aside className="ar-info-card" aria-label={`${name} 生物資訊`}>
       <div className="ar-info-card__head">
@@ -15,11 +25,18 @@ const ARInfoCard = ({ name, englishName, depth, description, modelAccuracy }) =>
         <p
           className={`ar-info-card__accuracy ar-info-card__accuracy--${modelAccuracy.tone}`}
           data-model-accuracy={modelAccuracy.key}
+          data-ar-true-size={trueSize ? 'true' : 'false'}
         >
           <span className="ar-info-card__accuracy-label">{modelAccuracy.label}</span>
           <span>
             {modelAccuracy.referenceText ? `${modelAccuracy.referenceText}，` : ''}
-            展示比例非真實尺寸
+            {trueSize && sizeInfo?.usable
+              ? `1:1 真實尺寸 · ${sizeInfo.label} ${sizeInfo.text}${
+                  trueSizeViewDistance
+                    ? ` · 觀察距離約 ${formatViewingDistance(trueSizeViewDistance)}`
+                    : ''
+                }`
+              : '展示比例非真實尺寸'}
           </span>
         </p>
       )}
