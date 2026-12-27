@@ -4,7 +4,7 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，102 個）
+### Node 資料與單元測試（`npm test`，105 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - 最近瀏覽排序、去重、重新瀏覽置頂與清除
@@ -12,6 +12,7 @@
 - 真實資料情境：NOAA CRW 84 日 × 2 海域快照、日期／缺日／有效格點、DHW／SST 範圍、BAA 分布與 UI 接線
 - OBIS 物種出現紀錄：兩海域統計／主要類群／紀錄方式／物種／資料集、presence-only 限制與 UI 接線
 - RLS 魚類基線：每 250 m² block 努力量校準、IQR／年度 effort、壓力情境界線與 UI 接線
+- 探索性校準：156 站點年度 × 年度最高 DHW 的站點固定效應模型、bootstrap CI、留一站點 R²、分區敏感度與 UI 接線
 - Supabase 同步合併與 RLS 相關規則
 - 模型精度分級、真實尺寸解析與對照佈局
 - 首頁行動版海報、圖片大小、字體與 backdrop-filter 預算
@@ -22,7 +23,7 @@
 - AI 供應商選擇：DeepSeek／智譜 GLM 端點、模型、金鑰環境變數、別名與未設定錯誤
 - AR 平面控制器與 WebXR／fallback 相關原始碼規則
 
-### Playwright 瀏覽器 E2E（`npm run test:e2e`，16 個）
+### Playwright 瀏覽器 E2E（`npm run test:e2e`，17 個）
 | 測試 | 覆蓋 |
 | --- | --- |
 | 首頁 → 物種搜尋 → 收藏 → 重新整理 → 我的收藏 | 搜尋、收藏持久化、物種卡片 |
@@ -40,6 +41,7 @@
 | 最近瀏覽與學習進度 | 詳情頁記錄順序、`?recent=1` 篩選與排序、N 種已探索、帳號頁進度條/連結/清除與空狀態 |
 | 內容校對回歸（Node） | 已知錯字／簡體字不再出現、學名格式與重複、2 個改寫物種、3D accuracy 149／203 |
 | 真實資料情境 | NOAA CRW、OBIS 與 RLS 數字、大堡礁↔貝里斯切換、來源連結、每週／每年表、手機無溢出 |
+| 探索性校準 | 不支持預測的 verdict、CI 跨 0、LOSO R²、3 張散布圖、分區敏感度、限制與手機無溢出 |
 
 E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
 
@@ -63,7 +65,8 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - 內容校對（2026-12-27）：356 筆逐筆審閱、355/356 學名、124 筆紀錄變更、50 個保育標籤與 13 個學名新增／更新；詳見 `docs/CONTENT_AUDIT.md`。**尚未由具名海洋生物學家複審**
 - 真實資料情境（NOAA CRW）：本次以 2026-12-27 擷取的 2026-12-25 快照做驗證；NOAA 後續可能更新資料，需重跑 `scripts/fetch-crw-snapshot.mjs` 並人工確認最新日期與欄位。無持續自動更新、無實體資料授權審查
 - OBIS 快照（2026-12-27 擷取）：presence-only、受資料集與取樣努力量影響；重跑 `scripts/fetch-obis-snapshot.mjs` 會得到可能不同的數字。不能當豐度／趨勢解讀，也不能與 NOAA CRW 的單日 DHW 作因果配對
-- RLS 快照（2026-12-27 擷取）：以 method 1、每 block 250 m² 做努力量校準；站點非隨機、年份 effort 不均；**尚未做壓力—反應校準**。重跑 `scripts/fetch-rls-snapshot.mjs` 會更新數字與最新調查日
+- RLS 快照（2026-12-27 擷取）：以 method 1、每 block 250 m² 做努力量校準；站點非隨機、年份 effort 不均。重跑 `scripts/fetch-rls-snapshot.mjs` 會更新數字與最新調查日
+- 探索性校準（2026-12-27 擷取）：配對 NCEI 年度最高 DHW 與 RLS siteYears；結果不支持預測（CI 跨 0、LOSO R²≤0）。2026 年因 NCEI 年度檔未發布排除；下次更新需重跑 `scripts/fetch-rls-snapshot.mjs` 與 `scripts/fetch-rls-calibration.mjs` 並檢查排除年份與結果是否改變
 - 串流中按「停止」的實機行為（以本地 mock SSE 已手動驗證：保留 partial、停止後 1.6 秒無新訊息、Send 恢復；正式部署可再抽測）
 - 內容校對：`ice-algae` 學名、類群層級保育標籤（如 Anthozoa 綱）、`red-coral` 掃描模型與物種不一致、約 96 條不確定項目；需海洋生物學／分類學者與台灣科普編輯簽署
 - 完整鍵盤焦點巡覽、螢幕閱讀器（VoiceOver／TalkBack）、200% 縮放與對比度人工審查
@@ -97,8 +100,8 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 102 unit tests + build
-npm run test:e2e     # build + 16 Playwright tests（含 axe、效能）
+npm run check        # lint + validate + 105 unit tests + build
+npm run test:e2e     # build + 17 Playwright tests（含 axe、效能）
 ```
 
 Linux CI 額外需要 `npx playwright install --with-deps chromium`（workflow 已處理）。

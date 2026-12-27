@@ -161,6 +161,45 @@ const summarizeRegion = (blocks) => {
     for (const family of block.families) families.add(family);
   }
 
+  // Site-year rows are also consumed by the optional exploratory DHW
+  // calibration step (scripts/fetch-rls-calibration.mjs).
+  const siteYearMap = new Map();
+  for (const block of values) {
+    const key = `${block.siteCode}|${block.year}`;
+    if (!siteYearMap.has(key)) {
+      siteYearMap.set(key, {
+        siteCode: block.siteCode,
+        siteName: block.siteName,
+        year: Number(block.year),
+        latitude: block.latitude,
+        longitude: block.longitude,
+        surveyIds: new Set(),
+        abundance: [],
+        richness: [],
+        biomassKg: [],
+      });
+    }
+    const row = siteYearMap.get(key);
+    row.surveyIds.add(block.surveyId);
+    row.abundance.push(block.abundance);
+    row.richness.push(block.species.size);
+    row.biomassKg.push(block.biomassG / 1000);
+  }
+  const siteYears = [...siteYearMap.values()]
+    .map((row) => ({
+      siteCode: row.siteCode,
+      siteName: row.siteName,
+      year: row.year,
+      latitude: row.latitude,
+      longitude: row.longitude,
+      surveys: row.surveyIds.size,
+      blocks: row.abundance.length,
+      meanAbundance: round2(mean(row.abundance)),
+      meanRichness: round2(mean(row.richness)),
+      meanBiomassKg: round2(mean(row.biomassKg)),
+    }))
+    .sort((a, b) => a.year - b.year || String(a.siteCode).localeCompare(String(b.siteCode)));
+
   return {
     effort: {
       surveys: new Set(values.map((block) => block.surveyId)).size,
@@ -185,6 +224,7 @@ const summarizeRegion = (blocks) => {
     topSpecies,
     topFamilies,
     yearly,
+    siteYears,
   };
 };
 
@@ -211,6 +251,8 @@ const aggregateRegion = (rows) => {
         year: row.survey_date ? row.survey_date.slice(0, 4) : null,
         siteCode: row.site_code || null,
         siteName: row.site_name || null,
+        latitude: row.latitude ?? null,
+        longitude: row.longitude ?? null,
         abundance: 0,
         biomassG: 0,
         species: new Set(),

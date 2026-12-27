@@ -242,6 +242,49 @@ test('real-data simulation shows NOAA CRW, OBIS and RLS snapshots, provenance an
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
 
+test('exploratory calibration shows weak associations, confidence intervals and negative validation', async ({ page }) => {
+  await page.goto('/simulation');
+  const section = page.locator('[data-calibration-section]');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toBeVisible();
+  await expect(section.locator('[data-calibration-verdict]')).toContainText('不支持可用的預測校準');
+  await expect(section.locator('[data-calibration-verdict]')).toContainText('與 0 相容');
+
+  const abundance = section.locator('[data-calibration-result="abundance"]');
+  const richness = section.locator('[data-calibration-result="richness"]');
+  const biomass = section.locator('[data-calibration-result="biomass"]');
+  await expect(abundance).toContainText('−1.0%');
+  await expect(abundance).toContainText('−2.7% 至 +0.7%');
+  await expect(abundance).toContainText('−0.003');
+  await expect(abundance).toContainText('CI 跨 0');
+  await expect(richness).toContainText('−0.3%');
+  await expect(richness).toContainText('−0.006');
+  await expect(biomass).toContainText('+0.8%');
+  await expect(biomass).toContainText('−0.011');
+
+  await expect(section.locator('[data-calibration-chart]')).toHaveCount(3);
+  await expect(section.locator('[data-calibration-chart="abundance"]')).toContainText('魚隻數：站點內相對差異');
+  await expect(section.locator('.calibration__caveat')).toContainText('時間不對齊');
+  await expect(section.locator('.calibration__caveat')).toContainText('尚未做「調查前 12 個月最高 DHW」');
+  await expect(section.locator('.calibration__provenance')).toContainText('NCEI');
+
+  await section.locator('.calibration__region-details summary').click();
+  await expect(section.locator('.calibration__region-table-wrap')).toBeVisible();
+  await expect(
+    section.locator('[data-calibration-region="abundance-belize-barrier-reef"]'),
+  ).toContainText('+0.004');
+  await expect(
+    section.locator('[data-calibration-region="abundance-gbr-cairns"]'),
+  ).toContainText('−0.079');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/simulation');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.locator('[data-calibration-chart]')).toHaveCount(3);
+  await expect(section.locator('[data-calibration-verdict]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+});
+
 test('AI page demo fallback and ocean guardrail work without a serverless API', async ({ page }) => {
   await page.goto('/ai');
   await expect(page.locator('.ai')).toHaveAttribute('data-ai-mode', 'demo');
