@@ -1,0 +1,260 @@
+.obis {
+  margin-top: 0.9rem;
+}
+
+.obis .realdata__metrics {
+  margin-bottom: 0.55rem;
+}
+
+.obis .realdata__metric strong {
+  font-size: clamp(1.12rem, 1.7vw, 1.5rem);
+}
+
+.obis__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.7rem;
+  color: var(--color-text-secondary);
+  font-size: 0.64rem;
+  line-height: 1.65;
+}
+
+.obis__note svg {
+  flex-shrink: 0;
+  margin-top: 0.16rem;
+  color: var(--color-highlight);
+}
+
+.obis__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.obis__card {
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(4, 17, 29, 0.34);
+}
+
+.obis__card h4 {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.obis__card-note {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.56rem;
+  line-height: 1.55;
+}
+
+.obis__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.obis__bars li {
+  display: grid;
+  grid-template-columns: minmax(78px, 104px) minmax(40px, 1fr) 42px;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.obis__bar-label {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 0.59rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.obis__bar-label em {
+  font-family: var(--font-body);
+  font-style: italic;
+}
+
+.obis__bar-track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(234, 247, 250, 0.08);
+}
+
+.obis__bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(25, 197, 216, 0.5), #7be7e0);
+}
+
+.obis__bars--basis .obis__bar-track i {
+  background: linear-gradient(90deg, rgba(233, 199, 131, 0.42), #e9c783);
+}
+
+.obis__bar-value {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.obis__species,
+.obis__datasets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.obis__species li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.61rem;
+  line-height: 1.45;
+}
+
+.obis__species em {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-style: italic;
+}
+
+.obis__species span {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  white-space: nowrap;
+}
+
+.obis__datasets li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--color-text-secondary);
+  font-size: 0.59rem;
+  line-height: 1.5;
+}
+
+.obis__datasets a {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(123, 231, 224, 0.28);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.obis__datasets a:hover {
+  color: var(--color-highlight);
+}
+
+.obis__datasets a svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-highlight);
+}
+
+.obis__datasets a:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.obis__datasets span {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  line-height: 1.45;
+}
+
+.obis__caveat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(233, 199, 131, 0.17);
+  border-radius: 0.8rem;
+  background: rgba(233, 199, 131, 0.045);
+}
+
+.obis__caveat > svg {
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+  color: #e9c783;
+}
+
+.obis__caveat strong {
+  display: block;
+  margin-bottom: 0.18rem;
+  color: var(--color-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.obis__caveat p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.61rem;
+  line-height: 1.65;
+}
+
+.obis__caveat p + p {
+  margin-top: 0.32rem;
+}
+
+.obis__caveat p strong {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+}
+
+@media (max-width: 900px) {
+  .obis__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .obis__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .obis .realdata__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obis__bar-track {
+    min-width: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .obis .realdata__metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

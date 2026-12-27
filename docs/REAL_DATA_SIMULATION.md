@@ -1,6 +1,6 @@
-# 真實資料情境原型：NOAA Coral Reef Watch 5 km 熱壓力快照
+# 真實資料情境原型：NOAA CRW 熱壓力 + OBIS 物種出現紀錄
 
-> 這是 `/simulation` 新增的「第一級資料驅動情境」：**只用一個公開、可重現的區域衛星資料集**，把來源、時間、空間範圍、覆蓋率與限制攤開來。它不是完整生態模擬，也不是預報，更沒有接入「一切真實資料」。
+> 這是 `/simulation` 的「第一級資料驅動情境」：使用**兩個公開、可重現的區域資料來源**——NOAA Coral Reef Watch 5 km 熱壓力快照，以及 OBIS 物種出現紀錄——把來源、時間、空間範圍、覆蓋率與限制攤開來。它不是完整生態模擬，也不是預報，更沒有接入「一切真實資料」；兩個來源只是並列呈現，沒有被合併成單一模型。
 
 ## 1. 使用資料
 
@@ -17,7 +17,7 @@
 | 擷取日期 | 2026-12-27 |
 | 嵌入變數 | `CRW_DHW`、`CRW_SSTANOMALY`、`CRW_BAA` |
 
-本原型只把**聚合統計**嵌入前端（`src/data/simulationRealData.js`），不重散佈原始網格。資料引用、使用條款與更新方式請依 NOAA CRW／PacIOOS 原始公告；本文件不是法律意見。
+本原型只把**聚合統計**嵌入前端（`src/data/simulationRealData.js`、`src/data/simulationObisData.js`），不重散佈原始網格或逐筆紀錄。資料引用、使用條款與更新方式請依 NOAA CRW／PacIOOS 與 OBIS 原始公告；本文件不是法律意見。
 
 ### 變數
 
@@ -89,7 +89,8 @@ node scripts/fetch-crw-snapshot.mjs --cache-dir /tmp
   `https://coastwatch.pfeg.noaa.gov/erddap/griddap/NOAA_DHW.csv?CRW_DHW%5B15149:1:15232%5D%5B(-17.2):1:(-15.5)%5D%5B(145.5):1:(147.0)%5D`
 - 快照日期、時間索引是**刻意固定**的，讓 NOAA 後續新增日期後仍能重建同一天的快照。若要更新成最新資料，需改時間索引／日期並重跑；屆時也應重新檢查缺日、座標框與文字快照日期。
 - 篩選與聚合邏輯在腳本中：`parseCsv` → `aggregateRegion`；`tests/real-data-simulation.test.js` 以 2026-12-25 的已知數字、日期、BAA 分布與 model 統計做回歸。
-- 前端在 `src/components/RealDataScenario/RealDataScenario.jsx`；完整 before/after 資料與來源欄位在 `src/data/simulationRealData.js`。
+- 前端在 `src/components/RealDataScenario/RealDataScenario.jsx`（CRW）與 `ObservedBiodiversity.jsx`（OBIS）；聚合資料與來源欄位在 `src/data/simulationRealData.js` 與 `src/data/simulationObisData.js`。
+- OBIS 另外有 `scripts/fetch-obis-snapshot.mjs`（方法與數字見下一節）。
 
 ## 5. 這個原型能／不能回答什麼
 
@@ -108,12 +109,49 @@ node scripts/fetch-crw-snapshot.mjs --cache-dir /tmp
 - 直接把 NOAA 數字塞進 01–05 的三滑桿公式模型；兩者資料與假設不同，畫面與文案分開呈現。
 - 提供確定的統計誤差區間：NOAA ERDDAP 的 5 km 網格沒有附帶 confidence interval；我們顯示的是**平均 vs 空間最高值、有效格點比例、缺日與解析度**等可查的差異，不是信賴區間。
 
-## 6. 限制與下一步
+## 6. 第二個資料集：OBIS 物種出現紀錄
+
+同一組海域框另外查詢 **Ocean Biodiversity Information System (OBIS)** 的出現紀錄：
+
+| 項目 | 內容 |
+| --- | --- |
+| 資料庫 | Ocean Biodiversity Information System（OBIS），IOC-UNESCO |
+| API | OBIS API v3：<https://api.obis.org/v3/>；文件 <https://api.obis.org/v3/obis_v3.yml> |
+| 入口 | <https://obis.org/> |
+| 擷取日期 | 2026-12-27 |
+| 地理範圍 | 與 NOAA CRW 完全相同的兩個矩形海域框 |
+| 指標 | `/statistics`、`/facet?facets=species,dataset_id`、`/facet?facets=phylum,basisOfRecord`、前 4 個資料集標題（`/dataset/{id}`） |
+
+### 2026-12-27 OBIS 快照
+
+| 指標 | 大堡礁 · 凱恩斯外海 | 貝里斯堡礁 |
+| --- | ---: | ---: |
+| 出現紀錄 | 1,016,291 | 66,788 |
+| 有紀錄物種 | 7,079 | 2,533 |
+| 分類群 | 10,208 | 3,119 |
+| 資料集 | 161 | 77 |
+| 鑑定到種的紀錄 | 245,396（24.15%） | 36,170（54.16%） |
+| 年份範圍 | 1871–2026 | 1935–2026 |
+| 主要類群（前 3） | Proteobacteria 31.42%、Chordata 15.67%、Myzozoa 13.70% | Chordata 45.79%、Cnidaria 9.70%、Mollusca 6.22% |
+| 主要紀錄方式（前 3） | 材料樣本 77.41%、人類觀察 18.49%、保存標本 4.01% | 機器觀察 47.02%、人類觀察 38.37%、保存標本 13.41% |
+| 前 5 出現物種 | *Larus novaehollandiae*（7,286）、*Limosa lapponica*（5,290）、*Numenius phaeopus*（4,715）、*Numenius madagascariensis*（3,990）、*Calidris tenuirostris*（3,706） | *Acanthurus coeruleus*（647）、*Sparisoma viride*（625）、*Fregata magnificens*（588）、*Pelecanus occidentalis*（587）、*Porites astreoides*（572） |
+| 最大資料集 | Australian Microbiome 16S (Bacteria)（484,472，47.7%）；Australian Microbiome 18S (Eukaryote)（292,087，28.7%） | UNESCO eDNA expedition in Belize Barrier Reef Reserve System (Belize): April 2023（31,378，47.0%）；iNaturalist Research-grade Observations Marine Subset（14,118，21.1%） |
+
+### 怎麼讀 OBIS
+
+- OBIS 是 **presence-only** 資料庫：只記錄「出現」，沒有標準化的「未發現」與取樣努力量，也**不是豐度或生物量**。同一筆觀察可能被多個資料集重複收錄。
+- 大堡礁的紀錄數主要由 Australian Microbiome 的 16S／18S eDNA／微生物資料集主導（合計約 76%）；貝里斯堡礁則有近半數來自 UNESCO eDNA 考察。**紀錄數反映的是取樣與資料登錄努力，不是生物多樣性高低**。
+- 大堡礁前 5 名是岸鳥（*Larus*、*Limosa*、*Numenius* 等），貝里斯前 5 名則以礁魚、海鳥與星珊瑚為主；務必先看「主要資料集」再看排序。
+- 年份範圍是歷史累積（大堡礁 1871–2026；貝里斯 1935–2026），不是同一時期的標準化調查；不能直接推論族群趨勢或與單日 DHW 的因果。
+- 重跑 `node scripts/fetch-obis-snapshot.mjs` 可更新；OBIS 持續更新，數字會隨資料集發布改變。本快照的 `accessDate` 固定在 2026-12-27。
+- 資料僅供區背景參考；若要做「生態模型」，下一步仍需物種豐度、努力量、當地監測與模式校準。
+
+## 7. 限制與下一步
 
 1. **解析度與代表性**：5 km 是一個像素的區域平均；凱恩斯外海與貝里斯堡礁兩個矩形框不是完整礁區，也不等於保護區邊界。
 2. **時間缺口**：NOAA 時序在 84 日中有 5 日缺值；我們不補值。較長期的趨勢需要更完整時間序列與缺值處理策略。
 3. **未加權平均**：目前是矩形內有效格點簡單平均，未依珊瑚礁分佈、水深或面積加權。
-4. **沒有資料同化或校準**：沒有用當地水溫浮標、珊瑚調查或白化紀錄校正，也沒有與其他資料集（OBIS／GBIF 物種分布、漁業、污染、酸化）合併。
-5. **不應稱為「模擬真實一切」**：若要做到「區域生態預測」，需要定義問題與範圍、資料前處理與版本控制、模式校準、驗證與不確定性量化；下一階段可先加入**區域觀測站點時間序列＋當地珊瑚調查**，再把「資料快照」與「假設情境」明確分層。
+4. **沒有資料同化或校準**：目前只是把 NOAA CRW 與 OBIS 兩個來源**並列**，沒有聯合模型、校準或因果分析；沒有接入當地水溫浮標、珊瑚調查、GBIF、漁業、污染與酸化資料。
+5. **不應稱為「模擬真實一切」**：若要做到「區域生態預測」，需要定義問題與範圍、資料前處理與版本控制、模式校準、驗證與不確定性量化。下一階段可先加入**當地珊瑚調查／水溫浮標**與可解釋的壓力情境，再把「資料快照」、「假設情境」與「預測」明確分層。
 
 > 本原型是一個透明度的開始：把資料來源、時間、空間範圍、缺值、聚合方式與不可回答的問題先說清楚，再由專家決定哪些推論可以更進一步。

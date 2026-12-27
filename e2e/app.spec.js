@@ -162,14 +162,14 @@ test('simulation scenarios save, share, replay and export JSON', async ({ page }
   await expect(page.locator('.simulation__scenario-notice')).toContainText('已刪除情境');
 });
 
-test('real-data simulation shows NOAA CRW provenance, values and region switch', async ({ page }) => {
+test('real-data simulation shows NOAA CRW and OBIS snapshots, provenance and region switch', async ({ page }) => {
   await page.goto('/simulation');
   const section = page.locator('[data-realdata-section="noaa-crw"]');
   await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
   await expect(section).toContainText('NOAA Coral Reef Watch');
   await expect(section).toContainText('2026-12-25');
-  await expect(section.locator('.realdata__panel')).toHaveAttribute('data-realdata-active', 'gbr-cairns');
+  await expect(section.locator('.realdata__panel[data-realdata-active]')).toHaveAttribute('data-realdata-active', 'gbr-cairns');
   await expect(section.locator('[data-realdata-metric="meanDhw"]')).toContainText('0.17');
   await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('白化警告');
   await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('Bleaching Warning');
@@ -177,16 +177,33 @@ test('real-data simulation shows NOAA CRW provenance, values and region switch',
     section.getByRole('link', { name: /NOAA CRW 5 km 產品說明/ }),
   ).toHaveAttribute('href', /coralreefwatch\.noaa\.gov/);
 
+  const obis = section.locator('[data-obis-section]');
+  await expect(obis).toHaveAttribute('data-obis-region', 'gbr-cairns');
+  await expect(obis.locator('[data-obis-metric="records"]')).toContainText('1,016,291');
+  await expect(obis.locator('[data-obis-metric="species"]')).toContainText('7,079');
+  await expect(obis).toContainText('Larus novaehollandiae');
+  await expect(obis).toContainText('Australian Microbiome 16S');
+  await expect(obis.getByRole('link', { name: /OBIS 入口網站/ })).toHaveAttribute(
+    'href',
+    'https://obis.org/',
+  );
+
   await section.locator('[data-realdata-region="belize-barrier-reef"]').click();
-  await expect(section.locator('.realdata__panel')).toHaveAttribute(
+  await expect(section.locator('.realdata__panel[data-realdata-active]')).toHaveAttribute(
     'data-realdata-active',
     'belize-barrier-reef',
   );
   await expect(section.locator('[data-realdata-metric="meanDhw"]')).toContainText('1.68');
   await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('無壓力');
   await expect(section.locator('.realdata__history-notes')).toContainText('8.09');
-  await expect(section.locator('.realdata__provenance')).toContainText('未依珊瑚礁面積加權');
+  await expect(section.locator('.realdata__provenance--crw')).toContainText('未依珊瑚礁面積加權');
   await expect(section.locator('.realdata__limits')).toContainText('不是整全生態模型');
+  await expect(obis).toHaveAttribute('data-obis-region', 'belize-barrier-reef');
+  await expect(obis.locator('[data-obis-metric="records"]')).toContainText('66,788');
+  await expect(obis.locator('[data-obis-metric="species"]')).toContainText('2,533');
+  await expect(obis).toContainText('Acanthurus coeruleus');
+  await expect(obis).toContainText('UNESCO eDNA expedition');
+  await expect(obis).toContainText('presence-only');
 
   await section.locator('details summary').click();
   await expect(section.locator('.realdata__table table')).toBeVisible();
@@ -194,7 +211,8 @@ test('real-data simulation shows NOAA CRW provenance, values and region switch',
 
   await page.setViewportSize({ width: 390, height: 844 });
   await section.scrollIntoViewIfNeeded();
-  await expect(section.locator('.realdata__metrics')).toBeVisible();
+  await expect(section.locator('.realdata__metrics').first()).toBeVisible();
+  await expect(section.locator('[data-obis-section] .obis__grid')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
 

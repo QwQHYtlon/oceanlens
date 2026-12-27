@@ -25,6 +25,7 @@ import {
   CRW_SNAPSHOT,
   getCrwRegion,
 } from '../../data/simulationRealData';
+import ObservedBiodiversity from './ObservedBiodiversity';
 import './RealDataScenario.css';
 
 const BAA_BY_CODE = Object.fromEntries(CRW_BAA_LEVELS.map((level) => [level.code, level]));
@@ -183,17 +184,18 @@ const RealDataScenario = () => {
     >
       <div className="simulation__charts-head">
         <div>
-          <span className="simulation__panel-kicker">06 · Observed heat-stress snapshot</span>
+          <span className="simulation__panel-kicker">06 · Observed data snapshots</span>
           <h2 className="simulation__charts-title" id="realdata-title">
-            真實資料情境：珊瑚熱壓力觀測
+            真實資料情境：熱壓力與物種紀錄
           </h2>
           <p className="simulation__charts-copy">
-            這裡的數字來自 NOAA Coral Reef Watch 5 km 衛星產品，與上方 01–05 的三滑桿公式模型分開。
-            它顯示的是<strong>區域熱壓力快照</strong>，不是整全生態模擬，也不是預報。
+            這裡分成兩個公開資料來源：<strong>NOAA Coral Reef Watch 5 km</strong> 的 2026-12-25 熱壓力快照，
+            以及 <strong>OBIS</strong> 的長期物種出現紀錄。兩者都與上方 01–05 的滑桿公式模型分開；
+            它們的時間尺度與取樣方法不同，不能直接當成因果或預報。
           </p>
         </div>
         <span className="simulation__charts-badge">
-          NOAA CRW v3.1 · 5 km · 2026-12-25
+          NOAA CRW v3.1 · OBIS v3 · 擷取 2026-12-27
         </span>
       </div>
 
@@ -379,7 +381,7 @@ const RealDataScenario = () => {
             </div>
           </details>
 
-          <div className="realdata__provenance">
+          <div className="realdata__provenance realdata__provenance--crw">
             <div className="realdata__provenance-head">
               <span>
                 <Database size={15} aria-hidden="true" /> 資料來源與可重現性
@@ -422,6 +424,8 @@ const RealDataScenario = () => {
             最高白化警戒 {highestBaa.labelZh}。
           </p>
         </div>
+
+        <ObservedBiodiversity region={region} />
       </div>
     </section>
   );
