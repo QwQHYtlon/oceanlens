@@ -16,7 +16,7 @@
 - **內容校對（2026-12-27）** - 逐筆校對 356 筆物種資料、355 個學名與科普文案：2 組重複 species-rank 記錄改為黑頂藍紋鱸與北太平洋露脊鯨、13 個學名新增或更新、50 個保育標籤與多項事實／分布／體型修正；詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera、**真實尺寸對照**），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；檢視器會標示掃描標本／專屬模型／代表模型，頁面下方提供相關物種
 - **海洋生態模擬實驗室** - `/simulation` 以三項環境控制（水溫、污染、塑膠）與簡化公式呈現 01–05 的模型回應、Live Metrics、Before／After 比較與四張 Recharts 參數曲線；可儲存情境（本機，最多 10 個）、載入重播、以 URL 分享及匯出 JSON 報告；01–05 皆明確標示為模型推演，不是真實監測
-- **真實資料情境（NOAA CRW + OBIS）** - `/simulation` 的 06 區塊並列兩個公開資料來源：NOAA Coral Reef Watch 5 km v3.1 的 **2026-12-25** 熱壓力快照（DHW、海溫距平、Bleaching Alert Area、84 日趨勢、有效格點／缺日），以及 OBIS 的長期物種出現紀錄（兩個海域的紀錄數、7,079／2,533 個有紀錄物種、主要類群／紀錄方式／資料集／物種排序）。兩者共享海域選擇但時間尺度與方法不同，不是預報或整全模型，也與 01–05 滑桿模型分開。方法與重現見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)
+- **真實資料情境（NOAA CRW + OBIS + RLS）** - `/simulation` 的 06 區塊並列三個公開資料來源：NOAA Coral Reef Watch 5 km v3.1 的 **2026-12-25** 熱壓力快照（DHW、海溫距平、Bleaching Alert Area、84 日趨勢、有效格點／缺日）；OBIS 的長期物種出現紀錄（兩個海域的紀錄數、7,079／2,533 個有紀錄物種、主要類群／紀錄方式／資料集／物種排序）；以及 Reef Life Survey 的標準化魚類樣帶（每 250 m² block 的魚隻數、物種數、生物量與努力量，中位數＋IQR）。三者共享海域選擇但時間尺度與方法不同，不是預報或整全模型，也與 01–05 滑桿模型分開。方法與重現見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)
 - **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上，回覆以 **SSE 逐字串流**顯示，串流中可「停止」並保留已收到的部分內容；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
@@ -179,7 +179,7 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（100 個）
+npm test          # Node 內建 test runner（102 個）
 npm run check     # lint + validate + unit tests + build
 npm run test:e2e  # build + Playwright E2E（16 個，含 axe 無障礙與效能回歸）
 ```
@@ -191,7 +191,7 @@ npm run test:e2e  # build + Playwright E2E（16 個，含 axe 無障礙與效能
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、100 個 Node 測試、build）
+3. `npm run check`（lint、資料驗證、102 個 Node 測試、build）
 4. `npx playwright test`（16 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
@@ -720,7 +720,7 @@ npm run dev
 - **AI 頁本機 404 修正**：Vite dev/preview 新增 `/api/chat` demo stub；Best Practices 96→100；正式環境仍用 Vercel API。
 - 目前所有受測頁面 accessibility 100；各頁 Performance 約 58–78（首頁 TBT 仍未解）。實機效能仍待量測。
 - **模擬實驗室**：01–05 是前端簡化公式推演，不是真實監測或預測；06 是 NOAA Coral Reef Watch 2026-12-25 的 5 km 衛星熱壓力**歷史快照**（不是即時、不是預報，資料可能隨後續評估更新）。情境儲存於本機（最多 10 個，換裝置／清除瀏覽器資料後消失），分享依賴 URL 參數，匯出格式為 JSON。
-- **真實資料情境的限制**：只有兩個矩形海域；NOAA CRW 是 84 個資料日（期間缺 5 日）的熱壓力快照，OBIS 是 presence-only、受取樣努力量影響的長期累積紀錄（不是豐度、不能被當成趨勢或與單日 DHW 作因果配對）。沒有污染、漁業、酸化、物種族群模型或誤差區間；區域平均未依礁區加權。它不接入「一切真實資料」，也不能回答完整生態預測。
+- **真實資料情境的限制**：只有兩個矩形海域；NOAA CRW 是 84 個資料日（期間缺 5 日）的熱壓力快照；OBIS 是 presence-only、受取樣努力量影響的長期累積紀錄；RLS 是 368／246 blocks、年份不均且非隨機站點的魚類樣帶，已做每 250 m² block 的努力量校準，但**尚未做壓力—反應校準**，不能預測魚類變化。沒有污染、漁業、酸化、物種族群模型或抽樣信賴區間；區域平均未依礁區加權。它不接入「一切真實資料」，也不能回答完整生態預測。
 
 ## 尚未完成 / 建議下一步
 
@@ -728,7 +728,7 @@ npm run dev
 2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 203 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 3. **AR 多機型 QA**：Playwright 已覆蓋手機 AR 權限閘門、AR Hub 與桌面 QR fallback；Android／iPhone 實機、WebXR／AR Quick Look 備援、低階手機效能與不同光線仍待實測（清單：[`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)）。Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
 4. **測試與 CI**：已加入 16 個 Playwright E2E（含 axe、NOAA 真實資料情境與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
-5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；另加入 NOAA Coral Reef Watch 5 km 熱壓力快照與 OBIS 物種出現紀錄（兩個海域；來源／缺日／覆蓋率／物種紀錄限制見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)）。OBIS 是 presence-only 長期紀錄，尚未接入當地珊瑚調查／豐度、GBIF、漁業／污染／酸化資料，也沒有聯合模型、校準、預報或跨裝置同步；01–05 仍是前端簡化公式。
+5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；另加入 NOAA Coral Reef Watch 5 km 熱壓力快照、OBIS 物種出現紀錄與 RLS 魚類樣帶基線（兩個海域；努力量校準與限制見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)）。已完成 RLS 每 250 m² block 的努力量校準；尚未配對同站點長期 RLS 與歷史 DHW 做壓力—反應校準、接入當地珊瑚調查／豐度、GBIF、漁業／污染／酸化資料，也沒有聯合模型、預報或跨裝置同步；01–05 仍是前端簡化公式。
 6. **內容校對**：已於 2026-12-27 做一輪 AI 輔助編輯校對（124 筆紀錄、50 個保育標籤、13 個學名新增／更新；2 組重複記錄改為新物種），詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)。仍建議海洋生物學家、分類學者與台灣科普編輯複審：`ice-algae` 學名、類群層級保育標籤、`red-coral` 掃描模型、約 96 條 uncertain 備註。
 7. **AI 進階功能**：DeepSeek 已線上接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 GLM 已實作可切換供應商並通過 mock 測試，待有金鑰時線上實測。
 

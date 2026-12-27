@@ -1,6 +1,6 @@
-# 真實資料情境原型：NOAA CRW 熱壓力 + OBIS 物種出現紀錄
+# 真實資料情境原型：NOAA CRW 熱壓力、OBIS 物種紀錄與 RLS 魚類基線
 
-> 這是 `/simulation` 的「第一級資料驅動情境」：使用**兩個公開、可重現的區域資料來源**——NOAA Coral Reef Watch 5 km 熱壓力快照，以及 OBIS 物種出現紀錄——把來源、時間、空間範圍、覆蓋率與限制攤開來。它不是完整生態模擬，也不是預報，更沒有接入「一切真實資料」；兩個來源只是並列呈現，沒有被合併成單一模型。
+> 這是 `/simulation` 的「第一級資料驅動情境」：使用**三個公開、可重現的區域資料來源**——NOAA Coral Reef Watch 5 km 熱壓力快照、OBIS 物種出現紀錄，以及 Reef Life Survey（RLS）標準化魚類樣帶——把來源、時間、空間範圍、努力量、不確定性與限制攤開來。它不是完整生態模擬，也不是預報，更沒有接入「一切真實資料」；三個來源只是並列呈現，沒有被合併成單一預測模型。
 
 ## 1. 使用資料
 
@@ -17,7 +17,7 @@
 | 擷取日期 | 2026-12-27 |
 | 嵌入變數 | `CRW_DHW`、`CRW_SSTANOMALY`、`CRW_BAA` |
 
-本原型只把**聚合統計**嵌入前端（`src/data/simulationRealData.js`、`src/data/simulationObisData.js`），不重散佈原始網格或逐筆紀錄。資料引用、使用條款與更新方式請依 NOAA CRW／PacIOOS 與 OBIS 原始公告；本文件不是法律意見。
+本原型只把**聚合統計**嵌入前端（`src/data/simulationRealData.js`、`src/data/simulationObisData.js`、`src/data/simulationRlsData.js`），不重散佈原始網格或逐筆紀錄。資料引用、使用條款與更新方式請依 NOAA CRW／PacIOOS 與 OBIS 原始公告；本文件不是法律意見。
 
 ### 變數
 
@@ -146,12 +146,69 @@ node scripts/fetch-crw-snapshot.mjs --cache-dir /tmp
 - 重跑 `node scripts/fetch-obis-snapshot.mjs` 可更新；OBIS 持續更新，數字會隨資料集發布改變。本快照的 `accessDate` 固定在 2026-12-27。
 - 資料僅供區背景參考；若要做「生態模型」，下一步仍需物種豐度、努力量、當地監測與模式校準。
 
-## 7. 限制與下一步
+## 7. 第三個資料集：RLS 魚類基線（努力量校準）
+
+前兩個資料集是「海水熱壓力」與「長期物種出現紀錄」；這一層加入**當地魚類豐度與努力量**，並且先做**努力量校準**，而不是直接比較原始紀錄總數。
+
+| 項目 | 內容 |
+| --- | --- |
+| 資料集 | IMOS National Reef Monitoring Network — Reef Life Survey (RLS) global reef fish abundance and biomass（AODN cloud-optimised `diver_reef_fish_abundance_biomass_qc`） |
+| 提供者 | IMOS / Australian Ocean Data Network（AODN）；Reef Life Survey（RLS） |
+| 入口 | <https://portal.aodn.org.au/search?uuid=b273fafa-03d6-4fc2-9acf-39d8c06581e5> |
+| 雲端資料 | `https://aodn-cloud-optimised.s3.ap-southeast-2.amazonaws.com/?prefix=diver_reef_fish_abundance_biomass_qc.parquet/` |
+| 方法手冊 | <https://reeflifesurvey.com/wp-content/uploads/2023/03/NEW-Methods-Manual_010223.pdf> |
+| 擷取日期 | 2026-12-27（讀取 445 個 Parquet 分區，合計 1,923,846 列） |
+| 篩選 | `method = 1`（魚類樣帶）、`program = RLS`、與 NOAA／OBIS 相同的兩個海域框 |
+| 努力量單位 | 每場 survey 2 個 blocks；每 block = 50 m × 5 m = **250 m²**；每場約 500 m² |
+
+### 2026-12-27 RLS 快照
+
+| 指標 | 大堡礁 · 凱恩斯外海 | 貝里斯堡礁 |
+| --- | ---: | ---: |
+| 調查場次（surveys） | 184 | 123 |
+| 樣帶 blocks（每場 2 個） | 368 | 246 |
+| 調查面積 | 92,000 m² | 61,500 m² |
+| 站點（sites） | 44 | 28 |
+| 有記錄物種／科 | 593／54 | 179／49 |
+| 調查年份 | 2010、2015–2017、2020–2023、2025–2026 | 2015–2019、2022、2024 |
+| 首次／最新調查日 | 2010-07-01／2026-08-07 | 2015-09-17／2024-12-11 |
+| 每 block 魚隻數中位數（IQR） | **631.5**（372.5–1,335）；平均 1,145.2 | **379.5**（244–608.5）；平均 554.9 |
+| 每 block 物種數中位數（IQR） | **45**（36–55）；平均 44.6 | **25**（20–28）；平均 23.0 |
+| 每 block 生物量中位數（IQR） | **17.9 kg**（10.1–38.1）；平均 31.3 | **6.0 kg**（2.8–10.8）；平均 9.5 |
+| 數量最多物種 | *Neopomacentrus azysron*（69,059 尾；156/368 blocks） | *Stegastes partitus*（23,367 尾；190/246 blocks） |
+| 數量最多科 | Pomacentridae（331,227 尾；78.59%） | Pomacentridae（43,868 尾；32.13%） |
+| 海域框內魚類資料列 | 26,746 列（species × size class × block） | 11,083 列 |
+
+- **每 block 才是主要比較單位**：所有個體數、物種數、生物量都以 250 m² block 為共同基準；不要拿整區總數（421,446／136,512 尾）直接比較，因為調查 effort 不同（368 vs 246 blocks）。
+- **物種數**是每 block 觀察到的 species 數；**生物量**由體長級別推估（原始 `biomass` 單位 g，換算為 kg），不是直接秤重。原始 1 列 = species × size class × block，所以 block 的個體數是 `total` 加總。
+- 數量由群游性小型魚主導：大堡礁 Pomacentridae 佔 78.6%，貝里斯前三科為 Pomacentridae 32.1%、Labridae 23.8%、Scaridae 15.7%。數量和生物量不是同一件事。
+- 年份 effort 極不均：例如大堡礁 2022 年只有 1 場／2 blocks、2026 年 4 場／8 blocks；貝里斯 2022 年有 44 場／88 blocks。各年站點也不同。**不能把年度中位數當作趨勢**；完整年度表在 `/simulation` 的「查看每年調查 effort 與每 block 中位數」。
+
+### 努力量校準與「壓力情境對照」
+
+- **已做的是努力量校準**：把調查限制在 method 1、以 250 m² block 標準化，使用中位數＋IQR 描述 block 間差異。這是比原始 OBIS 記錄數更可比較的當地魚類基線，但不是區域魚類族群估計。
+- **壓力情境對照**（不是預測）：把 2026-12-25 的 NOAA 熱壓力級別（大堡礁 Bleaching Warning；貝里斯 No Stress）與 RLS 當地魚類基線並列，並顯示 BAA 級別階梯。這回答了「這個海域目前在哪個熱壓力級別、RLS 在取樣站點看到什麼」。
+- **尚未做的是壓力—反應校準**：RLS 是多年度、不同站點；NOAA 是單日快照，兩者沒有同期同站配對。不能用這份資料回答「BAA 升一級，魚類會少多少」，也不把 BAA × 魚隻數相乘。下一步需要同站點重複調查＋歷史 DHW／BAA 序列，才談得上校準。
+- **不確定性**：顯示的是 block 間中位數／IQR／範圍（空間與站點差異），不是設計導向的抽樣信賴區間；RLS 站點不是隨機抽取，也沒有依礁區面積加權。生物量由體長推估、只含 method 1 魚類（無隱蔽魚種）。
+
+### 如何重現 RLS 快照
+
+```bash
+node scripts/fetch-rls-snapshot.mjs
+# 若已有 445 個 Parquet 分區（例如先前下載）：
+node scripts/fetch-rls-snapshot.mjs --cache-dir /tmp/rls-parquet
+```
+
+- 腳本透過 AODN 公開 S3 列表取得 445 個 partition，使用 `hyparquet`（devDependency）讀取；篩選 method 1、program RLS 及海域框，聚合到 `src/data/simulationRlsData.js`。
+- 前端元件：`src/components/RealDataScenario/ObservedFishBaseline.jsx`；回歸測試：`tests/rls-fish-baseline.test.js`。
+- 來源 AODN 持續更新；本文件與前端為 2026-12-27 快照，重跑後需重新檢查最新調查日、努力量與數字。
+
+## 8. 限制與下一步
 
 1. **解析度與代表性**：5 km 是一個像素的區域平均；凱恩斯外海與貝里斯堡礁兩個矩形框不是完整礁區，也不等於保護區邊界。
 2. **時間缺口**：NOAA 時序在 84 日中有 5 日缺值；我們不補值。較長期的趨勢需要更完整時間序列與缺值處理策略。
 3. **未加權平均**：目前是矩形內有效格點簡單平均，未依珊瑚礁分佈、水深或面積加權。
-4. **沒有資料同化或校準**：目前只是把 NOAA CRW 與 OBIS 兩個來源**並列**，沒有聯合模型、校準或因果分析；沒有接入當地水溫浮標、珊瑚調查、GBIF、漁業、污染與酸化資料。
-5. **不應稱為「模擬真實一切」**：若要做到「區域生態預測」，需要定義問題與範圍、資料前處理與版本控制、模式校準、驗證與不確定性量化。下一階段可先加入**當地珊瑚調查／水溫浮標**與可解釋的壓力情境，再把「資料快照」、「假設情境」與「預測」明確分層。
+4. **沒有資料同化或壓力—反應校準**：目前是把 NOAA CRW、OBIS 與 RLS 三個來源**並列**；已做 RLS 的努力量校準（每 250 m² block），但沒有聯合模型、壓力—反應校準或因果分析；沒有接入當地水溫浮標、珊瑚調查、GBIF、漁業、污染與酸化資料。
+5. **不應稱為「模擬真實一切」**：若要做到「區域生態預測」，需要定義問題與範圍、資料前處理與版本控制、壓力—反應模式校準、驗證與不確定性量化。目前 RLS 只提供努力量校準的魚類基線；下一步應配對同站點的長期 RLS 重複調查與 NOAA CRW 歷史 DHW／BAA，先做探索性校準與驗證，再把「資料快照」、「假設情境」與「預測」明確分層；同時仍應加入當地珊瑚調查與水溫浮標。
 
 > 本原型是一個透明度的開始：把資料來源、時間、空間範圍、缺值、聚合方式與不可回答的問題先說清楚，再由專家決定哪些推論可以更進一步。

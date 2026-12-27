@@ -581,7 +581,7 @@ const Simulation = () => {
         <PageIntro
           eyebrow="Marine Ecosystem Simulation Lab"
           title="海洋生態模擬實驗室"
-          description="上方滑桿與圖表是簡化公式的模型推演；下方另附 NOAA Coral Reef Watch 5 km 觀測快照與 OBIS 物種紀錄，以及各自的來源。兩者分開呈現，都不是環境預測。"
+          description="上方滑桿與圖表是簡化公式的模型推演；下方另附 NOAA Coral Reef Watch 5 km 觀測快照、OBIS 物種紀錄與 RLS 魚類基線，以及各自的來源。兩者分開呈現，都不是環境預測。"
         >
           <div className="simulation__intro-meta">
             <span className="simulation__intro-icon" aria-hidden="true">
@@ -1009,8 +1009,8 @@ const Simulation = () => {
           <p>
             <strong>範圍聲明</strong>
             01–05 的指標、曲線與海洋視覺化，由三項環境參數經簡化公式推算，用於探索概念上的壓力關係，
-            不是實測或預測；06 的 NOAA CRW 熱壓力與 OBIS 物種紀錄則是已發布的觀測快照（非即時、非預報、非因果），
-            不能與公式模型的數字混用。兩者皆不適合作為環境預測或決策依據。
+            不是實測或預測；06 的 NOAA CRW 熱壓力、OBIS 物種紀錄與 RLS 魚類基線則是已發布的觀測／調查快照
+            （非即時、非預報、非因果），不能與公式模型的數字混用。兩者皆不適合作為環境預測或決策依據。
           </p>
         </div>
       </div>

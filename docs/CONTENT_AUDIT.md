@@ -138,7 +138,7 @@
 
 ```bash
 npm run validate            # 資料欄位、分類、棲地大洋 tag、深度格式
-npm test                    # 100 個 Node tests（含內容品質與真實資料回歸）
+npm test                    # 102 個 Node tests（含內容品質與真實資料回歸）
 npx playwright test         # 16 個 E2E（含真實資料情境；3D 圖鑑 accuracy 數字已同步）
 ```
 

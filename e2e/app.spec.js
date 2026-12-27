@@ -162,7 +162,7 @@ test('simulation scenarios save, share, replay and export JSON', async ({ page }
   await expect(page.locator('.simulation__scenario-notice')).toContainText('已刪除情境');
 });
 
-test('real-data simulation shows NOAA CRW and OBIS snapshots, provenance and region switch', async ({ page }) => {
+test('real-data simulation shows NOAA CRW, OBIS and RLS snapshots, provenance and region switch', async ({ page }) => {
   await page.goto('/simulation');
   const section = page.locator('[data-realdata-section="noaa-crw"]');
   await section.scrollIntoViewIfNeeded();
@@ -188,6 +188,19 @@ test('real-data simulation shows NOAA CRW and OBIS snapshots, provenance and reg
     'https://obis.org/',
   );
 
+  const rls = section.locator('[data-rls-section]');
+  await expect(rls).toHaveAttribute('data-rls-region', 'gbr-cairns');
+  await expect(rls.locator('[data-rls-metric="effort"]')).toContainText('184 場');
+  await expect(rls.locator('[data-rls-metric="effort"]')).toContainText('368 blocks');
+  await expect(rls.locator('[data-rls-metric="abundance"]')).toContainText('631.5');
+  await expect(rls.locator('[data-rls-metric="richness"]')).toContainText('45');
+  await expect(rls.locator('[data-rls-metric="biomass"]')).toContainText('17.9');
+  await expect(rls).toContainText('Neopomacentrus azysron');
+  await expect(rls).toContainText('Pomacentridae');
+  await expect(rls.locator('[data-rls-scenario]')).toContainText('白化警告');
+  await expect(rls.locator('[data-rls-scenario]')).toContainText('不是預測');
+  await expect(rls).toContainText('未校準');
+
   await section.locator('[data-realdata-region="belize-barrier-reef"]').click();
   await expect(section.locator('.realdata__panel[data-realdata-active]')).toHaveAttribute(
     'data-realdata-active',
@@ -204,15 +217,28 @@ test('real-data simulation shows NOAA CRW and OBIS snapshots, provenance and reg
   await expect(obis).toContainText('Acanthurus coeruleus');
   await expect(obis).toContainText('UNESCO eDNA expedition');
   await expect(obis).toContainText('presence-only');
+  await expect(rls).toHaveAttribute('data-rls-region', 'belize-barrier-reef');
+  await expect(rls.locator('[data-rls-metric="effort"]')).toContainText('123 場');
+  await expect(rls.locator('[data-rls-metric="effort"]')).toContainText('246 blocks');
+  await expect(rls.locator('[data-rls-metric="abundance"]')).toContainText('379.5');
+  await expect(rls.locator('[data-rls-metric="richness"]')).toContainText('25');
+  await expect(rls).toContainText('Stegastes partitus');
+  await expect(rls.locator('[data-rls-scenario]')).toContainText('無壓力');
+  await expect(rls).toContainText('壓力—反應校準');
 
-  await section.locator('details summary').click();
-  await expect(section.locator('.realdata__table table')).toBeVisible();
-  await expect(section.locator('.realdata__table tbody tr')).toHaveCount(13);
+  await section.locator('.realdata__table:not(.rls__table) summary').click();
+  await expect(section.locator('.realdata__table:not(.rls__table) table')).toBeVisible();
+  await expect(section.locator('.realdata__table:not(.rls__table) tbody tr')).toHaveCount(13);
+  await section.locator('.rls__table summary').click();
+  await expect(section.locator('.rls__table table')).toBeVisible();
+  await expect(section.locator('.rls__table tbody tr')).toHaveCount(7);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/simulation');
   await section.scrollIntoViewIfNeeded();
   await expect(section.locator('.realdata__metrics').first()).toBeVisible();
   await expect(section.locator('[data-obis-section] .obis__grid')).toBeVisible();
+  await expect(section.locator('[data-rls-section] .rls__grid')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
 

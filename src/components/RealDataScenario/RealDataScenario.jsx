@@ -26,6 +26,7 @@ import {
   getCrwRegion,
 } from '../../data/simulationRealData';
 import ObservedBiodiversity from './ObservedBiodiversity';
+import ObservedFishBaseline from './ObservedFishBaseline';
 import './RealDataScenario.css';
 
 const BAA_BY_CODE = Object.fromEntries(CRW_BAA_LEVELS.map((level) => [level.code, level]));
@@ -186,16 +187,16 @@ const RealDataScenario = () => {
         <div>
           <span className="simulation__panel-kicker">06 · Observed data snapshots</span>
           <h2 className="simulation__charts-title" id="realdata-title">
-            真實資料情境：熱壓力與物種紀錄
+            真實資料情境：熱壓力、物種紀錄與魚類基線
           </h2>
           <p className="simulation__charts-copy">
-            這裡分成兩個公開資料來源：<strong>NOAA Coral Reef Watch 5 km</strong> 的 2026-12-25 熱壓力快照，
-            以及 <strong>OBIS</strong> 的長期物種出現紀錄。兩者都與上方 01–05 的滑桿公式模型分開；
-            它們的時間尺度與取樣方法不同，不能直接當成因果或預報。
+            這裡並列三個公開資料來源：<strong>NOAA Coral Reef Watch 5 km</strong> 的 2026-12-25 熱壓力快照、
+            <strong>OBIS</strong> 的長期物種出現紀錄，以及 <strong>Reef Life Survey</strong> 的標準化魚類樣帶。
+            三者都與上方 01–05 的滑桿公式模型分開；時間尺度與取樣方法不同，不能直接當成因果或預報。
           </p>
         </div>
         <span className="simulation__charts-badge">
-          NOAA CRW v3.1 · OBIS v3 · 擷取 2026-12-27
+          NOAA CRW · OBIS · RLS · 擷取 2026-12-27
         </span>
       </div>
 
@@ -426,6 +427,8 @@ const RealDataScenario = () => {
         </div>
 
         <ObservedBiodiversity region={region} />
+
+        <ObservedFishBaseline region={region} />
       </div>
     </section>
   );
