@@ -15,7 +15,8 @@
 - **最近瀏覽與學習進度** - 打開物種詳情時自動記錄本機瀏覽順序；`/species` 提供「最近瀏覽」篩選（依觀看順序）與「N 種已探索」進度；`/account` 顯示探索進度條、最近瀏覽摘要、查看最近瀏覽與清除紀錄。目前只存此裝置 localStorage，跨裝置同步尚未實作
 - **內容校對（2026-12-27）** - 逐筆校對 356 筆物種資料、355 個學名與科普文案：2 組重複 species-rank 記錄改為黑頂藍紋鱸與北太平洋露脊鯨、13 個學名新增或更新、50 個保育標籤與多項事實／分布／體型修正；詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera、**真實尺寸對照**），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；檢視器會標示掃描標本／專屬模型／代表模型，頁面下方提供相關物種
-- **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；可儲存情境（本機，最多 10 個）、載入重播、以 URL 分享及匯出 JSON 報告；所有數據明確標示為模擬推演，不是真實監測
+- **海洋生態模擬實驗室** - `/simulation` 以三項環境控制（水溫、污染、塑膠）與簡化公式呈現 01–05 的模型回應、Live Metrics、Before／After 比較與四張 Recharts 參數曲線；可儲存情境（本機，最多 10 個）、載入重播、以 URL 分享及匯出 JSON 報告；01–05 皆明確標示為模型推演，不是真實監測
+- **真實資料情境（NOAA CRW）** - `/simulation` 的 06 區塊接入 NOAA Coral Reef Watch 5 km v3.1 的 **2026-12-25** 熱壓力快照，涵蓋大堡礁（凱恩斯外海）與貝里斯堡礁；顯示 DHW、海溫距平、Bleaching Alert Area、84 日趨勢、有效格點／缺日、資料來源、擷取日期與限制。它是區域觀測快照，不是預報或整全模型，與 01–05 滑桿模型分開。方法與重現見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)
 - **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上，回覆以 **SSE 逐字串流**顯示，串流中可「停止」並保留已收到的部分內容；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
 - **3D 沉浸式體驗** - Three.js 3D 海洋場景；4 個珊瑚掃描模型 + 352 個 CC0 / CC-BY 低多邊形物種
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
@@ -178,9 +179,9 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（95 個）
+npm test          # Node 內建 test runner（98 個）
 npm run check     # lint + validate + unit tests + build
-npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能回歸）
+npm run test:e2e  # build + Playwright E2E（16 個，含 axe 無障礙與效能回歸）
 ```
 
 第一次跑 E2E 前先安裝 Chromium：`npx playwright install chromium`。
@@ -190,8 +191,8 @@ npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、95 個 Node 測試、build）
-4. `npx playwright test`（15 個 Playwright E2E，含 axe 無障礙與效能回歸）
+3. `npm run check`（lint、資料驗證、98 個 Node 測試、build）
+4. `npx playwright test`（16 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
 E2E 覆蓋首頁、搜尋收藏、物種詳情真實尺寸對照、3D 圖鑑精度篩選、模擬情境儲存／分享／匯出、AI 示範模式、手機 AR 權限閘門／桌面 QR fallback，以及手機首頁輕量 3D 預覽。另以 `@axe-core/playwright` 對 10 條路由與動態狀態（AI 對話、已儲存情境、真實尺寸對照、AR fallback）執行 WCAG 2.1 A/AA 自動化檢查，目前 0 violations。實機 AR 與 Supabase 登入仍需人工 QA，清單見 [`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)。
@@ -718,15 +719,16 @@ npm run dev
 - **Explore 行動版**：先顯示輕量深度預覽（依深度選水母／鮟鱇魚／燈籠魚縮圖），按「載入 3D 海洋場景」才下載 Three.js；Lighthouse mobile Performance 67→74、TBT 9.25→1.40s、bytes 442→281KB。
 - **AI 頁本機 404 修正**：Vite dev/preview 新增 `/api/chat` demo stub；Best Practices 96→100；正式環境仍用 Vercel API。
 - 目前所有受測頁面 accessibility 100；各頁 Performance 約 58–78（首頁 TBT 仍未解）。實機效能仍待量測。
-- **模擬實驗室**：模型是前端簡化公式推演，不是真實監測資料；情境儲存於本機（最多 10 個，換裝置／清除瀏覽器資料後消失），分享依賴 URL 參數，匯出格式為 JSON。
+- **模擬實驗室**：01–05 是前端簡化公式推演，不是真實監測或預測；06 是 NOAA Coral Reef Watch 2026-12-25 的 5 km 衛星熱壓力**歷史快照**（不是即時、不是預報，資料可能隨後續評估更新）。情境儲存於本機（最多 10 個，換裝置／清除瀏覽器資料後消失），分享依賴 URL 參數，匯出格式為 JSON。
+- **真實資料情境的限制**：只有兩個矩形海域、84 個資料日（期間缺 5 日）、單一 NOAA CRW 資料集；沒有污染、漁業、酸化、物種族群或誤差區間；區域平均未依礁區加權。它不接入「一切真實資料」，也不能回答完整生態預測。
 
 ## 尚未完成 / 建議下一步
 
 1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已完成並於線上驗證；最近瀏覽與探索進度已可本機持久化；模擬情境、最近瀏覽與探索進度的跨裝置同步尚未實作。
 2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 203 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 3. **AR 多機型 QA**：Playwright 已覆蓋手機 AR 權限閘門、AR Hub 與桌面 QR fallback；Android／iPhone 實機、WebXR／AR Quick Look 備援、低階手機效能與不同光線仍待實測（清單：[`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)）。Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
-4. **測試與 CI**：已加入 15 個 Playwright E2E（含 axe 與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
-5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
+4. **測試與 CI**：已加入 16 個 Playwright E2E（含 axe、NOAA 真實資料情境與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
+5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；另加入 NOAA Coral Reef Watch 5 km 熱壓力快照（兩個區域、DHW／SST 距平／BAA、來源／缺日／覆蓋率與限制，見 [`docs/REAL_DATA_SIMULATION.md`](docs/REAL_DATA_SIMULATION.md)）。仍未接入 OBIS／GBIF、當地珊瑚調查、漁業／污染／酸化資料，也沒有校準、預報或跨裝置同步；01–05 仍是前端簡化公式。
 6. **內容校對**：已於 2026-12-27 做一輪 AI 輔助編輯校對（124 筆紀錄、50 個保育標籤、13 個學名新增／更新；2 組重複記錄改為新物種），詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)。仍建議海洋生物學家、分類學者與台灣科普編輯複審：`ice-algae` 學名、類群層級保育標籤、`red-coral` 掃描模型、約 96 條 uncertain 備註。
 7. **AI 進階功能**：DeepSeek 已線上接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 GLM 已實作可切換供應商並通過 mock 測試，待有金鑰時線上實測。
 

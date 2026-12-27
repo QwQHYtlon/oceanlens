@@ -162,6 +162,42 @@ test('simulation scenarios save, share, replay and export JSON', async ({ page }
   await expect(page.locator('.simulation__scenario-notice')).toContainText('已刪除情境');
 });
 
+test('real-data simulation shows NOAA CRW provenance, values and region switch', async ({ page }) => {
+  await page.goto('/simulation');
+  const section = page.locator('[data-realdata-section="noaa-crw"]');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toBeVisible();
+  await expect(section).toContainText('NOAA Coral Reef Watch');
+  await expect(section).toContainText('2026-12-25');
+  await expect(section.locator('.realdata__panel')).toHaveAttribute('data-realdata-active', 'gbr-cairns');
+  await expect(section.locator('[data-realdata-metric="meanDhw"]')).toContainText('0.17');
+  await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('白化警告');
+  await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('Bleaching Warning');
+  await expect(
+    section.getByRole('link', { name: /NOAA CRW 5 km 產品說明/ }),
+  ).toHaveAttribute('href', /coralreefwatch\.noaa\.gov/);
+
+  await section.locator('[data-realdata-region="belize-barrier-reef"]').click();
+  await expect(section.locator('.realdata__panel')).toHaveAttribute(
+    'data-realdata-active',
+    'belize-barrier-reef',
+  );
+  await expect(section.locator('[data-realdata-metric="meanDhw"]')).toContainText('1.68');
+  await expect(section.locator('[data-realdata-metric="baaMax"]')).toContainText('無壓力');
+  await expect(section.locator('.realdata__history-notes')).toContainText('8.09');
+  await expect(section.locator('.realdata__provenance')).toContainText('未依珊瑚礁面積加權');
+  await expect(section.locator('.realdata__limits')).toContainText('不是整全生態模型');
+
+  await section.locator('details summary').click();
+  await expect(section.locator('.realdata__table table')).toBeVisible();
+  await expect(section.locator('.realdata__table tbody tr')).toHaveCount(13);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.locator('.realdata__metrics')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+});
+
 test('AI page demo fallback and ocean guardrail work without a serverless API', async ({ page }) => {
   await page.goto('/ai');
   await expect(page.locator('.ai')).toHaveAttribute('data-ai-mode', 'demo');

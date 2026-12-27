@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import PageIntro from '../components/PageIntro/PageIntro';
 import SimulationChart from '../components/SimulationChart/SimulationChart';
+import RealDataScenario from '../components/RealDataScenario/RealDataScenario';
 import SliderControl from '../components/SliderControl/SliderControl';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import useAnimatedNumber from '../hooks/useAnimatedNumber';
@@ -580,7 +581,7 @@ const Simulation = () => {
         <PageIntro
           eyebrow="Marine Ecosystem Simulation Lab"
           title="海洋生態模擬實驗室"
-          description="調整海水溫度、污染程度與塑膠污染，觀察生態指標如何即時回應。每一個數字都是模型推演，不是真實海域的監測數據。"
+          description="上方滑桿與圖表是簡化公式的模型推演；下方另附 NOAA Coral Reef Watch 5 km 觀測快照與來源。兩者分開呈現，都不是環境預測。"
         >
           <div className="simulation__intro-meta">
             <span className="simulation__intro-icon" aria-hidden="true">
@@ -589,7 +590,7 @@ const Simulation = () => {
             <div>
               <span>Simulation model · 模擬推演</span>
               <strong>3 variables · 4 response curves</strong>
-              <small>非實測數據</small>
+              <small>滑桿模型 · 非實測數據</small>
             </div>
           </div>
         </PageIntro>
@@ -1001,12 +1002,15 @@ const Simulation = () => {
           </div>
         </section>
 
+        <RealDataScenario />
+
         <div className="simulation__model-disclaimer">
           <Info size={16} aria-hidden="true" />
           <p>
-            <strong>模擬數據聲明</strong>
-            本頁的指標、曲線與海洋視覺化，皆由三項環境參數經簡化公式推算，用於探索概念上的壓力關係；
-            不是任何真實海域的即時監測數據，也不適合作為環境預測或決策依據。
+            <strong>範圍聲明</strong>
+            01–05 的指標、曲線與海洋視覺化，由三項環境參數經簡化公式推算，用於探索概念上的壓力關係，
+            不是實測或預測；06 的 NOAA CRW 區塊則是已發布的 5 km 衛星熱壓力觀測快照（非即時、非預報），
+            不能與公式模型的數字混用。兩者皆不適合作為環境預測或決策依據。
           </p>
         </div>
       </div>
