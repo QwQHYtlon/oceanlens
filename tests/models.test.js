@@ -179,7 +179,7 @@ const BATCH20_IDS = [
   'triggerfish',
   'tang',
   'emperor-angelfish',
-  'royal-gamma',
+  'blackcap-basslet',
   'spotted-eel',
   'garden-eel',
   'sea-nettle',
@@ -226,7 +226,7 @@ const BATCH17_IDS = [
   'arctic-tern',
   'common-tern',
   'north-atlantic-right-whale',
-  'arctic-right-whale',
+  'north-pacific-right-whale',
   'hawaiian-monk-seal',
   'bearded-seal',
 ];

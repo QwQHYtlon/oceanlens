@@ -22,6 +22,7 @@ const OCEAN_RULES = [
     pattern: /熱帶海洋|熱帶與亞熱帶海洋|溫帶與熱帶海洋|熱帶淺海|潮間帶/,
     tags: ['pacific', 'atlantic', 'indian'],
   },
+  { pattern: /大西洋.*印度洋|印度洋.*大西洋/, tags: ['atlantic', 'indian'] },
   { pattern: /西印度洋|熱帶印度洋|印度洋/, tags: ['indian'] },
   { pattern: /西大西洋|北大西洋|大西洋/, tags: ['atlantic'] },
   {

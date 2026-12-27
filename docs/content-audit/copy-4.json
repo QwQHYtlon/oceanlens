@@ -1,0 +1,405 @@
+{
+  "reviewer": "copy-4",
+  "slice": "217-288",
+  "reviewed": 72,
+  "findings": [
+    {
+      "index": 221,
+      "id": "pistol-shrimp",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "手槍蝦（Alpheidae）的共生對象是蝦虎魚（pistol shrimp–goby mutualism），不是「清潔魚」；清潔魚（如裂唇魚）是另一類魚。",
+      "current": "牠們經常與清潔魚合作。",
+      "proposed": "牠們經常與蝦虎魚共生。",
+      "evidence": "NHM: https://www.nhm.ac.uk/discover/mutualism-examples-of-species-that-work-together.html ; AAAS: https://www.aaas.org/news/weird-wonderful-creatures-randalls-pistol-shrimp",
+      "confidence": "high"
+    },
+    {
+      "index": 221,
+      "id": "pistol-shrimp",
+      "field": "facts[3]",
+      "severity": "high",
+      "issue": "同上：手槍蝦與蝦虎魚共生，不是與清潔魚合作。",
+      "current": "與清潔魚合作",
+      "proposed": "與蝦虎魚共生",
+      "evidence": "NHM: https://www.nhm.ac.uk/discover/mutualism-examples-of-species-that-work-together.html ; AAAS: https://www.aaas.org/news/weird-wonderful-creatures-randalls-pistol-shrimp",
+      "confidence": "high"
+    },
+    {
+      "index": 222,
+      "id": "blue-tang",
+      "field": "diet",
+      "severity": "high",
+      "issue": "Paracanthurus hepatus 主要吃浮游動物、偶爾吃藻類（FishBase: feed on zooplankton and occasionally on algae），是雜食性而非草食性。",
+      "current": "草食性",
+      "proposed": "雜食性",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Paracanthurus-hepatus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 222,
+      "id": "blue-tang",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "同上：藍倒吊主要以浮游動物為食，偶爾啃食藻類，非草食性。",
+      "current": "牠們是草食性魚類，以藻類為食，對維持珊瑚礁生態平衡很重要。",
+      "proposed": "牠們是雜食性魚類，以浮游動物為主食，也啃食藻類，對維持珊瑚礁生態平衡很重要。",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Paracanthurus-hepatus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 222,
+      "id": "blue-tang",
+      "field": "facts[2]",
+      "severity": "high",
+      "issue": "同上：主食為浮游動物而非藻類。",
+      "current": "以藻類為主食",
+      "proposed": "以浮游動物為主食",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Paracanthurus-hepatus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 224,
+      "id": "copperband-butterflyfish",
+      "field": "name",
+      "severity": "high",
+      "issue": "「關刀魚」在台灣指 Heniochus acuminatus（白吻雙帶立旗鯛，俗名白關刀、關刀）；Chelmon rostratus 的台灣名為長吻管嘴魚，水族界俗稱三間火箭（亦稱銅帶蝴蝶魚）。",
+      "current": "關刀魚",
+      "proposed": "三間火箭",
+      "evidence": "Taiwan Fish Database: Heniochus acuminatus 俗名白關刀、關刀 https://fishdb.sinica.edu.tw/mobi/species.php?science=Heniochus+acuminatus ; FishBase common names for Chelmon rostratus: 長吻鉆嘴魚 https://www.fishbase.org.au/ComNames/CommonNamesList.php?ID=5483&GenusName=Chelmon&SpeciesName=rostratus&StockCode=5758 ; 觀賞魚書目分列「三間火箭」與「關刀魚」 https://www.thep.com.tw/order/query_book_m.php?book_no=1724430",
+      "confidence": "medium"
+    },
+    {
+      "index": 224,
+      "id": "copperband-butterflyfish",
+      "field": "description",
+      "severity": "medium",
+      "issue": "若採納 name → 三間火箭，同段文字中的舊稱需一併替換。",
+      "current": "關刀魚有細長的吻部和黑白相間的條紋，是常見的珊瑚礁蝶魚。",
+      "proposed": "三間火箭有細長的吻部和黑白相間的條紋，是常見的珊瑚礁蝶魚。",
+      "evidence": "同 224 name 的來源。",
+      "confidence": "medium"
+    },
+    {
+      "index": 224,
+      "id": "copperband-butterflyfish",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "若採納 name → 三間火箭，同段文字中的舊稱需一併替換。",
+      "current": "關刀魚的吻部細長，適合伸入珊瑚縫隙尋找小型無脊椎動物。牠們身體有數條黑色垂直條紋，背鰭末端延伸成絲狀。",
+      "proposed": "三間火箭的吻部細長，適合伸入珊瑚縫隙尋找小型無脊椎動物。牠們身體有數條黑色垂直條紋，背鰭末端延伸成絲狀。",
+      "evidence": "同 224 name 的來源。",
+      "confidence": "medium"
+    },
+    {
+      "index": 226,
+      "id": "eightband-butterflyfish",
+      "field": "size",
+      "severity": "high",
+      "issue": "FishBase：Chaetodon octofasciatus 最大體長 12.0 cm TL，18cm 高估。",
+      "current": "12-18cm",
+      "proposed": "可達12cm",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Chaetodon-octofasciatus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 226,
+      "id": "eightband-butterflyfish",
+      "field": "diet",
+      "severity": "high",
+      "issue": "FishBase：Chaetodon octofasciatus 只吃珊瑚蟲（feed exclusively on coral polyps），是肉食性而非雜食性。",
+      "current": "雜食性",
+      "proposed": "肉食性",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Chaetodon-octofasciatus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 227,
+      "id": "blue-ring-angelfish",
+      "field": "size",
+      "severity": "high",
+      "issue": "FishBase：Pomacanthus annularis 最大 45.0 cm TL，常見成魚約 30 cm；10-15cm 明顯過小。",
+      "current": "10-15cm",
+      "proposed": "30-45cm",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Pomacanthus-annularis.html",
+      "confidence": "high"
+    },
+    {
+      "index": 227,
+      "id": "blue-ring-angelfish",
+      "field": "description",
+      "severity": "high",
+      "issue": "Pomacanthus annularis 可達 45 cm，是大型神仙魚，非「小型神仙魚」。",
+      "current": "藍環神仙魚身體深色，布滿亮藍色環紋，是小型神仙魚中的精品。",
+      "proposed": "藍環神仙魚身體深色，布滿亮藍色環紋，是體長可達45公分的大型神仙魚。",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Pomacanthus-annularis.html",
+      "confidence": "high"
+    },
+    {
+      "index": 227,
+      "id": "blue-ring-angelfish",
+      "field": "facts[2]",
+      "severity": "high",
+      "issue": "同上：Pomacanthus annularis 可達 45 cm，為大型神仙魚。",
+      "current": "小型神仙魚",
+      "proposed": "大型神仙魚",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Pomacanthus-annularis.html",
+      "confidence": "high"
+    },
+    {
+      "index": 227,
+      "id": "blue-ring-angelfish",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "FishBase 分布為印度-西太平洋（東非、印尼、新幾內亞至新喀里多尼亞，北至日本南部），不只熱帶太平洋。",
+      "current": "熱帶太平洋",
+      "proposed": "印度-太平洋",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Pomacanthus-annularis.html",
+      "confidence": "medium"
+    },
+    {
+      "index": 233,
+      "id": "powder-blue-tang",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "FishBase：Acanthurus leucosternon 分布為印度洋（東非至安達曼海、印尼西南部、聖誕島），僅延伸至峇里島，並非太平洋魚種。",
+      "current": "熱帶太平洋",
+      "proposed": "印度洋",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Acanthurus-leucosternon.html",
+      "confidence": "high"
+    },
+    {
+      "index": 234,
+      "id": "yellowtail-damselfish",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "FishBase：Microspathodon chrysurus 分布於西大西洋（佛羅里達南部、百慕達、加勒比海至巴西），非印度-太平洋。",
+      "current": "印度-太平洋",
+      "proposed": "西大西洋",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Microspathodon-chrysurus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 234,
+      "id": "yellowtail-damselfish",
+      "field": "size",
+      "severity": "medium",
+      "issue": "FishBase：Microspathodon chrysurus 最大 21.0 cm TL、常見 15.0 cm TL；6-10cm 偏低。",
+      "current": "6-10cm",
+      "proposed": "10-21cm",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Microspathodon-chrysurus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 236,
+      "id": "neon-goby",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "FishBase：Elacatinus oceanops 分布於西中大西洋（佛羅里達南部、德州至貝里斯），非太平洋。",
+      "current": "熱帶太平洋",
+      "proposed": "西大西洋",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Elacatinus-oceanops.html",
+      "confidence": "high"
+    },
+    {
+      "index": 236,
+      "id": "neon-goby",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "FishBase 食性分類為 mainly animals；霓虹蝦虎魚以清除大型魚體表寄生蟲（清潔）及小型無脊椎動物為食，非雜食性。",
+      "current": "雜食性",
+      "proposed": "肉食性",
+      "evidence": "FishBase: https://www.fishbase.se/summary/Elacatinus-oceanops.html",
+      "confidence": "medium"
+    },
+    {
+      "index": 245,
+      "id": "black-marlin",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN Red List 2022 年版（2021 年評估）將 Istiompax indica 列為 Data Deficient（DD），並非 Vulnerable。",
+      "current": "易危",
+      "proposed": "資料不足",
+      "evidence": "IUCN Red List: https://www.iucnredlist.org/species/170312/46646193",
+      "confidence": "high"
+    },
+    {
+      "index": 248,
+      "id": "black-sea-bream",
+      "field": "scientificName",
+      "severity": "high",
+      "issue": "本筆中文名「黑鯛」、別名「黑格」、「蚵棚」「磯釣」、體長 30-50cm 與 habitat「西北太平洋」全部對應黑棘鯛 Acanthopagrus schlegelii（FishBase 最大 50cm SL；台灣魚類資料庫同）；而 Spondyliosoma cantharus（Black Sea Bream）是東大西洋/地中海的黑鯛，最大 60cm。此筆把兩個物種混用，建議以內文為準改學名（及英文名）；若維持 Spondyliosoma cantharus，則 habitat 應改「東大西洋與地中海」且描述要重寫。",
+      "current": "Spondyliosoma cantharus",
+      "proposed": "Acanthopagrus schlegelii",
+      "evidence": "FishBase Acanthopagrus schlegelii: https://www.fishbase.se/summary/Acanthopagrus-schlegelii.html ; FishBase Spondyliosoma cantharus: https://www.fishbase.se/summary/Spondyliosoma-cantharus.html ; 台灣魚類資料庫 黑鯛: https://fishdb.sinica.edu.tw/taxon/382635-fishdb ; 海洋保育署 黑鯛（別名黑格）: https://www.oca.gov.tw/ch/home.jsp?dataserno=202104140003&id=289&mcustomize=ocamaritime_view.jsp&parentpath=0,5",
+      "confidence": "high"
+    },
+    {
+      "index": 248,
+      "id": "black-sea-bream",
+      "field": "englishName",
+      "severity": "high",
+      "issue": "若學名改為 Acanthopagrus schlegelii，其 FishBase 英文俗名為 Blackhead seabream；Black Sea Bream 對應 Spondyliosoma cantharus。",
+      "current": "Black Sea Bream",
+      "proposed": "Blackhead Seabream",
+      "evidence": "FishBase Acanthopagrus schlegelii: https://www.fishbase.se/summary/Acanthopagrus-schlegelii.html ; FishBase Spondyliosoma cantharus: https://www.fishbase.se/summary/Spondyliosoma-cantharus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 249,
+      "id": "grey-reef-shark",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN Red List 2020 年評估將 Carcharhinus amblyrhynchos 列為 Endangered（A2bcd），非 Near Threatened。",
+      "current": "近危",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List: https://www.iucnredlist.org/species/39365/173433550",
+      "confidence": "high"
+    },
+    {
+      "index": 254,
+      "id": "epaulette-shark",
+      "field": "facts[2]",
+      "severity": "medium",
+      "issue": "Hemiscyllium ocellatum 分布於澳洲北部與新幾內亞，並非澳洲特有（IUCN Red List 2020 評估：widely dispersed across northern Australia and around New Guinea）。",
+      "current": "澳洲淺礁特有",
+      "proposed": "澳洲與新幾內亞淺礁",
+      "evidence": "IUCN Red List: https://www.iucnredlist.org/species/pdf/68625284 ; FishBase: https://www.fishbase.se/summary/Hemiscyllium-ocellatum.html",
+      "confidence": "high"
+    },
+    {
+      "index": 274,
+      "id": "goose-barnacle",
+      "field": "size",
+      "severity": "medium",
+      "issue": "Lepas anserifera 頭狀部約 1-4cm、柄約 1-2cm，全長約 5-8cm（Museums Victoria 最大 6cm；台灣生命大百科體長可達 5cm）；20cm 高估。",
+      "current": "5-20cm",
+      "proposed": "約5-8cm",
+      "evidence": "Taieol: https://taieol.tw/pages/127862/articles ; Museums Victoria: https://collections.museumsvictoria.com.au/species/13598 ; WoRMS/North Sea: capitulum up to 40 mm, peduncle as long as capitulum",
+      "confidence": "high"
+    },
+    {
+      "index": 278,
+      "id": "staghorn-coral",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "IUCN Red List：Acropora cervicornis 分布於西大西洋（墨西哥、佛羅里達南部、巴哈馬、加勒比海至千里達及委內瑞拉），非印度-太平洋。",
+      "current": "印度-太平洋",
+      "proposed": "西大西洋",
+      "evidence": "IUCN Red List: https://www.iucnredlist.org/species/133381/165860142 ; NOAA staghorn coral profile: Florida Keys, Bahamas, Caribbean",
+      "confidence": "high"
+    },
+    {
+      "index": 283,
+      "id": "bubble-coral",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN Red List（2023-10-27 評估）將 Plerogyra sinuosa 列為 Least Concern（LC），非 Vulnerable。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "SeaLifeBase (IUCN Ref. 130435 v2025-2): https://www.sealifebase.se/summary/Plerogyra-sinuosa ; Taicol 暫無危機 LC: https://taicol.tw/taxon/t0036161 ; DORIS: https://doris.ffessm.fr/Especes/Plerogyra-sinuosa-Corail-a-bulles-sinueux-1442",
+      "confidence": "high"
+    },
+    {
+      "index": 287,
+      "id": "dumbo-octopus",
+      "field": "description",
+      "severity": "high",
+      "issue": "小飛象章魚（Grimpoteuthis 等）的耳朵狀鰭長在外套膜（頭部）兩側，不是腕間；腕間的是膜。",
+      "current": "小飛象章魚的腕間有像耳朵的鰭，游動時像小飛象。",
+      "proposed": "小飛象章魚的外套膜上有像耳朵的鰭，游動時像小飛象。",
+      "evidence": "Smithsonian Ocean: https://ocean.si.edu/ocean-life/invertebrates/grimpoteuthis-dumbo-octopus ; NHM: https://www.nhm.ac.uk/discover/what-is-a-dumbo-octopus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 287,
+      "id": "dumbo-octopus",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "同上：膜在腕間，兩片耳朵狀鰭在外套膜上。",
+      "current": "腕間有膜和兩片鰭",
+      "proposed": "腕間有膜，外套膜上有兩片鰭",
+      "evidence": "Smithsonian Ocean: https://ocean.si.edu/ocean-life/invertebrates/grimpoteuthis-dumbo-octopus ; NHM: https://www.nhm.ac.uk/discover/what-is-a-dumbo-octopus.html",
+      "confidence": "high"
+    },
+    {
+      "index": 287,
+      "id": "dumbo-octopus",
+      "field": "facts[0]",
+      "severity": "high",
+      "issue": "同上：耳朵狀鰭長在外套膜，不是腕間。",
+      "current": "腕間有像耳朵的鰭",
+      "proposed": "外套膜上有像耳朵的鰭",
+      "evidence": "Smithsonian Ocean: https://ocean.si.edu/ocean-life/invertebrates/grimpoteuthis-dumbo-octopus ; NHM: https://www.nhm.ac.uk/discover/what-is-a-dumbo-octopus.html",
+      "confidence": "high"
+    }
+  ],
+  "uncertain": [
+    {
+      "index": 227,
+      "id": "blue-ring-angelfish",
+      "field": "detailedDescription",
+      "note": "「以海綿和藻類為食」：FishBase 記載 Pomacanthus annularis 吃海綿與海鞘（sponges and tunicates），非藻類；但不同來源可能也提及藻類，未列為確定修正。"
+    },
+    {
+      "index": 233,
+      "id": "powder-blue-tang",
+      "field": "description",
+      "note": "「全身均勻的粉藍色」：FishBase 描述本種頭部黑色、臉有白色闊帶、背鰭黃色；此描述過度簡化，建議改寫但非單字修正。"
+    },
+    {
+      "index": 238,
+      "id": "longnose-hawkfish",
+      "field": "habitat/depth",
+      "note": "Oxycirrhites typus 分布為印度-太平洋（紅海至夏威夷、東太平洋），深度 10-100m；目前「熱帶太平洋」「5-40m」屬不完整，未列為確定錯誤。"
+    },
+    {
+      "index": 248,
+      "id": "black-sea-bream",
+      "field": "habitat",
+      "note": "若維持學名 Spondyliosoma cantharus，habitat「西北太平洋」應改「東大西洋與地中海」、description 也要重寫；但本筆其他欄位全指向 Acanthopagrus schlegelii，建議改學名（見 findings）。"
+    },
+    {
+      "index": 256,
+      "id": "silver-pomfret",
+      "field": "conservation",
+      "note": "Pampus argenteus 在 FishBase 標為 Not Evaluated；本資料不少未評估物種也標「無危」，屬整體標籤慣例，未列為 finding。"
+    },
+    {
+      "index": 266,
+      "id": "lions-mane-jellyfish",
+      "field": "habitat",
+      "note": "Cyanea capillata 分布為北極、北大西洋與北太平洋（EOL/Wikipedia）；目前「北大西洋」不完整，非明顯錯誤。"
+    },
+    {
+      "index": 277,
+      "id": "sea-pen",
+      "field": "habitat",
+      "note": "若以學名 Veretillum cynomorium 為準，分布為東大西洋與地中海（IUCN/FAO），非「全球海洋」；但本筆名稱/描述是泛稱「海筆」（海筆類群），可能是有意以物種代表類群，故未列 finding。"
+    },
+    {
+      "index": 277,
+      "id": "sea-pen",
+      "field": "description",
+      "note": "Veretillum cynomorium 為棒狀/海參狀群體（英文名 Sea carrot），非羽毛狀分枝；目前描述是泛海筆類群的通用描述，與所選學名不符。"
+    },
+    {
+      "index": 274,
+      "id": "goose-barnacle",
+      "field": "description",
+      "note": "「常附著在…鯨魚身上」：Lepas anserifera 主要附著於漂流木、船底與漂流物；鯨魚較多是其他藤壺。此說法較舊且不精確，未列 finding。"
+    },
+    {
+      "index": 286,
+      "id": "pyrosome",
+      "field": "detailedDescription",
+      "note": "「每個個體都有一對濾食器官」用詞籠統（每個個體有入水孔與出水孔）；未能確定為錯誤，僅供參考。"
+    },
+    {
+      "index": 244,
+      "id": "pacific-saury",
+      "field": "conservation",
+      "note": "Cololabis saira 為 Not Evaluated，本資料標「無危」；屬未評估物種標籤慣例，未列 finding。"
+    }
+  ]
+}

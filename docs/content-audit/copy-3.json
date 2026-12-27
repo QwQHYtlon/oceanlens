@@ -1,0 +1,477 @@
+{
+  "reviewer": "copy-3",
+  "slice": "145-216",
+  "reviewed": 72,
+  "findings": [
+    {
+      "index": 147,
+      "id": "dragonet",
+      "field": "description",
+      "severity": "high",
+      "issue": "本紀錄 name 欄是「䲗魚」（Callionymidae，䲗科；英文 Dragonet），但 description 寫成「龍魚」。「龍魚」一般指骨舌魚（arowana）或深海龍魚（Stomiidae），與 Dragonet 不符。",
+      "current": "龍魚以其華麗的顏色聞名，像龍一樣。",
+      "proposed": "䲗魚以其華麗的顏色聞名，像龍一樣。",
+      "evidence": "https://zh.wikipedia.org/wiki/䲗科 （Callionymidae＝䲗科，英文俗名 Dragonet）；本紀錄 name 欄即作「䲗魚」。",
+      "confidence": "high"
+    },
+    {
+      "index": 147,
+      "id": "dragonet",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "detailedDescription 有 2 處把「䲗魚」寫成「龍魚」，與 name 欄「䲗魚」及英文 Dragonet 不符（「像龍一樣」可保留）。",
+      "current": "龍魚",
+      "proposed": "䲗魚",
+      "evidence": "https://zh.wikipedia.org/wiki/䲗科 （Callionymidae＝䲗科）；本紀錄 name 欄即作「䲗魚」。",
+      "confidence": "high"
+    },
+    {
+      "index": 148,
+      "id": "filefish",
+      "field": "description",
+      "severity": "medium",
+      "issue": "Filefish（Monacanthidae，單棘魨科）因皮膚粗糙如銼刀而得名，並非「像文件一樣」；此處把 file（銼刀）誤譯成「文件」。",
+      "current": "單棘魨以其扁平的身體聞名，像文件一樣。",
+      "proposed": "單棘魨以其粗糙如銼刀的皮膚和扁平的身體聞名。",
+      "evidence": "https://eol.org/pages/5058 — \"Their laterally compressed bodies and rough, sandpapery skin inspired the filefish's common name.\"",
+      "confidence": "high"
+    },
+    {
+      "index": 148,
+      "id": "filefish",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "同 description，「像文件一樣」是把 filefish 的 file（銼刀）誤譯為文件；單棘魨是皮膚粗糙如砂紙／銼刀而得名。",
+      "current": "牠們像文件一樣，身體扁平。",
+      "proposed": "牠們的皮膚粗糙如銼刀，身體扁平。",
+      "evidence": "https://eol.org/pages/5058 — \"rough, sandpapery skin inspired the filefish's common name.\"",
+      "confidence": "high"
+    },
+    {
+      "index": 148,
+      "id": "filefish",
+      "field": "facts[1]",
+      "severity": "medium",
+      "issue": "「像文件一樣」為 file（銼刀）的誤譯；應指皮膚粗糙如銼刀。",
+      "current": "像文件一樣",
+      "proposed": "皮膚粗糙如銼刀",
+      "evidence": "https://eol.org/pages/5058 — \"rough, sandpapery skin inspired the filefish's common name.\"",
+      "confidence": "high"
+    },
+    {
+      "index": 152,
+      "id": "blenny",
+      "field": "name",
+      "severity": "high",
+      "issue": "英文名 Blenny／學名 Blenniidae 是䲁魚（䲁科；中國大陸簡體作「鳚科」），但中文名寫成「鰕虎魚」，那是蝦虎魚（goby，Gobiidae；見第 153 筆「蝦虎魚」）。兩筆中文名撞名且與學名不符。",
+      "current": "鰕虎魚",
+      "proposed": "䲁魚",
+      "evidence": "https://fishdb.sinica.edu.tw/taxon/6447 （Blenniidae 中文名「䲁科」、中國大陸俗名「鳚科」）；https://zh.wikipedia.org/wiki/鳚科 （Blenniidae）；第 153 筆 goby 已用「蝦虎魚」。",
+      "confidence": "high"
+    },
+    {
+      "index": 152,
+      "id": "blenny",
+      "field": "description",
+      "severity": "high",
+      "issue": "description 沿用錯誤中文名「鰕虎魚」（goby），應改為「䲁魚」（Traditional 用字，配合 Blenny／Blenniidae）。",
+      "current": "鰕虎魚以其大眼睛和獨特的行為聞名。牠們是珊瑚礁的底棲魚類。",
+      "proposed": "䲁魚以其大眼睛和獨特的行為聞名。牠們是珊瑚礁的底棲魚類。",
+      "evidence": "https://fishdb.sinica.edu.tw/taxon/6447 （Blenniidae 中文名「䲁科」）；本紀錄 name 欄修正為「䲁魚」。",
+      "confidence": "high"
+    },
+    {
+      "index": 152,
+      "id": "blenny",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "detailedDescription 有 2 處「鰕虎魚」，均應改為「䲁魚」（Traditional 用字）。",
+      "current": "鰕虎魚",
+      "proposed": "䲁魚",
+      "evidence": "https://fishdb.sinica.edu.tw/taxon/6447 （Blenniidae 中文名「䲁科」）；https://zh.wikipedia.org/wiki/鳚科 （Blenniidae）。",
+      "confidence": "high"
+    },
+    {
+      "index": 158,
+      "id": "turbot",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Turbot（Scophthalmus maximus）目前全球 IUCN 紅皮書為 Least Concern（2020 年評估、2021 年發布），不是易危（VU）。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "https://www.iucnredlist.org/species/198731/144939322 — Scophthalmus maximus, Least Concern (assessed 7 Dec 2020)。FishBase 亦列 LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 159,
+      "id": "plaice",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "歐洲鰈（Pleuronectes platessa）的橙紅色斑點只分布於有眼的上側，腹面是白色；「分布在身體兩側」有誤。",
+      "current": "牠們以其紅色的斑點聞名，分布在身體兩側。",
+      "proposed": "牠們以其紅色的斑點聞名，分布在上側（有眼的一側）。",
+      "evidence": "https://www.marlin.ac.uk/species/detail/2172 — \"The upper side is basically brown with numerous, conspicuous orange or red spots.\"；https://habitas.org.uk/priority/species.asp?item=100023 — \"underside is a pearly white colour.\"",
+      "confidence": "high"
+    },
+    {
+      "index": 164,
+      "id": "brittle-star",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "Ophiuroidea（脆海星／蛇尾）多數是食腐與碎屑食性，部分捕食小型無脊椎動物，只有少數（如蔓蛇尾）以浮游生物為主；「主要以浮游生物為食」不符。",
+      "current": "牠們是底棲動物，主要以浮游生物為食。",
+      "proposed": "牠們是底棲動物，主要以有機碎屑和小型無脊椎動物為食。",
+      "evidence": "https://ucmp.berkeley.edu/echinodermata/ophiuroidea.html — \"Most ophiuroids are scavengers and detritus feeders, although they also prey on small live animals... Some, in particular the basket stars, filter-feed on plankton.\"",
+      "confidence": "medium"
+    },
+    {
+      "index": 164,
+      "id": "brittle-star",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "配合食性描述，Ophiuroidea 多為食腐／雜食性（碎屑、小型無脊椎動物），並非肉食性。",
+      "current": "肉食性",
+      "proposed": "雜食性",
+      "evidence": "https://ucmp.berkeley.edu/echinodermata/ophiuroidea.html — \"Most ophiuroids are scavengers and detritus feeders...\"",
+      "confidence": "medium"
+    },
+    {
+      "index": 171,
+      "id": "oyster",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "天然珍珠主要因寄生蟲、外傷或外套膜組織移位刺激而形成，並非「沙粒進入貝殼」；「沙粒成珠」是常見迷思。",
+      "current": "牡蠣可以生產珍珠，當沙粒進入貝殼時會形成珍珠。",
+      "proposed": "牡蠣可以生產珍珠，當寄生蟲等刺激物進入貝殼時會形成珍珠。",
+      "evidence": "https://ocean.si.edu/ocean-life/invertebrates/how-oysters-create-oceans-gems — 珍珠由寄生蟲等刺激物引起；https://www.sciencedirect.com/science/article/pii/S0960982213006374 — 指出「grain of sand」是常見誤解。",
+      "confidence": "high"
+    },
+    {
+      "index": 182,
+      "id": "sea-nettle",
+      "field": "description",
+      "severity": "medium",
+      "issue": "句子殘缺：「以其美麗的觸手聞名，有毒的刺細胞。」後半只有名詞片語，沒有謂語。",
+      "current": "海蕁麻以其美麗的觸手聞名，有毒的刺細胞。",
+      "proposed": "海蕁麻以其美麗的觸手和有毒的刺細胞聞名。",
+      "evidence": "文法檢查；同紀錄 detailedDescription 作「…以其美麗的觸手聞名，可長達50公分。牠們有有毒的刺細胞…」。",
+      "confidence": "high"
+    },
+    {
+      "index": 182,
+      "id": "sea-nettle",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "「有有毒」重字；且海蕁麻（Chrysaora）螫傷疼痛但罕見致命，「可以致人死亡」過度誇大。",
+      "current": "牠們有有毒的刺細胞，可以致人死亡。",
+      "proposed": "牠們的刺細胞有毒，螫傷會引起劇痛，但罕見致命。",
+      "evidence": "https://ocean.si.edu/ocean-life/invertebrates/pacific-sea-nettles — \"sting (which is painful to humans but rarely dangerous)\"；https://quality.healthfinder.fl.gov/health-encyclopedia/hie/1/002845 — \"sea nettle stings are rarely deadly\"。",
+      "confidence": "high"
+    },
+    {
+      "index": 182,
+      "id": "sea-nettle",
+      "field": "facts[2]",
+      "severity": "medium",
+      "issue": "「可以致人死亡」過度誇大：海蕁麻（Chrysaora）螫傷通常引起劇痛，罕見致命。",
+      "current": "可以致人死亡",
+      "proposed": "螫傷會引起劇痛",
+      "evidence": "https://ocean.si.edu/ocean-life/invertebrates/pacific-sea-nettles — \"painful to humans but rarely dangerous\"；https://quality.healthfinder.fl.gov/health-encyclopedia/hie/1/002845 — \"rarely deadly\"。",
+      "confidence": "high"
+    },
+    {
+      "index": 189,
+      "id": "albacore",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Albacore（Thunnus alalunga）目前全球 IUCN 紅皮書為 Least Concern（2021 年評估），不是易危（VU）。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "https://www.iucnredlist.org/species/21856/46911332 — Thunnus alalunga, Least Concern (2021)。FishBase 亦列 LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 190,
+      "id": "skipjack-tuna",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "「正鰭」是錯字（right fin），本紀錄 name 欄為「正鰹」（Katsuwonus pelamis）；同段共錯 2 次。",
+      "current": "正鰭",
+      "proposed": "正鰹",
+      "evidence": "本紀錄 name 欄「正鰹」、學名 Katsuwonus pelamis（skipjack tuna）；「正鰭」意為右鰭，非魚名。",
+      "confidence": "high"
+    },
+    {
+      "index": 196,
+      "id": "foraminifera",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "「可長達數毫米」與 size 欄「0.1mm-數cm」矛盾；有孔蟲雖多數小於 1mm，但巨型種類可達數公分（最大約 20cm）。",
+      "current": "有孔蟲以其殼聞名，可長達數毫米。",
+      "proposed": "有孔蟲以其殼聞名，可長達數公分。",
+      "evidence": "https://eol.org/pages/4888 — \"usually less than 1 mm in size, but some are much larger, the largest species reaching up to 20 cm\"；本紀錄 size 欄為「0.1mm-數cm」。",
+      "confidence": "medium"
+    },
+    {
+      "index": 198,
+      "id": "penguin",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "企鵝並非「主要在南極地區」：18 種中只有約 4 種常在南極繁殖，其餘分布亞南極至溫帶。",
+      "current": "企鵝生活在南半球，主要在南極地區。",
+      "proposed": "企鵝生活在南半球，但只有少數物種分布於南極地區。",
+      "evidence": "https://ocean.si.edu/ocean-life/seabirds/penguins-popularity-peril-and-poop — \"Only four of the 18 penguin species regularly live and breed in frigid Antarctica; the rest live in sub-temperate to temperate regions\"；https://www.bas.ac.uk/about/antarctica/wildlife/penguins/",
+      "confidence": "high"
+    },
+    {
+      "index": 202,
+      "id": "mimic-octopus",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Mimic octopus（Thaumoctopus mimicus）已於 2019 年被 IUCN 評為 Least Concern（2016 年評估），不是資料不足（DD）。",
+      "current": "資料不足",
+      "proposed": "無危",
+      "evidence": "https://www.iucnredlist.org/species/87585522/87585525 — Thaumoctopus mimicus, Least Concern (2019)。",
+      "confidence": "high"
+    },
+    {
+      "index": 203,
+      "id": "flamboyant-cuttlefish",
+      "field": "description",
+      "severity": "medium",
+      "issue": "「唯一會行走的頭足類」錯誤：章魚（如 Abdopus aculeatus）也會以腕足行走；文獻只說牠是已知唯一會行走的「墨魚／烏賊」。改為「少數會行走的頭足類之一」較穩妥。",
+      "current": "牠們是唯一會行走的頭足類。",
+      "proposed": "牠們是少數會行走的頭足類之一。",
+      "evidence": "https://eol.org/pages/491710 — \"the only cuttlefish known to walk along the sea floor\"；https://eol.org/pages/491786 — Abdopus aculeatus 雙足行走；Science (2005) \"Underwater bipedal locomotion by octopuses in disguise\"。",
+      "confidence": "high"
+    },
+    {
+      "index": 203,
+      "id": "flamboyant-cuttlefish",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "同 description，「唯一會行走的頭足類」應限縮為「墨魚／烏賊」或改為「少數會行走的頭足類之一」。",
+      "current": "華麗墨魚是唯一會行走的頭足類，用觸手在海底行走。",
+      "proposed": "華麗墨魚是少數會行走的頭足類之一，用觸手在海底行走。",
+      "evidence": "https://eol.org/pages/491710；https://eol.org/pages/491786；Science (2005) \"Underwater bipedal locomotion by octopuses in disguise\"。",
+      "confidence": "high"
+    },
+    {
+      "index": 203,
+      "id": "flamboyant-cuttlefish",
+      "field": "facts[1]",
+      "severity": "medium",
+      "issue": "「唯一會行走的頭足類」錯誤：章魚也會行走；應限縮或改成「少數會行走的頭足類之一」。",
+      "current": "唯一會行走的頭足類",
+      "proposed": "少數會行走的頭足類之一",
+      "evidence": "https://eol.org/pages/491710；https://eol.org/pages/491786。",
+      "confidence": "high"
+    },
+    {
+      "index": 204,
+      "id": "weedy-seadragon",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Weedy seadragon（Phyllopteryx taeniolatus）在 2025 年 IUCN 紅皮書為 Vulnerable（VU），不是瀕危（EN）。",
+      "current": "瀕危",
+      "proposed": "易危",
+      "evidence": "https://www.iucnredlist.org/species/17177/263199517 — Phyllopteryx taeniolatus, Vulnerable A2bc (2025)。",
+      "confidence": "high"
+    },
+    {
+      "index": 204,
+      "id": "weedy-seadragon",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "conservation 欄應由「瀕危」改為「易危」；內文「牠們是瀕危物種」須同步。",
+      "current": "牠們是瀕危物種。",
+      "proposed": "牠們是易危物種。",
+      "evidence": "https://www.iucnredlist.org/species/17177/263199517 — Vulnerable (2025)。",
+      "confidence": "high"
+    },
+    {
+      "index": 204,
+      "id": "weedy-seadragon",
+      "field": "facts[3]",
+      "severity": "medium",
+      "issue": "conservation 欄修正為「易危」後，facts 亦須同步。",
+      "current": "瀕危物種",
+      "proposed": "易危物種",
+      "evidence": "https://www.iucnredlist.org/species/17177/263199517 — Vulnerable (2025)。",
+      "confidence": "high"
+    },
+    {
+      "index": 206,
+      "id": "green-sea-turtle",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Green sea turtle（Chelonia mydas）在 2025 年 IUCN 全球評估已由 Endangered 改列 Least Concern（2024-12-09 評估、2025 發布），現時不是瀕危。（註：若百科要保留舊評估，應另註明；依「current global IUCN」應更新。）",
+      "current": "瀕危",
+      "proposed": "無危",
+      "evidence": "https://www.iucnredlist.org/species/4615/285108125 — Chelonia mydas, Least Concern (2025, assessed 9 Dec 2024)；WWF 2025-10-10 公告 https://wwf.panda.org/discover/our_focus/wildlife_practice/species_news/?14878416/",
+      "confidence": "high"
+    },
+    {
+      "index": 206,
+      "id": "green-sea-turtle",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "conservation 欄現應為「無危」（IUCN 2025 LC）；內文「牠們是瀕危物種」須同步。",
+      "current": "牠們是瀕危物種。",
+      "proposed": "牠們是無危物種。",
+      "evidence": "https://www.iucnredlist.org/species/4615/285108125 — Least Concern (2025)。",
+      "confidence": "high"
+    },
+    {
+      "index": 206,
+      "id": "green-sea-turtle",
+      "field": "facts[3]",
+      "severity": "medium",
+      "issue": "conservation 欄修正為「無危」後，facts 亦須同步。",
+      "current": "瀕危物種",
+      "proposed": "無危物種",
+      "evidence": "https://www.iucnredlist.org/species/4615/285108125 — Least Concern (2025)。",
+      "confidence": "high"
+    },
+    {
+      "index": 207,
+      "id": "loggerhead-turtle",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Loggerhead turtle（Caretta caretta）全球 IUCN 紅皮書為 Vulnerable（VU, A2b），不是瀕危（EN）。",
+      "current": "瀕危",
+      "proposed": "易危",
+      "evidence": "https://www.iucnredlist.org/species/3897/119333622 — Caretta caretta, Vulnerable A2b (2017)。",
+      "confidence": "high"
+    },
+    {
+      "index": 207,
+      "id": "loggerhead-turtle",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "conservation 欄應由「瀕危」改為「易危」；內文「牠們是瀕危物種」須同步。",
+      "current": "牠們是瀕危物種。",
+      "proposed": "牠們是易危物種。",
+      "evidence": "https://www.iucnredlist.org/species/3897/119333622 — Vulnerable (2017)。",
+      "confidence": "high"
+    },
+    {
+      "index": 207,
+      "id": "loggerhead-turtle",
+      "field": "facts[3]",
+      "severity": "medium",
+      "issue": "conservation 欄修正為「易危」後，facts 亦須同步。",
+      "current": "瀕危物種",
+      "proposed": "易危物種",
+      "evidence": "https://www.iucnredlist.org/species/3897/119333622 — Vulnerable (2017)。",
+      "confidence": "high"
+    },
+    {
+      "index": 208,
+      "id": "marine-iguana",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Marine iguana（Amblyrhynchus cristatus）全球 IUCN 紅皮書為 Vulnerable（VU, A2abce+4abce，2020），不是瀕危（EN）。（部分亞種另列 EN/CR。）",
+      "current": "瀕危",
+      "proposed": "易危",
+      "evidence": "https://www.iucnredlist.org/species/1086/499235 — Amblyrhynchus cristatus, Vulnerable (2020)；https://www.iucn-isg.org/publications/recent-red-list-assessments/",
+      "confidence": "high"
+    },
+    {
+      "index": 208,
+      "id": "marine-iguana",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "conservation 欄應由「瀕危」改為「易危」；內文「牠們是瀕危物種」須同步。",
+      "current": "牠們是瀕危物種。",
+      "proposed": "牠們是易危物種。",
+      "evidence": "https://www.iucnredlist.org/species/1086/499235 — Vulnerable (2020)。",
+      "confidence": "high"
+    },
+    {
+      "index": 211,
+      "id": "royal-gamma",
+      "field": "englishName",
+      "severity": "high",
+      "issue": "英文俗名應為 Royal Gramma（Gramma loreto，藍紋鱸科），「Gamma」漏了 r，應作「Gramma」。中文「皇家伽馬魚」亦是依錯拼音譯，標準中文名常作皇家絲鱸／藍紋鱸。",
+      "current": "Royal Gamma",
+      "proposed": "Royal Gramma",
+      "evidence": "https://www.fishbase.se/summary/Gramma-loreto — common name \"Royal Gramma\"；iNaturalist 亦作 Royal Gramma；https://www.wikidata.org/wiki/Q1796254 （中文：藍紋鱸）。",
+      "confidence": "high"
+    }
+  ],
+  "uncertain": [
+    {
+      "id": "flounder",
+      "index": 155,
+      "field": "name",
+      "note": "學名 Pleuronectidae＝鰈科（右眼比目魚），但中文名用「鮃魚」；「鮃科」是 Bothidae（左眼比目魚）。嚴格依科宜作「鰈魚」或泛稱「比目魚」，惟 flounder 本身是泛稱，未列為 finding。"
+    },
+    {
+      "id": "flounder",
+      "index": 155,
+      "field": "detailedDescription",
+      "note": "「會隨著成長改變身體顏色」：比目魚主要是隨底質即時改變體色偽裝，不是只在成長階段；句意不準確，但屬措辭問題，未列 finding。"
+    },
+    {
+      "id": "halibut",
+      "index": 156,
+      "field": "conservation",
+      "note": "學名為亞科 Hippoglossinae；大西洋大比目魚 Hippoglossus hippoglossus 為 Near Threatened（2021），太平洋大比目魚 H. stenolepis 為 Least Concern（2020）。本紀錄作「易危」，描述（3 公尺、300 公斤）偏向大西洋大比目魚；因是亞科層級故未列 finding，建議改「近危」或分拆。https://www.iucnredlist.org/species/10097/148035632 ; https://www.iucnredlist.org/species/158625941/158637991"
+    },
+    {
+      "id": "marlin",
+      "index": 162,
+      "field": "detailedDescription",
+      "note": "「時速可達110公里」：110 km/h 常見於旗魚；馬林魚多數資料約 80 km/h（50 mph）。速度估計爭議大，未列 finding；建議改為約 80 公里或刪去。"
+    },
+    {
+      "id": "barnacle",
+      "index": 175,
+      "field": "detailedDescription",
+      "note": "藤壺用特化的胸肢「蔓足」（cirri）濾食，不是「觸手」；解剖名稱可斟酌修正，未列 finding。"
+    },
+    {
+      "id": "guitarfish",
+      "index": 185,
+      "field": "detailedDescription",
+      "note": "「鯊魚和魟魚的過渡物種」是常見但過時的通俗說法；結他魚（Rhinopristiformes）現歸入魟／鰩類一支，並非演化上的過渡種。未列 finding。"
+    },
+    {
+      "id": "sea-squirt",
+      "index": 194,
+      "field": "detailedDescription",
+      "note": "「擁有脊索」僅幼體有；成體海鞘無脊索。若要精確可改「幼體擁有脊索」，未列 finding。"
+    },
+    {
+      "id": "sponge",
+      "index": 193,
+      "field": "detailedDescription",
+      "note": "「最簡單的多細胞動物」為常見科普說法，但扁盤動物（Placozoa）可能更簡單；屬爭議性概述，未列 finding。"
+    },
+    {
+      "id": "royal-gamma",
+      "index": 211,
+      "field": "name",
+      "note": "中文「皇家伽馬魚」係依 Royal Gamma 音譯；英文修正為 Royal Gramma 後，中文標準名常作皇家絲鱸／藍紋鱸（FishBase 中文名「線鮨」）。未另列 finding。"
+    },
+    {
+      "id": "moorish-idol",
+      "index": 213,
+      "field": "name",
+      "note": "「摩里神仙魚」非台灣常用名（常用角蝶魚／鐮魚／神像魚），且牠不屬神仙魚科；惟中文網頁有「莫爾氏神仙魚」等用法，未列 finding。"
+    },
+    {
+      "id": "conch",
+      "index": 169,
+      "field": "conservation",
+      "note": "Strombidae 全科標「易危」屬 broad label；本紀錄描述（可長達30公分、食用、貝殼珠寶）接近女王鳳凰螺 Aliger gigas，其 IUCN 最新評估為 Near Threatened（2025-06，A2ab）。若本筆主要指女王鳳凰螺，「易危」與最新 NT 不符；惟學名為科層級，未列 finding。https://www.iucnredlist.org/species/138190680/138190717"
+    },
+    {
+      "id": "foraminifera",
+      "index": 196,
+      "field": "category",
+      "note": "有孔蟲是原生生物（Rhizaria），嚴格說不是動物；歸入「無脊椎動物」是資料集的分類慣例，僅供參考。"
+    }
+  ]
+}

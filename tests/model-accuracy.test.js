@@ -11,8 +11,8 @@ test('model accuracy summary reflects the current 356-species catalogue', async 
   assert.deepEqual(MODEL_ACCURACY_SUMMARY, {
     total: 356,
     scan: 4,
-    dedicated: 150,
-    representative: 202,
+    dedicated: 149,
+    representative: 203,
     placeholder: 0,
     uniqueModels: 150,
     sharedModels: 67,

@@ -1187,10 +1187,10 @@ export const species3DData = {
     'https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-bowhead-whale-372a29cb',
     'whale',
   ),
-  'arctic-right-whale': lowpoly(
-    'arctic-right-whale',
+  'north-pacific-right-whale': lowpoly(
+    'north-pacific-right-whale',
     '/models/bowhead-whale.glb',
-    'Bowhead Whale (Arctic Right Whale representative)',
+    'Bowhead Whale (North Pacific Right Whale representative)',
     'https://3dassets.dev/assets/polar-tundra-and-alpine-fauna-bowhead-whale-372a29cb',
     'whale',
   ),
@@ -1422,10 +1422,10 @@ export const species3DData = {
     'Butterfly Fish (Emperor Angelfish representative)',
     'https://poly.pizza/m/s2MkBeSzGy',
   ),
-  'royal-gamma': polyFish(
-    'royal-gamma',
+  'blackcap-basslet': polyFish(
+    'blackcap-basslet',
     '/models/royal-gramma.glb',
-    'Royal Gramma',
+    'Royal Gramma (Blackcap Basslet representative)',
     'https://poly.pizza/m/e8u2OQ9Quz',
   ),
   'spotted-eel': polyByGoogle(

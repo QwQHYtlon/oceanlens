@@ -1,0 +1,664 @@
+{
+  "reviewer": "copy-2",
+  "slice": "73-144",
+  "reviewed": 72,
+  "findings": [
+    {
+      "index": 73,
+      "id": "indian-ocean-coral",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "本筆學名 Porites lutea（鐘形濱珊瑚／澄黃濱珊瑚）IUCN 全球評估為無危（Least Concern, LC, 2014）；conservation 卻填「易危」。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List https://www.iucnredlist.org/species/133082/54191180 （Least Concern）；GBIF iucnRedListCategory=LEAST_CONCERN。",
+      "confidence": "high"
+    },
+    {
+      "index": 76,
+      "id": "indian-ocean-squid",
+      "field": "name",
+      "severity": "medium",
+      "issue": "學名 Uroteuthis duvaucelii 是槍魷科（Loliginidae）的魷魚，台灣名「杜氏槍魷」；「烏賊」指烏賊科 Sepiida（cuttlefish），不是魷魚。同資料其他 squid 記錄一律用「魷魚」（洪堡魷魚、巨型魷魚、吸血魷魚）。建議改「印度洋魷魚」（或直接用「杜氏槍魷」）。",
+      "current": "印度洋烏賊",
+      "proposed": "印度洋魷魚",
+      "evidence": "國立海洋生物博物館：Uroteuthis (Photololigo) duvaucelii 中文名「杜氏槍魷」 https://helloocean.nmmba.gov.tw/nmmba_front/SpecimenDetail.aspx?id=27334 ；TaiEOL 同。",
+      "confidence": "medium"
+    },
+    {
+      "index": 76,
+      "id": "indian-ocean-squid",
+      "field": "description",
+      "severity": "medium",
+      "issue": "承上：本段「印度洋烏賊」亦為誤稱，隨正名改「印度洋魷魚」（或「杜氏槍魷」）。",
+      "current": "印度洋烏賊是重要的經濟物種，以其快速的游動能力聞名。牠們是海洋食物鏈的重要環節。",
+      "proposed": "印度洋魷魚是重要的經濟物種，以其快速的游動能力聞名。牠們是海洋食物鏈的重要環節。",
+      "evidence": "同 name 欄；Uroteuthis duvaucelii 為槍魷科魷魚，非烏賊。",
+      "confidence": "medium"
+    },
+    {
+      "index": 76,
+      "id": "indian-ocean-squid",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "承上：本段兩處「印度洋烏賊」亦為誤稱，隨正名改「印度洋魷魚」（或「杜氏槍魷」）。",
+      "current": "印度洋烏賊是重要的經濟物種，可長達50公分。牠們以其快速的游動能力聞名，時速可達40公里。印度洋烏賊是海洋食物鏈的重要環節，為大型魚類和鯨魚提供食物。牠們可以噴射墨汁逃脫。",
+      "proposed": "印度洋魷魚是重要的經濟物種，可長達50公分。牠們以其快速的游動能力聞名，時速可達40公里。印度洋魷魚是海洋食物鏈的重要環節，為大型魚類和鯨魚提供食物。牠們可以噴射墨汁逃脫。",
+      "evidence": "同 name 欄；Uroteuthis duvaucelii 為槍魷科魷魚，非烏賊。",
+      "confidence": "medium"
+    },
+    {
+      "index": 77,
+      "id": "hawksbill-turtle",
+      "field": "description",
+      "severity": "high",
+      "issue": "玳瑁是海綿食者（主要以海綿為食），不是「主要食珊瑚」；IUCN 全球評估為極危（Critically Endangered, CR），本句「瀕危物種」低了一級。整句同時修改兩處。",
+      "current": "玳瑁海龜以其美麗的龜殼聞名，主要食珊瑚。牠們是瀕危物種，因龜殼被過度採集。",
+      "proposed": "玳瑁海龜以其美麗的龜殼聞名，主要食海綿。牠們是極危物種，因龜殼被過度採集。",
+      "evidence": "NOAA Fisheries：hawksbill diet is composed mainly of sponges https://www.fisheries.noaa.gov/species/hawksbill-turtle ；CMS IOSEA：prey selectively on soft-bodied animals like sponges https://iosea-turtles.cms.int/species/eretmochelys-imbricata ；IUCN CR https://www.iucnredlist.org/species/12881238 。",
+      "confidence": "high"
+    },
+    {
+      "index": 77,
+      "id": "hawksbill-turtle",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "同 description：玳瑁主食海綿而非珊瑚；IUCN 全球等級為極危（CR），非瀕危（EN）。整段同時修改兩處。",
+      "current": "玳瑁海龜以其美麗的龜殼聞名，可長達1公尺。牠們主要食珊瑚，是珊瑚礁生態系統的重要維護者。玳瑁海龜是瀕危物種，因龜殼被過度採集製作珠寶。牠們會洄游數千公里回到出生地產卵。",
+      "proposed": "玳瑁海龜以其美麗的龜殼聞名，可長達1公尺。牠們主要食海綿，是珊瑚礁生態系統的重要維護者。玳瑁海龜是極危物種，因龜殼被過度採集製作珠寶。牠們會洄游數千公里回到出生地產卵。",
+      "evidence": "同 description 欄：NOAA Fisheries／CMS IOSEA 記載主食海綿；IUCN Red List 為 Critically Endangered。",
+      "confidence": "high"
+    },
+    {
+      "index": 77,
+      "id": "hawksbill-turtle",
+      "field": "facts[1]",
+      "severity": "high",
+      "issue": "玳瑁主要食海綿（spongivore），不是珊瑚；此為最重要生態事實之一。",
+      "current": "主要食珊瑚",
+      "proposed": "主要食海綿",
+      "evidence": "NOAA Fisheries https://www.fisheries.noaa.gov/species/hawksbill-turtle ；CMS https://iosea-turtles.cms.int/species/eretmochelys-imbricata 。",
+      "confidence": "high"
+    },
+    {
+      "index": 77,
+      "id": "hawksbill-turtle",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "Eretmochelys imbricata 全球 IUCN 評估為極危（Critically Endangered, CR）；本筆寫「瀕危」（EN）。同資料其他 CR 物種用「極危」。",
+      "current": "瀕危",
+      "proposed": "極危",
+      "evidence": "IUCN Red List https://www.iucnredlist.org/species/12881238 ；CMS IOSEA Single Species Action Plan 2024 亦稱 globally Critically Endangered。",
+      "confidence": "high"
+    },
+    {
+      "index": 82,
+      "id": "arctic-krill",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "磷蝦是甲殼類（Euphausiacea），不是魚；「魚群」與量詞「條」用錯，應作「群體…隻」。",
+      "current": "極地磷蝦是群游動物，魚群可達數百萬條。",
+      "proposed": "極地磷蝦是群游動物，群體可達數百萬隻。",
+      "evidence": "內部邏輯＋分類：Euphausiacea 為甲殼動物，非魚類。",
+      "confidence": "high"
+    },
+    {
+      "index": 82,
+      "id": "arctic-krill",
+      "field": "facts[2]",
+      "severity": "medium",
+      "issue": "同 detailedDescription：磷蝦非魚，「魚群…條」量詞錯誤。",
+      "current": "魚群可達數百萬條",
+      "proposed": "群體可達數百萬隻",
+      "evidence": "內部邏輯＋分類：Euphausiacea 為甲殼動物，非魚類。",
+      "confidence": "high"
+    },
+    {
+      "index": 84,
+      "id": "ivory-gull",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "象牙鷗（Pagophila eburnea）全球 IUCN 為近危（Near Threatened, NT；BirdLife 2018／2024）；「易危」是 IUCN 歐洲區域評估（2020, VU），不是全球等級。",
+      "current": "易危",
+      "proposed": "近危",
+      "evidence": "BirdLife DataZone（global NT）https://datazone.birdlife.org/species/factsheet/ivory-gull-pagophila-eburnea ；COSEWIC 2023 明言 IUCN global Near Threatened；IUCN 歐洲區域評估 VU https://www.iucnredlist.org/species/22694473/166279666 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 88,
+      "id": "hooded-seal",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "冠海豹（Cystophora cristata）在 IUCN 2025 年 10 月更新中由易危升為瀕危（Endangered, EN, A2a）；本筆卻填「普遍」，明顯過時且錯誤。",
+      "current": "普遍",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List 2025 https://www.iucnredlist.org/species/6204/279892432 （Endangered, A2a）；IUCN 2025-10 新聞稿「hooded seal has declined from Vulnerable to Endangered」。",
+      "confidence": "high"
+    },
+    {
+      "index": 91,
+      "id": "arctic-right-whale",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "北極露脊鯨即弓頭鯨（Balaena mysticetus），IUCN 全球評估為無危（Least Concern, LC, 2018）；僅部分亞群（如格陵蘭-斯瓦巴-巴倫支海）為瀕危。同資料 #47「弓頭鯨」另誤標「易危」，宜一併更正。",
+      "current": "瀕危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List https://www.iucnredlist.org/species/2467/50347659 （Least Concern, 2018）；IUCN 亞群評估（EN）另見該頁。",
+      "confidence": "high"
+    },
+    {
+      "index": 91,
+      "id": "arctic-right-whale",
+      "field": "description",
+      "severity": "medium",
+      "issue": "全球等級修正為無危後，正文「瀕危的鯨魚」與 conservation 欄矛盾；此種受 CITES 附錄 I 與 IWC 商業捕鯨禁令保護，可改中性表述「受保護的鯨魚」。",
+      "current": "北極露脊鯨是瀕危的鯨魚，以其沒有背鰭聞名。牠們生活在北極的寒冷水域。",
+      "proposed": "北極露脊鯨是受保護的鯨魚，以其沒有背鰭聞名。牠們生活在北極的寒冷水域。",
+      "evidence": "IUCN 全球 LC（2018）https://www.iucnredlist.org/species/2467/50347659 ；CITES Appendix I／IWC 保護。",
+      "confidence": "medium"
+    },
+    {
+      "index": 91,
+      "id": "arctic-right-whale",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "同 description：全球等級為無危（部分亞群仍瀕危），「瀕危的鯨魚」與欄位矛盾。",
+      "current": "北極露脊鯨是瀕危的鯨魚，可長達18公尺。牠們以其沒有背鰭聞名，這是露脊鯨的特徵。北極露脊鯨生活在北極的寒冷水域，游動緩慢。牠們主要以浮游生物為食。",
+      "proposed": "北極露脊鯨是受保護的鯨魚，可長達18公尺。牠們以其沒有背鰭聞名，這是露脊鯨的特徵。北極露脊鯨生活在北極的寒冷水域，游動緩慢。牠們主要以浮游生物為食。",
+      "evidence": "IUCN 全球 LC（2018）https://www.iucnredlist.org/species/2467/50347659 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 98,
+      "id": "starfish",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "「脑」是簡體字，繁體應作「大腦」；同段其他字皆為繁體。",
+      "current": "海星沒有大脑。",
+      "proposed": "海星沒有大腦。",
+      "evidence": "OpenCC 簡繁檢查：全資料此處及 facts[3] 混入簡體「脑」，其餘作「腦」。",
+      "confidence": "high"
+    },
+    {
+      "index": 98,
+      "id": "starfish",
+      "field": "facts[3]",
+      "severity": "medium",
+      "issue": "「大脑」的「脑」是簡體字，應作「大腦」。",
+      "current": "沒有大脑",
+      "proposed": "沒有大腦",
+      "evidence": "OpenCC 簡繁檢查：簡體「脑」混入繁體文本。",
+      "confidence": "high"
+    },
+    {
+      "index": 99,
+      "id": "leafy-seadragon",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "葉海龍（Phycodurus eques）IUCN 全球評估為無危（Least Concern, LC, 2016）；本筆填「易危」，錯誤。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List https://www.iucnredlist.org/species/17096/67622420 （Least Concern, 2016）；IUCN Seahorse/Seadragon 2024 亦列 Least Concern https://www.iucn-seahorse.org/seadragon 。",
+      "confidence": "high"
+    },
+    {
+      "index": 99,
+      "id": "leafy-seadragon",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "葉海龍會以胸鰭、背鰭擺動游泳，只是泳速極慢（宛如爬行），並非「不會游泳，隨洋流漂流」。整句替換。",
+      "current": "葉海龍以其葉狀附肢聞名，是完美的偽裝大師。牠們是海馬的近親，生活在澳洲南部海域。葉海龍可長達35公分，身體呈黃綠色。牠們不會游泳，而是隨洋流漂流。雄性會攜帶卵直到孵化。",
+      "proposed": "葉海龍以其葉狀附肢聞名，是完美的偽裝大師。牠們是海馬的近親，生活在澳洲南部海域。葉海龍可長達35公分，身體呈黃綠色。牠們游泳能力弱，主要靠背鰭和胸鰭擺動緩慢前進。雄性會攜帶卵直到孵化。",
+      "evidence": "Australian Museum：locomotion mainly by rapid undulations of dorsal and pectoral fins, swimming speed comparable to a slow crawl https://media.australian.museum/media/dd/Uploads/Documents/38352/ams370_vXIX_12_lowres.7d758c0.pdf ；WA DBCA 稱其如同漂動海藻。",
+      "confidence": "high"
+    },
+    {
+      "index": 99,
+      "id": "leafy-seadragon",
+      "field": "facts[2]",
+      "severity": "high",
+      "issue": "同 detailedDescription：葉海龍會以鰭緩慢游泳，不是完全不會游泳。",
+      "current": "不會游泳，隨洋流漂流",
+      "proposed": "游泳能力弱，靠鰭擺動緩慢前進",
+      "evidence": "Australian Museum PDF（locomotion by dorsal and pectoral fin undulations）；WA DBCA。",
+      "confidence": "high"
+    },
+    {
+      "index": 99,
+      "id": "leafy-seadragon",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "葉海龍是澳洲南部溫帶近岸特有種（Jurien Bay, WA 至 Wilsons Promontory, Vic），不在「南大洋」（Southern Ocean）高緯海域；描述本身已寫「澳洲南部海域」，兩者矛盾。",
+      "current": "南大洋",
+      "proposed": "澳洲南部海域",
+      "evidence": "WA DBCA：only recorded from southern coastline of Australia, Jurien Bay to Wilsons Promontory https://www.dbca.wa.gov.au/wildlife-and-ecosystems/marine/marine-parks/fun-facts/leafy-sea-dragon ；IUCN geographic range Australia (SA, Vic, WA)。",
+      "confidence": "medium"
+    },
+    {
+      "index": 103,
+      "id": "moray-eel",
+      "field": "name",
+      "severity": "medium",
+      "issue": "Muraenidae 是鯙科／海鱔科（moray eel）；「海鰻」在台灣指海鰻科 Muraenesocidae（Muraenesox cinereus），兩者不同科。建議改「海鱔」（台灣標準名常作「鯙」）。",
+      "current": "海鰻",
+      "proposed": "海鱔",
+      "evidence": "水產試驗所《臺灣常見經濟性水產動植物圖鑑》：「海鰻科 Muraenesocidae」 https://www.fa.gov.tw/book/fishlibrary/files/assets/basic-html/page-218.html ；中文維基「海鱔科（Muraenidae）」 https://zh.wikipedia.org/wiki/海鱔科 ；臺灣魚類資料庫 Muraenidae 中文名「裸胸鯙」。",
+      "confidence": "medium"
+    },
+    {
+      "index": 103,
+      "id": "moray-eel",
+      "field": "description",
+      "severity": "medium",
+      "issue": "承上：正文「海鰻」隨名稱改「海鱔」。",
+      "current": "海鰻是長條形的魚類，以其強大的下顎和鋒利的牙齒聞名。牠們生活在珊瑚礁的洞穴中。",
+      "proposed": "海鱔是長條形的魚類，以其強大的下顎和鋒利的牙齒聞名。牠們生活在珊瑚礁的洞穴中。",
+      "evidence": "同 name 欄；海鰻為 Muraenesocidae，本筆學名為 Muraenidae。",
+      "confidence": "medium"
+    },
+    {
+      "index": 103,
+      "id": "moray-eel",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "承上：正文三處「海鰻」隨名稱改「海鱔」。",
+      "current": "海鰻是長條形的魚類，可長達3公尺。牠們以其強大的下顎和鋒利的牙齒聞名。海鰻生活在珊瑚礁的洞穴中，等待獵物經過。牠們有第二套下顎，稱為咽齒，用於吞咽獵物。",
+      "proposed": "海鱔是長條形的魚類，可長達3公尺。牠們以其強大的下顎和鋒利的牙齒聞名。海鱔生活在珊瑚礁的洞穴中，等待獵物經過。牠們有第二套下顎，稱為咽齒，用於吞咽獵物。",
+      "evidence": "同 name 欄；海鰻為 Muraenesocidae，本筆學名為 Muraenidae。",
+      "confidence": "medium"
+    },
+    {
+      "index": 113,
+      "id": "grey-seal",
+      "field": "depth",
+      "severity": "medium",
+      "issue": "detailedDescription 與 facts[1] 都寫「可以潛水至300公尺」，depth 欄卻只列 0-100m，自相矛盾；同表其他紀錄的 depth 用最大值為上限（如大白鯊 0-1200m），此欄應為 0-300m。",
+      "current": "0-100m",
+      "proposed": "0-300m",
+      "evidence": "本筆內文自相矛盾；ScienceDirect《Gray Seal》：dives to more than 300 m have been recorded https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780123735539001188 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 114,
+      "id": "harbor-seal",
+      "field": "depth",
+      "severity": "medium",
+      "issue": "detailedDescription 寫「可以潛水至300公尺深處」，depth 欄卻只列 0-100m，自相矛盾；若沿用同表以最大值為上限的寫法，應為 0-300m。",
+      "current": "0-100m",
+      "proposed": "0-300m",
+      "evidence": "本筆內文自相矛盾（detailedDescription：可以潛水至300公尺深處）。",
+      "confidence": "medium"
+    },
+    {
+      "index": 118,
+      "id": "giant-isopod",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "學名 Bathynomus giganteus 的巨型等足蟲分布限於西大西洋（美國喬治亞州至巴西，含墨西哥灣、加勒比海）；「全球深海」把其他 Bathynomus 種（多在印度-太平洋）混入。",
+      "current": "全球深海",
+      "proposed": "西大西洋",
+      "evidence": "EOL「Giant Isopods」：recorded in the West Atlantic from Georgia to Brazil, including the Gulf of Mexico and the Caribbean https://eol.org/pages/36197/articles 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 127,
+      "id": "lionfish",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "獅子魚刺傷可致劇痛，但 NPS 與文獻均指沒有致死紀錄，並非「毒液可以致人死亡」；另獅子魚可吞下將近自身體長一半的獵物，不是「比自己大」。整段同時修正。",
+      "current": "獅子魚以其美麗的斑紋和有毒的背鰭聞名，可長達47公分。牠們是入侵物種，對珊瑚礁造成威脅。獅子魚的毒液可以致人死亡。牠們是兇猛的捕食者，會吞下比自己大的獵物。",
+      "proposed": "獅子魚以其美麗的斑紋和有毒的背鰭聞名，可長達47公分。牠們是入侵物種，對珊瑚礁造成威脅。獅子魚的毒液會造成劇烈疼痛，但沒有致死紀錄。牠們是兇猛的捕食者，能吞下接近自己體型一半的獵物。",
+      "evidence": "NPS：no fatalities have been reported https://www.nps.gov/articles/000/lionfish-in-biscayne-national-park.htm ；2022 review 亦稱 literature 無 lionfish 致死報告；獵物可達體長近一半 https://www.proquest.com/docview/3399478945 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 127,
+      "id": "lionfish",
+      "field": "facts[2]",
+      "severity": "medium",
+      "issue": "獅子魚刺傷會劇痛，但無致死紀錄，不是「可以致人死亡」。",
+      "current": "毒液可以致人死亡",
+      "proposed": "毒液會造成劇痛，但沒有致死紀錄",
+      "evidence": "NPS https://www.nps.gov/articles/000/lionfish-in-biscayne-national-park.htm ；Uyan 2022 review。",
+      "confidence": "medium"
+    },
+    {
+      "index": 127,
+      "id": "lionfish",
+      "field": "facts[3]",
+      "severity": "medium",
+      "issue": "獅子魚可吞下的獵物約可達自身體長一半，不是「比自己大」。",
+      "current": "吞下比自己大的獵物",
+      "proposed": "可吞下接近自己體型一半的獵物",
+      "evidence": "NOAA／研究綜述：lionfish can consume prey nearly half their body length https://www.proquest.com/docview/3399478945 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 133,
+      "id": "bonito",
+      "field": "name",
+      "severity": "high",
+      "issue": "英文名 Bonito、學名 Sarda 是狐鰹（齒鰆），中文名卻寫成「鮪魚」；同資料 #190「正鰹」才是 skipjack（Katsuwonus pelamis），大西洋黑鮪等另有專名。應改「狐鰹」。",
+      "current": "鮪魚",
+      "proposed": "狐鰹",
+      "evidence": "FishBase Sarda orientalis 中文俗名「東方狐鰹／齒鰆」 https://fishbase.se/ComNames/114 ；樂詞網「狐鰹屬 Sarda」 https://terms.naer.edu.tw/detail/68b7b87eb6a23123e0a213477ffcdc1c/ ；README 示例亦指本筆。",
+      "confidence": "high"
+    },
+    {
+      "index": 133,
+      "id": "bonito",
+      "field": "description",
+      "severity": "high",
+      "issue": "承上：中文名改「狐鰹」後，描述中的「鮪魚」亦須同步。",
+      "current": "鮪魚是游速極快的魚類，是金槍魚的近親。牠們是重要的經濟魚類。",
+      "proposed": "狐鰹是游速極快的魚類，是金槍魚的近親。牠們是重要的經濟魚類。",
+      "evidence": "同 name 欄：Sarda＝狐鰹，非鮪魚屬 Thunnus。",
+      "confidence": "high"
+    },
+    {
+      "index": 133,
+      "id": "bonito",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "承上：兩處「鮪魚」改「狐鰹」；狐鰹（bonito）主要燻製成柴魚片（鰹節），不是「鮪魚片」。整段替換。",
+      "current": "鮪魚是游速極快的魚類，可長達1公尺。牠們是金槍魚的近親，時速可達60公里。鮪魚是重要的經濟魚類，用於製作鮪魚片。牠們會進行長距離洄游。",
+      "proposed": "狐鰹是游速極快的魚類，可長達1公尺。牠們是金槍魚的近親，時速可達60公里。狐鰹是重要的經濟魚類，用於製作柴魚片。牠們會進行長距離洄游。",
+      "evidence": "同 name 欄；柴魚片（鰹節／katsuobushi）以鰹類、狐鰹燻製。",
+      "confidence": "high"
+    },
+    {
+      "index": 133,
+      "id": "bonito",
+      "field": "facts[2]",
+      "severity": "high",
+      "issue": "狐鰹用於製作柴魚片（鰹節），不是「鮪魚片」。",
+      "current": "用於製作鮪魚片",
+      "proposed": "用於製作柴魚片",
+      "evidence": "同 name 欄；katsuobushi 以 bonito／skipjack 製成。",
+      "confidence": "high"
+    },
+    {
+      "index": 134,
+      "id": "wahoo",
+      "field": "name",
+      "severity": "high",
+      "issue": "英文名 Wahoo、學名 Acanthocybium solandri；中文「鰹魚」通常指正鰹（skipjack，Katsuwonus pelamis，同資料 #190），Wahoo 的台灣標準名為「棘鰆」（亦作沙氏刺鮁）。",
+      "current": "鰹魚",
+      "proposed": "棘鰆",
+      "evidence": "臺灣物種名錄 TaiCOL：Acanthocybium solandri＝棘鰆，別名沙氏刺鮁 https://taicol.tw/zh-hant/taxon/t0056803 ；臺灣魚類資料庫中文名「棘鰆」 https://catalog.digitalarchives.tw/item/00/00/3f/cf.html 。",
+      "confidence": "high"
+    },
+    {
+      "index": 134,
+      "id": "wahoo",
+      "field": "description",
+      "severity": "high",
+      "issue": "承上：中文名改「棘鰆」後，描述中的「鰹魚」亦須同步。",
+      "current": "鰹魚是游速極快的魚類，時速可達80公里。牠們是優秀的遊釣魚類。",
+      "proposed": "棘鰆是游速極快的魚類，時速可達80公里。牠們是優秀的遊釣魚類。",
+      "evidence": "同 name 欄：Acanthocybium solandri＝棘鰆（Wahoo），非正鰹 Katsuwonus pelamis。",
+      "confidence": "high"
+    },
+    {
+      "index": 134,
+      "id": "wahoo",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "承上：兩處「鰹魚」改「棘鰆」。",
+      "current": "鰹魚是游速極快的魚類，可長達2.5公尺。牠們時速可達80公里，是海洋中游速最快的魚類之一。鰹魚是優秀的遊釣魚類，以其強烈的抗爭聞名。牠們主要以魚類為食。",
+      "proposed": "棘鰆是游速極快的魚類，可長達2.5公尺。牠們時速可達80公里，是海洋中游速最快的魚類之一。棘鰆是優秀的遊釣魚類，以其強烈的抗爭聞名。牠們主要以魚類為食。",
+      "evidence": "同 name 欄：Acanthocybium solandri＝棘鰆（Wahoo）。",
+      "confidence": "high"
+    },
+    {
+      "index": 138,
+      "id": "blobfish",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "水滴魚是伏擊捕食者，吃小甲殼類、海螺等底棲小動物（及腐肉），不是以浮游生物為食。",
+      "current": "水滴魚以其奇特的外表聞名，可長達30公分。牠們被稱為「世界上最醜的動物」，但在深海中看起來正常。水滴魚生活在深海高壓環境，身體呈膠狀以適應壓力。牠們主要以浮游生物為食。",
+      "proposed": "水滴魚以其奇特的外表聞名，可長達30公分。牠們被稱為「世界上最醜的動物」，但在深海中看起來正常。水滴魚生活在深海高壓環境，身體呈膠狀以適應壓力。牠們主要以甲殼類、海螺等底棲小動物為食。",
+      "evidence": "BBC Science Focus：small crustaceans, sea snails or other edible matter https://www.sciencefocus.com/nature/the-blobfish-a-bloated-guide-to-the-worlds-ugliest-animal ；Wikipedia：ambush predator, consuming anything edible within reach https://en.wikipedia.org/wiki/Psychrolutes_microporos 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 138,
+      "id": "blobfish",
+      "field": "facts[3]",
+      "severity": "high",
+      "issue": "同 detailedDescription：水滴魚不吃浮游生物，而吃底棲小甲殼類、海螺等。",
+      "current": "主要以浮游生物為食",
+      "proposed": "主要以甲殼類等底棲小動物為食",
+      "evidence": "BBC Science Focus；Wikipedia Psychrolutes microporos（ambush predator）。",
+      "confidence": "medium"
+    },
+    {
+      "index": 138,
+      "id": "blobfish",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "主食為小甲殼類、海螺、海膽等底棲無脊椎動物及腐肉，宜作肉食性（或腐食性），不是雜食性。",
+      "current": "雜食性",
+      "proposed": "肉食性",
+      "evidence": "BBC Science Focus；Wikipedia Psychrolutes microporos；EOL。",
+      "confidence": "medium"
+    },
+    {
+      "index": 139,
+      "id": "giant-tube-worm",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "Riftia pachyptila 生長極快（可達每年85公分）、壽命短（約數年至十餘年）；「活達250年」是冷泉管蟲 Lamellibrachia luymesi 等長壽物種的數字，常被誤植。",
+      "current": "巨型管蟲生活在深海熱泉附近，可長達2公尺。牠們沒有消化系統，依靠共生細菌獲得營養。巨型管蟲的紅色血液含有血紅蛋白，用於運輸氧氣。牠們可以活達250年。",
+      "proposed": "巨型管蟲生活在深海熱泉附近，可長達2公尺。牠們沒有消化系統，依靠共生細菌獲得營養。巨型管蟲的紅色血液含有血紅蛋白，用於運輸氧氣。牠們生長迅速，壽命僅約數年至十餘年。",
+      "evidence": "Science 2001「Life in the Fast--and Slow--Lane」：grows rapidly but dies young https://www.science.org/content/article/life-fast-and-slow-lane ；Current Biology「Giant tubeworms」：Riftia grows fast and is short-lived，Lamellibrachia 才可達300年 https://www.sciencedirect.com/science/article/pii/S0960982213000742 ；Wikipedia Riftia（vent 環境通常<10年）。",
+      "confidence": "high"
+    },
+    {
+      "index": 139,
+      "id": "giant-tube-worm",
+      "field": "facts[3]",
+      "severity": "high",
+      "issue": "同 detailedDescription：「250年」是誤植自冷泉管蟲（Lamellibrachia）的壽命；Riftia 生長快、壽命短。",
+      "current": "可以活達250年",
+      "proposed": "生長迅速，壽命僅約數年至十餘年",
+      "evidence": "Science 2001；Current Biology 2013；Wikipedia Riftia Lifespan 段。",
+      "confidence": "high"
+    },
+    {
+      "index": 140,
+      "id": "sea-pig",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "海豬（Scotoplanes）是沉積物食性（deposit feeder），以管足／觸手攝取海底富含有機物的沉積物，不是濾食者；內文「以海底的有機物質為食」亦指此。",
+      "current": "濾食性",
+      "proposed": "沉積物食性",
+      "evidence": "EOL「Sea Pig」：feed on sediments／gulping down sediments rich in organic matter https://eol.org/pages/599675/articles 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 143,
+      "id": "wrasse",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "隆頭魚科多數為雌性先熟雌雄同體，但部分種類為雌雄異體（gonochoristic），並非「所有個體出生時都是雌性」；「最大的會變性」亦僅適用於部分種類。",
+      "current": "隆頭魚以其鮮豔的顏色和變性能力聞名，可長達60公分。牠們是珊瑚礁的清潔魚，會為其他魚類清理寄生蟲。隆頭魚是雌雄同體，所有個體出生時都是雌性。最大的會變性為雄性。",
+      "proposed": "隆頭魚以其鮮豔的顏色和變性能力聞名，可長達60公分。牠們是珊瑚礁的清潔魚，會為其他魚類清理寄生蟲。隆頭魚大多為雌雄同體，許多種類出生時為雌性，最大的個體會變性為雄性。",
+      "evidence": "Murdoch University 論文引 Sadovy de Mitcheson & Liu (2008)：some labrid species are gonochoristic https://researchrepository.murdoch.edu.au/id/eprint/7379/2/02Whole.pdf 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 144,
+      "id": "goatfish",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "Upeneichthys porosus 是西南太平洋溫帶／亞熱帶種，分布於紐西蘭北部（含 Kermadec 群島）與澳洲諾福克島，不是「熱帶海洋」。",
+      "current": "熱帶海洋",
+      "proposed": "紐西蘭北部與澳洲諾福克島海域",
+      "evidence": "Fishes of Australia：Norfolk Island, northern New Zealand incl. Kermadec Islands；inhabits sand patches around reefs to 100 m https://fishesofaustralia.net.au/home/species/5514 。",
+      "confidence": "high"
+    },
+    {
+      "index": 144,
+      "id": "goatfish",
+      "field": "size",
+      "severity": "medium",
+      "issue": "Fishes of Australia 載 Upeneichthys porosus 最大 45 cm TL；本筆 size 寫 20-60cm（正文亦稱可長達60公分），超出所列最大值。",
+      "current": "20-60cm",
+      "proposed": "20-45cm",
+      "evidence": "Fishes of Australia Quick Facts：Max 45 cm TL https://fishesofaustralia.net.au/home/species/5514 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 144,
+      "id": "goatfish",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "同 size：本種最大 45 cm TL，正文「可長達60公分」超限。",
+      "current": "山羊魚以其鬍鬚聞名，可長達60公分。牠們用鬍鬚在沙中尋找食物，主要是無脊椎動物。山羊魚是底棲魚類，經常在沙質海底活動。牠們會改變顏色以適應環境。",
+      "proposed": "山羊魚以其鬍鬚聞名，可長達45公分。牠們用鬍鬚在沙中尋找食物，主要是無脊椎動物。山羊魚是底棲魚類，經常在沙質海底活動。牠們會改變顏色以適應環境。",
+      "evidence": "Fishes of Australia Quick Facts：Max 45 cm TL https://fishesofaustralia.net.au/home/species/5514 。",
+      "confidence": "medium"
+    }
+  ],
+  "uncertain": [
+    {
+      "index": 73,
+      "id": "indian-ocean-coral",
+      "field": "name",
+      "note": "「印度洋珊瑚」不是 Porites lutea（鐘形濱珊瑚／澄黃濱珊瑚）的通用中文名；此筆似以地區泛稱配單一代表種，建議交由分類審閱。"
+    },
+    {
+      "index": 81,
+      "id": "ice-algae",
+      "field": "conservation",
+      "note": "冰藻沒有 IUCN 評估，「易危」缺乏依據（或應作「資料不足」）；但屬泛稱，未列入 findings。"
+    },
+    {
+      "index": 90,
+      "id": "limpet",
+      "field": "habitat",
+      "note": "Lottiidae 為全球分布，「大西洋」偏窄；不確定是否刻意作區域代表。"
+    },
+    {
+      "index": 95,
+      "id": "giant-squid",
+      "field": "description",
+      "note": "「世界上最大的無脊椎動物」有爭議：大王魷魚（colossal squid, Mesonychoteuthis hamiltoni）更重、體長相近；巨型魷魚常稱最長。可改「最大的無脊椎動物之一」。"
+    },
+    {
+      "index": 96,
+      "id": "portuguese-man-of-war",
+      "field": "detailedDescription",
+      "note": "「毒液可以致人死亡」偏強：僧帽水母刺傷極痛，但致死非常罕見；另「由多個個體組成的群落」或宜作「群體」。"
+    },
+    {
+      "index": 100,
+      "id": "vampire-squid",
+      "field": "detailedDescription",
+      "note": "「翻轉身體露出刺」：翻出的是觸腕上的 cirri（肉刺狀突起），非真正硬刺。"
+    },
+    {
+      "index": 101,
+      "id": "angelfish",
+      "field": "detailedDescription",
+      "note": "「以藻類和浮游生物為食」：多數蓋刺魚主食海綿、被囊動物等底棲無脊椎動物，僅少數（如 Genicanthus）食浮游生物。"
+    },
+    {
+      "index": 104,
+      "id": "barracuda",
+      "field": "detailedDescription",
+      "note": "「經常成群攻擊魚群」：成體多獨居，幼魚才成群，建議改「幼魚成群」。"
+    },
+    {
+      "index": 117,
+      "id": "comb-jelly",
+      "field": "detailedDescription",
+      "note": "「發光的櫛板」：櫛板主要靠纖毛衍射產生彩虹光澤（iridescence）；部分櫛水母另有生物發光，但非櫛板本身。"
+    },
+    {
+      "index": 119,
+      "id": "grenadier",
+      "field": "name",
+      "note": "「鼠尾魚」宜作「鼠尾鱈」（Macrouridae 中文科名鼠尾鱈科）。"
+    },
+    {
+      "index": 120,
+      "id": "fangtooth",
+      "field": "name",
+      "note": "「牙齒魚」為直譯；中文標準名多作「角高體金眼鯛」（台灣）或「尖牙魚」。"
+    },
+    {
+      "index": 121,
+      "id": "spiny-lobster",
+      "field": "conservation",
+      "note": "Palinuridae 無整科 IUCN 等級；同資料 #219「岩龍蝦」（Palinuridae）標「普遍」，與本筆「易危」矛盾。"
+    },
+    {
+      "index": 123,
+      "id": "king-crab",
+      "field": "conservation",
+      "note": "Lithodidae 無整科 IUCN 評估；紅帝王蟹（Paralithodes camtschaticus）為 Not Evaluated。「易危」依據不明。"
+    },
+    {
+      "index": 123,
+      "id": "king-crab",
+      "field": "description",
+      "note": "「可長達1.8公尺」實為腿展（size 欄已寫「腿展可達1.8m」），正文宜補「腿展」以免誤解為體長（description、detailedDescription、facts[0]）。"
+    },
+    {
+      "index": 125,
+      "id": "parrotfish",
+      "field": "conservation",
+      "note": "Scarinae 無整科 IUCN 等級，「易危」依據不明（部分種 VU、多數 LC）。"
+    },
+    {
+      "index": 125,
+      "id": "parrotfish",
+      "field": "detailedDescription",
+      "note": "「可以控制珊瑚生長」語意不明；鸚哥魚主要藉啃食藻類維持珊瑚礁（也會生物侵蝕珊瑚），或應作「控制藻類生長」。"
+    },
+    {
+      "index": 125,
+      "id": "parrotfish",
+      "field": "diet",
+      "note": "鸚哥魚多為草食性（啃食藻類），部分食珊瑚；「雜食性」未必準確。"
+    },
+    {
+      "index": 138,
+      "id": "blobfish",
+      "field": "detailedDescription",
+      "note": "「身體呈膠狀以適應壓力」：膠狀組織主要提供浮力（無魚鰾），未必是壓力適應；說法常見但欠精確。"
+    },
+    {
+      "index": 139,
+      "id": "giant-tube-worm",
+      "field": "depth",
+      "note": "Riftia pachyptila 常見於東太平洋隆起約 2,500–2,630 m；depth 欄 1500-2500m 或偏低，未確定是否概括範圍。"
+    },
+    {
+      "index": 143,
+      "id": "wrasse",
+      "field": "description",
+      "note": "「牠們是珊瑚礁的清潔魚」以偏概全：僅部分隆頭魚（如裂唇魚屬）是清潔魚；facts[0]/[3] 同。"
+    },
+    {
+      "index": 143,
+      "id": "wrasse",
+      "field": "size",
+      "note": "隆頭魚科最大可達約 2m（曲紋唇魚）；「可長達60公分」低估科級上限。"
+    },
+    {
+      "index": 144,
+      "id": "goatfish",
+      "field": "name",
+      "note": "「山羊魚」是 Goatfish 的直譯／俗稱；中文標準名多作「羊魚」或「鬚鯛」（秋姑魚）。"
+    },
+    {
+      "index": 74,
+      "id": "sardine",
+      "field": "diet",
+      "note": "沙丁魚為濾食性浮游生物食者，「雜食性」不精確；同類多筆（鯷魚、鯡魚、飛魚）皆用「雜食性」，可能是統一寫法。"
+    }
+  ]
+}

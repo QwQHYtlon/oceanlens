@@ -1,0 +1,325 @@
+{
+ "reviewer": "taxonomy",
+ "slice": "all 356 records; scientificName field (349 present + 7 missing)",
+ "reviewed": 349,
+ "coverage": {
+  "recordsTotal": 356,
+  "namesPresent": 349,
+  "namesMissing": 7,
+  "namesChecked": 349,
+  "gbifMatches": 349,
+  "gbifAccepted": 331,
+  "gbifSynonym": 3,
+  "gbifNoMatch": 15,
+  "wormsChecked": 342,
+  "wormsNoRecord": 7,
+  "findings": 10,
+  "changesProposed": 8,
+  "duplicatesFlagged": 2,
+  "uncertain": 15,
+  "note": "GBIF Backbone matched all 349 present names (331 ACCEPTED, 3 SYNONYM, 15 no-match group names checked against WoRMS/iNat). WoRMS REST verified 342/349 (7 empty replies: amazon-river-dolphin, electric-eel, great-egret, grey-heron, hydra, sea-snake, seagull; these were assessed from GBIF/iNat/literature). All 356 records reviewed. No repo files edited. 3 GBIF SYNONYM records resolved: goatfish accepted-name change; Bryde's whale and Dumbo octopus kept (WoRMS conflicts/GBIF backbone conflict). 7 missing names: 6 proposals + 1 left absent (ice-algae). Also flagged 2 species-level duplicate pairs. Rank levels follow iNaturalist (declared source of names) where WoRMS/GBIF differ.",
+  "missingNamesProposed": 6,
+  "missingNamesLeftAbsent": 1
+ },
+ "findings": [
+  {
+   "index": 75,
+   "id": "indian-ocean-octopus",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Missing name. Record is a generic Indian Ocean octopus (octopus traits only), no species-level characters. Use order Octopoda (all octopuses); do not invent a species.",
+   "current": null,
+   "proposed": {
+    "name": "Octopoda",
+    "rank": "order"
+   },
+   "evidence": "WoRMS AphiaID 459 Octopoda accepted (https://www.marinespecies.org/aphia.php?p=taxdetails&id=459); GBIF usageKey 459 accepted; iNat taxon 47458 Octopoda (Octopuses). Broad group is defensible; genus Octopus would be narrower and cannot be inferred.",
+   "confidence": "medium-high"
+  },
+  {
+   "index": 78,
+   "id": "indian-ocean-tuna",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Missing name. Record is a generic Indian Ocean tuna (1-2 m, fast, migratory, sushi); no species characters. Use genus Thunnus (true tunas); Scombridae would also include mackerels and is broader than 'tuna'.",
+   "current": null,
+   "proposed": {
+    "name": "Thunnus",
+    "rank": "genus"
+   },
+   "evidence": "GBIF usageKey 2373932 Thunnus accepted (https://www.gbif.org/species/2373932), family Scombridae; Indian Ocean tuna fisheries target Thunnus albacares/T. obesus plus Katsuwonus pelamis (skipjack). No single species can be inferred; genus-level is the most defensible taxon.",
+   "confidence": "medium"
+  },
+  {
+   "index": 79,
+   "id": "indian-ocean-mollusk",
+   "field": "scientificName",
+   "severity": "high",
+   "issue": "Missing name. Record explicitly covers molluscs broadly (shellfish, octopus, squid); assign phylum Mollusca.",
+   "current": null,
+   "proposed": {
+    "name": "Mollusca",
+    "rank": "phylum"
+   },
+   "evidence": "GBIF usageKey 52 Mollusca accepted (https://www.gbif.org/species/52); WoRMS AphiaID 51 Mollusca accepted. Record detailedDescription: '印度洋的軟體動物包括貝類、章魚、烏賊等'.",
+   "confidence": "high"
+  },
+  {
+   "index": 269,
+   "id": "fireworks-jellyfish",
+   "field": "scientificName",
+   "severity": "high",
+   "issue": "Missing name. 'Fireworks Jellyfish' is the established common name of the deep-sea hydrozoan Halitrephes maasi; translucent body, fine marginal tentacles, deep sea and blue bioluminescent display on contact all fit.",
+   "current": null,
+   "proposed": {
+    "name": "Halitrephes maasi",
+    "rank": "species"
+   },
+   "evidence": "WoRMS AphiaID 117622 Halitrephes maasi accepted (https://www.marinespecies.org/aphia.php?p=taxdetails&id=117622); GBIF usageKey 2269548 accepted; iNat taxon 668207; E/V Nautilus 'fireworks jellyfish' at 1225 m, Revillagigedo (https://www.core77.com/posts/71373). Note it is a hydrozoan (family Halicreatidae), not a scyphozoan.",
+   "confidence": "high"
+  },
+  {
+   "index": 281,
+   "id": "sea-fan-coral",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Missing name. Record describes a generic gorgonian sea fan ('柳珊瑚的一種') in the Indo-Pacific. Use family Gorgoniidae (sea fans); order Malacalcyonacea would be the safe broader alternative.",
+   "current": null,
+   "proposed": {
+    "name": "Gorgoniidae",
+    "rank": "family"
+   },
+   "evidence": "WoRMS AphiaID 125275 Gorgoniidae accepted, order Malacalcyonacea (https://www.marinespecies.org/aphia.php?p=taxdetails&id=125275); GBIF usageKey 8198 accepted; iNat taxon 120131 Gorgoniidae (15,093 obs). Sea fans also occur in Plexauridae, so family is a representative broad assignment, not species-specific.",
+   "confidence": "medium-high"
+  },
+  {
+   "index": 214,
+   "id": "spotted-eel",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Missing name. 'Spotted eel' is ambiguous across several morays (Gymnothorax moringa, G. meleagris, G. chlorostigma, Scuticaria tigrina, etc.). No species is defensible, but the record's reef-crevice, nocturnal, fish/invertebrate-eating eel is a moray: family Muraenidae.",
+   "current": null,
+   "proposed": {
+    "name": "Muraenidae",
+    "rank": "family"
+   },
+   "evidence": "WoRMS AphiaID 125431 Muraenidae accepted (https://www.marinespecies.org/aphia.php?p=taxdetails&id=125431); GBIF usageKey 2953; iNat 47313. 'Spotted eel' is a FishBase/Wikipedia alternate common name for several morays (e.g. Gymnothorax moringa, G. meleagris, G. chlorostigma) and also for Anguilla reinhardtii; reef/nocturnal/crevice description points to Muraenidae. If species-level only is acceptable, leave absent instead.",
+   "confidence": "medium"
+  },
+  {
+   "index": 144,
+   "id": "goatfish",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Current species name is a junior subjective synonym: Upeneichthys porosus (Cuvier, 1829) = Upeneichthys lineatus (Bloch & Schneider, 1801) in WoRMS/FishBase/GBIF/ITIS. If a species is kept, use U. lineatus. Because the record is generic 'Goatfish', family Mullidae is also defensible (and would avoid the iNat/AFD vs WoRMS conflict).",
+   "current": {
+    "name": "Upeneichthys porosus",
+    "rank": "species"
+   },
+   "proposed": {
+    "name": "Upeneichthys lineatus",
+    "rank": "species"
+   },
+   "evidence": "WoRMS AphiaID 315889 = junior subjective synonym of U. lineatus (AphiaID 283081) https://www.marinespecies.org/aphia.php?p=taxdetails&id=315889 ; GBIF acceptedUsageKey 2396825; FishBase and ITIS TSN 169464 treat U. porosus as invalid junior synonym. Counter-evidence: iNat still accepts U. porosus (taxon 1316675, 'Goatfish', 616 obs) and Australian Faunal Directory accepts it (https://biodiversity.org.au/afd/taxa/37ecd782-8137-4f16-bd44-55babdf9060e), so confidence is medium; family Mullidae is the conflict-free fallback.",
+   "confidence": "medium"
+  },
+  {
+   "index": 2,
+   "id": "jellyfish",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Group-level name too narrow for its own copy: Scyphozoa = true jellyfish only, but the record's facts cite box jellyfish (Cubozoa, '箱水母的毒液...') and the immortal jellyfish (Hydrozoa: Turritopsis dohrnii). Use Medusozoa (subphylum) to cover Scyphozoa + Cubozoa + Hydrozoa + Staurozoa.",
+   "current": {
+    "name": "Scyphozoa",
+    "rank": "class"
+   },
+   "proposed": {
+    "name": "Medusozoa",
+    "rank": "subphylum"
+   },
+   "evidence": "WoRMS AphiaID 1740301 Medusozoa subphylum accepted, includes Scyphozoa/Cubozoa/Hydrozoa https://www.marinespecies.org/aphia.php?p=taxdetails&id=1740301 ; iNat 48332 Scyphozoa = 'True Jellies'; GBIF usageKey 352 Scyphozoa. Record has separate box-jellyfish (#116) and mentions box jelly + Turritopsis (#265) in facts. Alternative: Cnidaria (phylum) is too broad (includes corals/anemones).",
+   "confidence": "medium-high"
+  },
+  {
+   "index": 47,
+   "id": "bowhead-whale",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Duplicate species-level record: #91 arctic-right-whale ('Arctic Right Whale', 北極露脊鯨) has the identical scientific name Balaena mysticetus and is the same species; 'Arctic right whale' is an alternate common name for bowhead whale. Keep one record (recommended: keep #47 bowhead-whale) and merge/retire #91.",
+   "current": {
+    "name": "Balaena mysticetus",
+    "rank": "species"
+   },
+   "proposed": "merge/retire #91 arctic-right-whale as duplicate of #47 bowhead-whale (same species, Balaena mysticetus)",
+   "evidence": "speciesScientificNames: arctic-right-whale and bowhead-whale both Balaena mysticetus, species. WoRMS AphiaID 137087 Balaena mysticetus accepted; iNat 41645. 'Arctic right whale' is a common name for bowhead whale; #91 content also describes bowhead (copy-2 treats it as B. mysticetus and proposes LC). If a distinct right whale is wanted, Eubalaena japonica (North Pacific) or E. australis (Southern) would be a different species, not 'Arctic'.",
+   "confidence": "high"
+  },
+  {
+   "index": 211,
+   "id": "royal-gamma",
+   "field": "scientificName",
+   "severity": "medium",
+   "issue": "Duplicate species-level record: #211 royal-gamma (皇家伽馬魚 / 'Royal Gamma') and #333 royal-gramma (皇家絲鱸 / 'Royal Gramma') are both Gramma loreto. Keep one (recommended #333, which has the correct English 'Royal Gramma') and merge/retire #211. 'Royal Gamma' is a misspelling of Royal Gramma (copy-3 already reports the #211 englishName typo).",
+   "current": {
+    "name": "Gramma loreto",
+    "rank": "species"
+   },
+   "proposed": "merge/retire #211 royal-gamma as duplicate of #333 royal-gramma (same species, Gramma loreto); if kept, English should be 'Royal Gramma'",
+   "evidence": "speciesScientificNames: royal-gamma and royal-gramma both Gramma loreto, species. WoRMS AphiaID 280889 Gramma loreto accepted; iNat 47280; FishBase common name Royal Gramma. Duplicate pair computed over all 349 names (only other species-level duplicate pair is Balaena mysticetus).",
+   "confidence": "high"
+  }
+ ],
+ "duplicates": [
+  {
+   "species": "Balaena mysticetus",
+   "records": [
+    {
+     "index": 47,
+     "id": "bowhead-whale",
+     "name": "弓頭鯨",
+     "englishName": "Bowhead Whale"
+    },
+    {
+     "index": 91,
+     "id": "arctic-right-whale",
+     "name": "北極露脊鯨",
+     "englishName": "Arctic Right Whale"
+    }
+   ],
+   "recommendation": "Merge/retire #91; 'Arctic right whale' is an alternate name for bowhead whale. Keep #47."
+  },
+  {
+   "species": "Gramma loreto",
+   "records": [
+    {
+     "index": 211,
+     "id": "royal-gamma",
+     "name": "皇家伽馬魚",
+     "englishName": "Royal Gamma"
+    },
+    {
+     "index": 333,
+     "id": "royal-gramma",
+     "name": "皇家絲鱸",
+     "englishName": "Royal Gramma"
+    }
+   ],
+   "recommendation": "Merge/retire #211; keep #333 (correct English spelling 'Royal Gramma'; #211 English name is a typo)."
+  }
+ ],
+ "uncertain": [
+  {
+   "id": "brydes-whale",
+   "field": "scientificName",
+   "note": "KEEP. WoRMS World Cetacea Database lists Balaenoptera brydei Olsen, 1913 as 'taxon inquirendum' (AphiaID 242603, https://www.marinespecies.org/aphia.php?p=taxdetails&id=242603), not a clear synonym. GBIF treats it as subspecies Balaenoptera edeni brydei; SMM 2024 recognises one species B. edeni with provisional subspecies B. edeni/brydei; Lin et al. 2025 (Mol Biol Evol, PMID 40973465) supports reinstating B. brydei as a species. iNat accepts B. brydei (1453916) separately from B. edeni (41558). Genuinely unresolved: keep and note; no change."
+  },
+  {
+   "id": "dumbo-octopus",
+   "field": "scientificName",
+   "note": "KEEP. Grimpoteuthidae is accepted by WoRMS/MolluscaBase (AphiaID 153104, https://www.marinespecies.org/aphia.php?p=taxdetails&id=153104) and iNat (1505228); recent papers use family Grimpoteuthidae (e.g. PMC8063452). GBIF backbone is self-conflicting: one usageKey 4357125 is SYNONYM of Opisthoteuthidae (acceptedUsageKey 6833) while other GBIF Grimpoteuthidae records are ACCEPTED. GBIF flag is a backbone artefact; do not change."
+  },
+  {
+   "id": "ice-algae",
+   "field": "scientificName",
+   "note": "LEAVE ABSENT. 'Ice algae' is an ecological assemblage/community term, not a taxon; Arctic sea-ice algae are dominated by diatoms but also include dinoflagellates, chrysophytes, prasinophytes etc. No single taxon is defensible. If forced, Bacillariophyceae/Bacillariophyta (diatoms, class/phylum) covers the main component only; not proposed."
+  },
+  {
+   "id": "spotted-eel",
+   "field": "scientificName",
+   "note": "Proposed Muraenidae (family) in findings, medium confidence. If lead requires species-level evidence, leave absent: 'Spotted eel' is used for multiple species (Gymnothorax moringa, G. meleagris, G. chlorostigma, Scuticaria tigrina, Anguilla reinhardtii). No species can be selected from the generic copy."
+  },
+  {
+   "id": "sea-snake",
+   "field": "rank",
+   "note": "KEEP Hydrophiini (tribe): valid tribe for viviparous sea snakes (Elapidae: Hydrophiinae: Hydrophiini), used in Sanders et al. 2010 J Evol Biol (PMID 21077974). It is not in WoRMS/GBIF backbones (GBIF no match) but is not wrong. If a backbone-indexed name is preferred, Hydrophiinae (subfamily, WoRMS AphiaID 413301) is broader and includes sea kraits."
+  },
+  {
+   "id": "copepod",
+   "field": "rank",
+   "note": "RANK AUTHORITY CONFLICT: current subclass matches iNat (121643, 'Copepoda' subclass); GBIF and WoRMS (AphiaID 1080) treat Copepoda as class. Dataset header says names/ranks resolved from iNaturalist, so keep 'subclass' unless the project standard is WoRMS. Do not change without a taxonomy-authority policy."
+  },
+  {
+   "id": "barnacle",
+   "field": "rank",
+   "note": "RANK AUTHORITY CONFLICT: current infraclass matches iNat (210289 Cirripedia infraclass); WoRMS (AphiaID 1082) ranks Cirripedia subclass (under class Thecostraca); GBIF has no match. Keep unless switching to WoRMS rank policy."
+  },
+  {
+   "id": "coral",
+   "field": "rank",
+   "note": "RANK AUTHORITY CONFLICT: current class matches iNat (47533) and GBIF (206); WoRMS now ranks Anthozoa as subphylum (AphiaID 1292). Keep class per iNat/GBIF; no clear error."
+  },
+  {
+   "id": "greater-flamingo",
+   "field": "scientificName",
+   "note": "KEEP Phoenicopterus roseus. WoRMS (AphiaID 212709) treats it as unaccepted synonym of Phoenicopterus ruber, but IOC/Clements/iNat 73222 recognise Greater Flamingo P. roseus as a valid species separate from American Flamingo P. ruber. WoRMS bird coverage is lagging; do not change."
+  },
+  {
+   "id": "goose-barnacle",
+   "field": "scientificName",
+   "note": "KEEP. WoRMS status 'alternative representation' resolves to Lepas (Lepas) anserifera (same species, subgenus formatting); GBIF/iNat accept Lepas anserifera. No change."
+  },
+  {
+   "id": "sea-apple",
+   "field": "scientificName",
+   "note": "KEEP. WoRMS has a homonym: Pseudocolochirus Deichmann, 1930 unaccepted, valid Pseudocolochirus Pearson, 1910 (AphiaID 205176). Current genus name is correct; no change."
+  },
+  {
+   "id": "seagrass",
+   "field": "scientificName",
+   "note": "Current Halophila (genus) is only one seagrass genus; record is a generic seagrass account (flowering marine plants, seagrass beds). Seagrasses are polyphyletic (Alismatales: Hydrocharitaceae, Posidoniaceae, Zosteraceae, Cymodoceaceae), so no single clean taxon. Not changed; possible broad alternative Alismatales (order) but includes freshwater plants."
+  },
+  {
+   "id": "shrimp",
+   "field": "scientificName",
+   "note": "Current Palaemonidae (family) is narrower than the generic 'Shrimp' copy (caridean shrimp only; shrimp span several decapod groups). Potential broader replacement Caridea (infraorder) or Decapoda (order); not changed without clear target."
+  },
+  {
+   "id": "pipefish",
+   "field": "scientificName",
+   "note": "Current Syngnathiformes (order) covers seahorses, pipefish, seadragons etc.; copy is about pipefish specifically (Syngnathidae family). More precise = Syngnathidae. Broad group name is not automatically an error; left unchanged."
+  },
+  {
+   "id": "limpet",
+   "field": "scientificName",
+   "note": "Current Lottiidae (family) is one true-limpet family, copy is generic 'limpet' (Patellogastropoda); also record habitat says 大西洋. Possibly over-specific; no high-confidence single replacement."
+  }
+ ],
+ "crossChecksForCopyReviewers": [
+  {
+   "id": "black-sea-bream",
+   "note": "Record 黑鯛/黑格/磯釣 + 西北太平洋 matches Acanthopagrus schlegelii, not European Spondyliosoma cantharus. If copy reviewers keep 黑鯛 as the subject, scientificName should become Acanthopagrus schlegelii."
+  },
+  {
+   "id": "yellowtail-damselfish",
+   "note": "Copy (deep-blue body, yellow tail, 6-10 cm, Indo-Pacific) matches Chrysiptera parasema; current Microspathodon chrysurus is Caribbean."
+  },
+  {
+   "id": "neon-goby",
+   "note": "Elacatinus oceanops is western Atlantic; record says 熱帶太平洋 (habitat likely wrong, or name misapplied)."
+  },
+  {
+   "id": "red-coral",
+   "note": "Corallium rubrum is Mediterranean/E Atlantic; record 太平洋 — copy-1 has already corrected habitat."
+  },
+  {
+   "id": "staghorn-coral / finger-coral / lettuce-coral / sea-whip / yellowtail-damselfish",
+   "note": "Species assigned are Caribbean (A. cervicornis, P. porites, A. agaricites, L. setacea, M. chrysurus) while record habitat says 印度-太平洋; likely copy-vs-name mismatch for copy reviewers (or broaden to genus)."
+  },
+  {
+   "id": "indian-ocean-coral",
+   "note": "'Indian Ocean Coral' generic record assigned Porites lutea; copy-2 already notes the generic name mismatch."
+  },
+  {
+   "id": "horseshoe-crab",
+   "note": "Chinese 美洲鱟 suggests Limulus polyphemus but scientificName is family Limulidae (includes Asian species); copy-1 noted."
+  },
+  {
+   "id": "giant-clam",
+   "note": "Copy describes Tridacna gigas (1.2 m, 200 kg) but name is subfamily Tridacninae; copy-1 recommends species-level Tridacna gigas and CR status — taxonomy supports species-level if record is T. gigas."
+  },
+  {
+   "id": "yellow-croaker",
+   "note": "Copy-1 suggests species-level Larimichthys crocea; taxonomy agrees (record is 大黃魚, 80 cm) — genus-level Larimichthys also includes 小黃魚 L. polyactis."
+  }
+ ]
+}

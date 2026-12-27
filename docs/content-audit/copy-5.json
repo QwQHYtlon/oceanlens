@@ -1,0 +1,411 @@
+{
+  "reviewer": "copy-5",
+  "slice": "289-356",
+  "reviewed": 68,
+  "findings": [
+    {
+      "index": 334,
+      "id": "mako-shark",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "尖吻鯖鯊（Isurus oxyrinchus）IUCN 全球評估為 Endangered（EN，2019），並非「易危」（VU）。",
+      "current": "易危",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List 2019: Isurus oxyrinchus, Endangered A2bd, e.T39341A2903170: https://www.iucnredlist.org/species/39341/2903170 ；Wikipedia Shortfin mako shark status=EN: https://en.wikipedia.org/wiki/Shortfin_mako_shark",
+      "confidence": "high"
+    },
+    {
+      "index": 351,
+      "id": "elkhorn-coral",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "麋角珊瑚（Acropora palmata）IUCN 全球評估為 Critically Endangered（CR），非「瀕危」（EN）。",
+      "current": "瀕危",
+      "proposed": "極危",
+      "evidence": "Wikipedia Elkhorn coral: status=CR, IUCN 2008 e.T133006A3536699: https://en.wikipedia.org/wiki/Elkhorn_coral",
+      "confidence": "high"
+    },
+    {
+      "index": 352,
+      "id": "pillar-coral",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "柱珊瑚（Dendrogyra cylindrus）IUCN 2022 評估為 Critically Endangered（CR），非「易危」（VU）。",
+      "current": "易危",
+      "proposed": "極危",
+      "evidence": "Wikipedia Pillar coral: status=CR, IUCN 2022 e.T133124A129721366: https://en.wikipedia.org/wiki/Pillar_coral",
+      "confidence": "high"
+    },
+    {
+      "index": 354,
+      "id": "lettuce-coral",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "萵苣珊瑚（Agaricia agaricites）IUCN 2022 評估為 Vulnerable（VU），非「無危」（LC）。",
+      "current": "無危",
+      "proposed": "易危",
+      "evidence": "Wikipedia Agaricia agaricites: status=VU, IUCN 2022 e.T133535A165937610: https://en.wikipedia.org/wiki/Agaricia_agaricites",
+      "confidence": "high"
+    },
+    {
+      "index": 332,
+      "id": "coral-grouper",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "珊瑚石斑（Cephalopholis miniata）IUCN 2018 評估為 Least Concern（LC），非「易危」（VU）。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "Wikipedia Coral grouper: status=LC, IUCN 2018 e.T132732A100455926: https://en.wikipedia.org/wiki/Coral_grouper",
+      "confidence": "high"
+    },
+    {
+      "index": 340,
+      "id": "harp-seal",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "豎琴海豹（Pagophilus groenlandicus）於 IUCN 2025 年 10 月更新由 Least Concern 改列 Near Threatened（NT），現行全球等級為「近危」，非「無危」。",
+      "current": "無危",
+      "proposed": "近危",
+      "evidence": "IUCN 2025 assessment e.T41671A280391816, NT: https://www.iucnredlist.org/species/41671/280391816 ；Wikidata/Wikipedia Harp seal status=NT: https://en.wikipedia.org/wiki/Harp_seal ；IUCN 2025-10 press release: https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list",
+      "confidence": "high"
+    },
+    {
+      "index": 306,
+      "id": "hawaiian-monk-seal",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "夏威夷僧海豹（Neomonachus schauinslandi）2024 年 IUCN 重新評估為 Vulnerable（VU, D1），非「極危」（CR）。",
+      "current": "極危",
+      "proposed": "易危",
+      "evidence": "IUCN 2024 assessment e.T13654A272355581: https://www.iucnredlist.org/species/13654/272355581 ；Wikipedia Hawaiian monk seal status=VU: https://en.wikipedia.org/wiki/Hawaiian_monk_seal ；夏威夷州 DAR 亦稱 2024 年 reassessment 降為 Vulnerable。",
+      "confidence": "high"
+    },
+    {
+      "index": 306,
+      "id": "hawaiian-monk-seal",
+      "field": "description",
+      "severity": "high",
+      "issue": "承上：現行 IUCN 等級為易危（VU，2024 評估），內文「極度瀕危」已不符，且「極度瀕危」不是本資料庫的標準等級用語（應作「易危」）。",
+      "current": "夏威夷僧海豹是極度瀕危的熱帶海豹，全球數量很少。",
+      "proposed": "夏威夷僧海豹是易危的熱帶海豹，全球數量很少。",
+      "evidence": "同 conservation 欄：IUCN 2024 評估 VU D1；本資料其他 VU 記錄用「易危」。",
+      "confidence": "high"
+    },
+    {
+      "index": 306,
+      "id": "hawaiian-monk-seal",
+      "field": "facts[0]",
+      "severity": "high",
+      "issue": "承上：conservation 應為「易危」（IUCN 2024 VU），fact 的「極度瀕危」須同步改「易危」。",
+      "current": "極度瀕危的熱帶海豹",
+      "proposed": "易危的熱帶海豹",
+      "evidence": "同 conservation 欄：IUCN 2024 評估 VU D1。",
+      "confidence": "high"
+    },
+    {
+      "index": 353,
+      "id": "finger-coral",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "指珊瑚（Porites porites）分布於加勒比海與西大西洋（另西非沿岸），不在印度-太平洋；「印度-太平洋」是錯的。",
+      "current": "印度-太平洋",
+      "proposed": "西大西洋",
+      "evidence": "Wikipedia Porites porites: \"found in the Caribbean Sea and western Atlantic Ocean and also along the coast of West Africa\": https://en.wikipedia.org/wiki/Porites_porites ；GBIF 出現紀錄集中於 VI、CO、PR、US、MX、CU、BS、KY、JM、BZ 等西大西洋國家。",
+      "confidence": "high"
+    },
+    {
+      "index": 354,
+      "id": "lettuce-coral",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "萵苣珊瑚（Agaricia agaricites）是加勒比海／西大西洋種，不在印度-太平洋。",
+      "current": "印度-太平洋",
+      "proposed": "西大西洋",
+      "evidence": "GBIF Agaricia agaricites 紀錄集中於 CO、VI、US、PR、MX、CW、CU、BR 等加勒比海/西大西洋；Wikipedia Agaricia agaricites: https://en.wikipedia.org/wiki/Agaricia_agaricites",
+      "confidence": "high"
+    },
+    {
+      "index": 356,
+      "id": "sea-whip",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "海鞭（Leptogorgia setacea）分布於西大西洋／加勒比海，不在印度-太平洋。",
+      "current": "印度-太平洋",
+      "proposed": "西大西洋",
+      "evidence": "GBIF Leptogorgia setacea 出現紀錄：US 300、BR 112、CO 46、VE 5、GP 4、GY 3（皆西大西洋）：https://www.gbif.org/species/2264122",
+      "confidence": "high"
+    },
+    {
+      "index": 307,
+      "id": "steller-sea-lion",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "「北大平洋」為錯字，同筆 facts[2] 與 habitat 均作「北太平洋」；應改「北太平洋」。",
+      "current": "北海獅雄性體型明顯大於雌性，頸部有鬃毛。牠們在北大平洋沿岸活動，以魚類和頭足類為食。",
+      "proposed": "北海獅雄性體型明顯大於雌性，頸部有鬃毛。牠們在北太平洋沿岸活動，以魚類和頭足類為食。",
+      "evidence": "同筆 facts[2]「北太平洋沿岸活動」、habitat「北太平洋」；Eumetopias jubatus 分布北太平洋。",
+      "confidence": "high"
+    },
+    {
+      "index": 312,
+      "id": "banded-sea-krait",
+      "field": "name",
+      "severity": "high",
+      "issue": "「青環海蛇」是 Hydrophis cyanocinctus 的標準中文名；本筆學名 Laticauda colubrina 的台灣標準名是「黃唇青斑海蛇」（又名藍灰扁尾海蛇）。",
+      "current": "青環海蛇",
+      "proposed": "黃唇青斑海蛇",
+      "evidence": "TaiCOL 黃唇青斑海蛇 Laticauda colubrina: https://taicol.tw/taxon/t0027338 ；TaiCOL 青環海蛇 Hydrophis cyanocinctus: https://taicol.tw/taxon/t0029777 ；Wikipedia 青環海蛇條目亦指 Hydrophis cyanocinctus。",
+      "confidence": "high"
+    },
+    {
+      "index": 303,
+      "id": "elephant-seal",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "象海豹屬 Mirounga 包含北象海豹（北太平洋）與南象海豹（南大洋）；把整屬寫成「北太平洋」遺漏南象海豹。",
+      "current": "北太平洋",
+      "proposed": "全球海洋",
+      "evidence": "Wikipedia Elephant seal: genus Mirounga includes northern (N Pacific) and southern (Southern Ocean) species: https://en.wikipedia.org/wiki/Elephant_seal ；GBIF Mirounga 紀錄大量來自 AQ、AU、TF、GS、ZA 等南半球。",
+      "confidence": "high"
+    },
+    {
+      "index": 326,
+      "id": "kelp",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "海帶目 Laminariales（kelp）分布於全球溫帶與極地沿岸（北大西洋、南美、南非、澳紐皆有），不是只限北太平洋。",
+      "current": "北太平洋",
+      "proposed": "全球溫帶與極地海洋",
+      "evidence": "Wikipedia Kelp: \"grows ... under shallow temperate and Arctic oceans\"，並列舉 Macrocystis（南北美、南非）、Alaria（North Atlantic）等：https://en.wikipedia.org/wiki/Kelp ；GBIF 紀錄見 US、AU、GB、CL、SE、NO、NZ。",
+      "confidence": "high"
+    },
+    {
+      "index": 355,
+      "id": "fire-coral",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "火珊瑚屬 Millepora 分布於全球熱帶／亞熱帶三大洋（印度洋、太平洋、大西洋與加勒比海），「印度-太平洋」過窄。",
+      "current": "印度-太平洋",
+      "proposed": "全球熱帶海洋",
+      "evidence": "Wikipedia Fire coral: found on reefs in tropical/subtropical waters of the Indian, Pacific and Atlantic oceans and Caribbean Sea: https://en.wikipedia.org/wiki/Fire_coral",
+      "confidence": "high"
+    },
+    {
+      "index": 300,
+      "id": "finless-porpoise",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "江豚屬 Neophocaena 分布於印度洋與太平洋沿岸及長江，不只「西北太平洋」。",
+      "current": "西北太平洋",
+      "proposed": "印度-太平洋",
+      "evidence": "Wikipedia Finless porpoise: \"native to the Indian and Pacific oceans, as well as the freshwater habitats of the Yangtze River basin\": https://en.wikipedia.org/wiki/Finless_porpoise ；GBIF 紀錄見 BD、IN、IQ、VN 等印度洋周邊。",
+      "confidence": "medium"
+    },
+    {
+      "index": 311,
+      "id": "yellow-bellied-sea-snake",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "黃腹海蛇分布於全球熱帶海域（大西洋除外），包含東太平洋；「印度-太平洋」遺漏東太平洋。",
+      "current": "印度-太平洋",
+      "proposed": "全球熱帶海洋（大西洋除外）",
+      "evidence": "Wikipedia Yellow-bellied sea snake: \"found in tropical oceanic waters around the world except for the Atlantic Ocean\": https://en.wikipedia.org/wiki/Yellow-bellied_sea_snake ；GBIF 紀錄見 MX、CR、PA、EC 等東太平洋。",
+      "confidence": "medium"
+    },
+    {
+      "index": 321,
+      "id": "arctic-tern",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "北極燕鷗在北極繁殖、南極越冬，屬全球遷徙海鳥；habitat 只寫「北冰洋」與同筆內文「在北極繁殖，南極越冬」矛盾。",
+      "current": "北冰洋",
+      "proposed": "全球海洋",
+      "evidence": "同筆 description「每年在南北極之間遷徙」「在北極繁殖，南極越冬」；Wikipedia Arctic tern: https://en.wikipedia.org/wiki/Arctic_tern",
+      "confidence": "medium"
+    },
+    {
+      "index": 347,
+      "id": "greater-flamingo",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "大紅鸛分布於非洲、南歐、中東、南亞等舊大陸淺水／潟湖環境，不是「熱帶海洋」。",
+      "current": "熱帶海洋",
+      "proposed": "非洲、南歐與南亞",
+      "evidence": "Wikipedia Greater flamingo: Northern and Sub-Saharan Africa, Indian subcontinent, Central Asia, Middle East, Mediterranean Southern Europe: https://en.wikipedia.org/wiki/Greater_flamingo ；GBIF 紀錄見 ES、FR、PT、IN、ZA、IT 等。",
+      "confidence": "medium"
+    },
+    {
+      "index": 316,
+      "id": "little-blue-penguin",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "小藍企鵝分布於澳洲與紐西蘭沿岸（同筆內文亦如此寫），「澳洲海洋」遺漏紐西蘭。",
+      "current": "澳洲海洋",
+      "proposed": "澳洲與紐西蘭",
+      "evidence": "同筆 detailedDescription「分布在澳洲和紐西蘭沿岸」；Wikipedia Little penguin: originates from New Zealand and Australia: https://en.wikipedia.org/wiki/Little_penguin",
+      "confidence": "medium"
+    },
+    {
+      "index": 320,
+      "id": "great-frigatebird",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "軍艦鳥（Fregata minor）除熱帶太平洋外亦分布印度洋與南大西洋；「熱帶太平洋」過窄。",
+      "current": "熱帶太平洋",
+      "proposed": "熱帶海洋",
+      "evidence": "Wikipedia Great frigatebird: major nesting populations in tropical Pacific, Indian Ocean (Seychelles, Mauritius), tiny population South Atlantic: https://en.wikipedia.org/wiki/Great_frigatebird",
+      "confidence": "medium"
+    },
+    {
+      "index": 340,
+      "id": "harp-seal",
+      "field": "habitat",
+      "severity": "medium",
+      "issue": "豎琴海豹分布於北大西洋與北冰洋（同筆 description 與 facts[3] 均如此寫），habitat 只寫「北大西洋」。",
+      "current": "北大西洋",
+      "proposed": "北大西洋與北冰洋",
+      "evidence": "同筆 description「生活於北大西洋與北冰洋」、facts[3]「北大西洋與北冰洋」；IUCN 分布含北冰洋。",
+      "confidence": "medium"
+    },
+    {
+      "index": 346,
+      "id": "crown-of-thorns-starfish",
+      "field": "facts[1]",
+      "severity": "high",
+      "issue": "「身上有有毒棘刺」連續兩個「有」為重複錯字（有＋有毒）；同筆 description 作「身上布滿有毒的棘刺」。",
+      "current": "身上有有毒棘刺",
+      "proposed": "身上布滿有毒棘刺",
+      "evidence": "同筆 description「以珊瑚蟲為食，身上布滿有毒的棘刺」；原句「有有毒」讀來重複。",
+      "confidence": "high"
+    },
+    {
+      "index": 316,
+      "id": "little-blue-penguin",
+      "field": "size",
+      "severity": "high",
+      "issue": "小藍企鵝（Eudyptula minor）是體型最小的企鵝，成鳥身高約 30–33 公分，不是 35–45 公分；同筆內文「身高只有約 40 公分」亦錯。",
+      "current": "35-45cm",
+      "proposed": "30-33cm",
+      "evidence": "Wikipedia Little penguin: \"typically grow to between 30 and 33 cm tall\": https://en.wikipedia.org/wiki/Little_penguin ；EOL 同；NIWA: \"30 cm tall\"。",
+      "confidence": "high"
+    },
+    {
+      "index": 316,
+      "id": "little-blue-penguin",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "承上：小藍企鵝成鳥身高約 30–33 公分（約 30 公分），非「約 40 公分」。",
+      "current": "小藍企鵝身高只有約 40 公分，白天出海捕魚，黃昏回到岸邊巢穴。牠們分布在澳洲和紐西蘭沿岸。",
+      "proposed": "小藍企鵝身高只有約 30 公分，白天出海捕魚，黃昏回到岸邊巢穴。牠們分布在澳洲和紐西蘭沿岸。",
+      "evidence": "Wikipedia Little penguin: 30–33 cm tall；NIWA: 30 cm tall。",
+      "confidence": "high"
+    },
+    {
+      "index": 332,
+      "id": "coral-grouper",
+      "field": "size",
+      "severity": "medium",
+      "issue": "珊瑚石斑（Cephalopholis miniata）最大體長 50 公分（FishBase；臺灣魚類資料庫亦記 50cm），記錄的 40–60cm 上限超出。",
+      "current": "40-60cm",
+      "proposed": "30-50cm",
+      "evidence": "FishBase Cephalopholis miniata: Max length 50.0 cm TL, common length 30.0 cm: https://www.fishbase.se/summary/Cephalopholis-miniata.html ；臺灣魚類資料庫 體長 50cm: https://fishdb.sinica.edu.tw/taxon/382517-fishdb",
+      "confidence": "medium"
+    },
+    {
+      "index": 332,
+      "id": "coral-grouper",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "珊瑚石斑體色為橙紅到紅褐色（身上有亮藍色小點），不是「橄欖綠到紅褐色」。",
+      "current": "珊瑚石斑身體呈橄欖綠到紅褐色，布滿藍色小點。牠們埋伏在珊瑚礁間，以魚類和甲殼類為食，是重要的漁業物種。",
+      "proposed": "珊瑚石斑身體呈橙紅到紅褐色，布滿藍色小點。牠們埋伏在珊瑚礁間，以魚類和甲殼類為食，是重要的漁業物種。",
+      "evidence": "Wikipedia Coral grouper: \"orange-red to reddish brown with many small bright blue spots\": https://en.wikipedia.org/wiki/Coral_grouper ；FishBase 同。",
+      "confidence": "medium"
+    },
+    {
+      "index": 336,
+      "id": "bluespotted-stingray",
+      "field": "size",
+      "severity": "medium",
+      "issue": "藍斑條尾魟（Taeniura lymma）體盤寬最大約 35 公分，記錄 30–50cm 上限超出。",
+      "current": "30-50cm",
+      "proposed": "30-35cm",
+      "evidence": "Wikipedia Bluespotted ribbontail ray: \"not exceeding 35 cm in width\": https://en.wikipedia.org/wiki/Bluespotted_ribbontail_ray ；農業知識入口網 藍斑條尾魟「最大體長可達35公分」: https://kmweb.moa.gov.tw/subject/subject.php?id=48707",
+      "confidence": "medium"
+    }
+  ],
+  "uncertain": [
+    {
+      "index": 344,
+      "id": "black-lionfish",
+      "field": "name",
+      "note": "FishBase 與 iNaturalist 均查無「Black Lionfish」標準俗名；「black lionfish」只見於水族貿易，指 Pterois volitans 的深色型。中文「黑獅子魚」在國家教育研究院樂詞網對應 Liparis niger（獅子魚科的黑獅子魚，非 Pterois）。若此筆是屬級代表 Pterois，宜作「獅子魚 / Lionfish」；未列為確定修正。"
+    },
+    {
+      "index": 345,
+      "id": "zebra-clownfish",
+      "field": "name",
+      "note": "FishBase 查無「Zebra Clownfish」、iNaturalist 亦無此俗名；Amphiprion 屬通稱 clownfish／海葵魚。此筆為屬級記錄但用了非標準的「斑馬小丑魚／Zebra Clownfish」，可能是自創名；建議「海葵魚（小丑魚）/ Clownfish」，或指定真正物種。"
+    },
+    {
+      "index": 336,
+      "id": "bluespotted-stingray",
+      "field": "detailedDescription",
+      "note": "「藍色斑點在受驚時會更明顯」未找到可靠來源；文獻只說亮藍斑點是警戒色（aposematic）。不確定是否應刪改成「亮藍斑點是警戒色」。"
+    },
+    {
+      "index": 346,
+      "id": "crown-of-thorns-starfish",
+      "field": "conservation",
+      "note": "SeaLifeBase 列 Acanthaster planci 為 IUCN Not Evaluated（NE）；「無危」看似無依據，但資料庫對不少未評估種也用「無危」，故未列入 findings。"
+    },
+    {
+      "index": 339,
+      "id": "spotted-lagoon-jellyfish",
+      "field": "conservation",
+      "note": "Mastigias papua 未見 IUCN 全球評估（GBIF/其他資料庫列 Not Evaluated）；「無危」缺依據。"
+    },
+    {
+      "index": 331,
+      "id": "mandarin-fish",
+      "field": "size",
+      "note": "FishBase 與 EOL 記 Synchiropus splendidus 最大 7 cm，記錄「6-8cm」略超上限；可考慮改 5-7cm（差異小，未列 findings）。"
+    },
+    {
+      "index": 317,
+      "id": "rockhopper-penguin",
+      "field": "conservation",
+      "note": "Eudyptes 屬包含多種冠企鵝，IUCN 等級不一（南跳岩企鵝 VU、北跳岩企鵝 EN、馬可羅尼企鵝 LC 等），屬級的單一「易危」難以代表全屬。"
+    },
+    {
+      "index": 324,
+      "id": "sargassum",
+      "field": "detailedDescription",
+      "note": "同段用「它」而全文其他藻類記錄均用「牠們」；植物用「它」本身不算錯，僅為人稱一致性問題。"
+    },
+    {
+      "index": 325,
+      "id": "sea-lettuce",
+      "field": "name",
+      "note": "台灣「石蓴」通常對應 Ulva lactuca；Ulva rigida 的 FAO 中文名為「硬石蓴」。若要求精確可改「硬石蓴」，但「石蓴」作為 Ulva 屬泛稱亦可接受。"
+    },
+    {
+      "index": 326,
+      "id": "kelp",
+      "field": "name",
+      "note": "「海帶」通常指 Saccharina japonica，而本筆學名為海帶目 Laminariales（kelp，包含多種大型褐藻）。屬泛稱可接受，但若要精確可作「海帶類／大型褐藻」。"
+    },
+    {
+      "index": 344,
+      "id": "black-lionfish",
+      "field": "description",
+      "note": "若 name 改為 Pterois 屬的「獅子魚」，description 的「黑獅子魚」及「深色身體」係深色型描述，宜一併改為泛指獅子魚。"
+    },
+    {
+      "index": 345,
+      "id": "zebra-clownfish",
+      "field": "description",
+      "note": "若 name 改為小丑魚屬通稱，description 的「斑馬小丑魚」及「黑白相間條紋」只適用部分 Amphiprion（如 A. polymnus、A. clarkii），宜改為泛指小丑魚與海葵共生。"
+    }
+  ]
+}

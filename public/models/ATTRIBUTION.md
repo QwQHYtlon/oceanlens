@@ -337,7 +337,7 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 北極燕鷗 | `seagull.glb` | Poly by Google CC-BY 3.0 |
 | 燕鷗 | `seagull.glb` | Poly by Google CC-BY 3.0 |
 | 北大西洋露脊鯨 | `bowhead-whale.glb` | 3D Assets CC0 |
-| 北極露脊鯨 | `bowhead-whale.glb` | 3D Assets CC0 |
+| 北太平洋露脊鯨 | `bowhead-whale.glb` | 3D Assets CC0（代表模型） |
 | 夏威夷僧海豹 | `harbor-seal.glb` | 3D Assets CC0 |
 | 髯海豹 | `grey-seal.glb` | 3D Assets CC0 |
 
@@ -396,7 +396,7 @@ Dina3D 模型依 MIT 授權散布，完整授權文字見 `LICENSE-Dina3D.txt`�
 | 扳機魚 | `boxfish.glb` | Quaternius CC0 |
 | 刺尾魚 | `tang.glb` | Quaternius CC0 |
 | 皇帝神仙魚 | `butterflyfish.glb` | Quaternius CC0 |
-| 皇家伽馬魚 | `royal-gramma.glb` | Quaternius CC0 |
+| 黑頂藍紋鱸 | `royal-gramma.glb` | Quaternius CC0（代表模型） |
 | 斑點鰻 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
 | 園鰻 | `moray-eel.glb` | Poly by Google CC-BY 3.0 |
 | 海蕁麻 | `lions-mane-jellyfish.glb` | 3D Assets CC0 |

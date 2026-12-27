@@ -13,6 +13,7 @@
 - **互動式海洋深度探索** - 探索不同深度的海洋環境與生物（含 3D 場景）
 - **海洋生物資料庫** - 356 種海洋生物；`/species` 提供大型中英文搜尋、主要分類與進階篩選、4／2／1 欄卡片，以及由既有 GLB 渲染的物種縮圖與詳細介紹；可用愛心收藏物種，並以「我的收藏」篩選；登入後可同步到其他裝置（未登入時儲存在本機瀏覽器）
 - **最近瀏覽與學習進度** - 打開物種詳情時自動記錄本機瀏覽順序；`/species` 提供「最近瀏覽」篩選（依觀看順序）與「N 種已探索」進度；`/account` 顯示探索進度條、最近瀏覽摘要、查看最近瀏覽與清除紀錄。目前只存此裝置 localStorage，跨裝置同步尚未實作
+- **內容校對（2026-12-27）** - 逐筆校對 356 筆物種資料、355 個學名與科普文案：2 組重複 species-rank 記錄改為黑頂藍紋鱸與北太平洋露脊鯨、13 個學名新增或更新、50 個保育標籤與多項事實／分布／體型修正；詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)
 - **海洋生物詳情** - `/species/:id` 採 60／40 雙欄：大型 3D 模型檢視器（拖曳旋轉、縮放、Auto Rotate、Reset Camera、**真實尺寸對照**），右側完整呈現中英文名稱、學名、生物分類、棲息深度、棲息環境、食性與科普介紹；檢視器會標示掃描標本／專屬模型／代表模型，頁面下方提供相關物種
 - **海洋生態模擬實驗室** - `/simulation` 以三項環境控制、動態海洋視覺化、Live Metrics 與 Before／After 比較呈現模型回應，底部以 Recharts 繪製四張參數曲線；可儲存情境（本機，最多 10 個）、載入重播、以 URL 分享及匯出 JSON 報告；所有數據明確標示為模擬推演，不是真實監測
 - **AI 科普助手** - `/ai` 左側對話、右側知識推薦；包含 Welcome Screen、Suggested Questions、訊息時間戳、Loading Indicator 與探索入口。DeepSeek API 已接上，回覆以 **SSE 逐字串流**顯示，串流中可「停止」並保留已收到的部分內容；未設定金鑰時會明確顯示示範模式，使用策劃好的海洋 Mock 問答。對話紀錄先儲存在本機，登入後可透過 Supabase 跨裝置同步，並可用「清除對話」刪除
@@ -20,7 +21,7 @@
 - **3D 模型篩選** - 海洋生物頁可只看有專用 GLB 的物種，卡片會標示「3D 模型」與模型渲染縮圖；縮圖載入失敗時自動退回原本的 emoji
 - **3D 模型圖鑑** - `/3d-models` 集結所有可旋轉的物種模型，支援搜尋、分類與模型精確度篩選（掃描標本／專屬模型／代表模型）與載入更多
 - **模型導覽** - 物種詳情頁可跳到上一個／下一個 3D 模型，或返回 3D 圖鑑
-- **模型精確度與尺度標示** - 356 種全部有 GLB，但僅 4 種為掃描標本、150 種為專屬模型、202 種為代表模型；詳情頁、3D 圖鑑、AR Hub 與 AR 資訊卡都會清楚標示。預設展示比例已正規化，另提供 3D 真實尺寸對照與 8th Wall 的 AR Real Size 1:1。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)
+- **模型精確度與尺度標示** - 356 種全部有 GLB，但僅 4 種為掃描標本、149 種為專屬模型、203 種為代表模型；詳情頁、3D 圖鑑、AR Hub 與 AR 資訊卡都會清楚標示。預設展示比例已正規化，另提供 3D 真實尺寸對照與 8th Wall 的 AR Real Size 1:1。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)
 - **Supabase 帳號與雲端同步** - `/account` 提供 Email／密碼註冊、登入與登出；收藏與 AI 對話跨裝置同步，並以 Row Level Security 保護每位使用者自己的資料。未登入時仍使用本機模式。
 - **WebAR 探索體驗** - `/ar` AR 入口可選擇 6 種展示生物、預覽 3D 模型並開啟 AR；物種詳情頁提供「進入 AR 體驗」入口與明確的開發狀態。4 個珊瑚 + 352 個低多邊形物種已接入專用 GLB；8th Wall 模式提供 **Real Size 1:1** 與自動觀察距離
 - **行動首頁效能** - 手機／reduced-motion／省流量先顯示 2D 座頭鯨海報，按「載入互動 3D 模型」才下載 Three.js；桌面自動載入。移除遠端 CJK 字體、改用行動版圖片並在手機停用 backdrop-filter。2026-12-26 Lighthouse mobile：Performance 38→58–61、LCP 8.5→2.7–2.9s、bytes 2.48MB→398KB（見 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)）
@@ -61,7 +62,7 @@
 
 ## 3D / AR 模型精確度
 
-- **現況**：356 種物種、150 個 GLB；4 個掃描標本、150 個專屬模型、202 個代表模型，67 組模型為多物種共用。預設展示比例已正規化，另提供真實尺寸對照模式。
+- **現況**：356 種物種、150 個 GLB；4 個掃描標本、149 個專屬模型、203 個代表模型，67 組模型為多物種共用。預設展示比例已正規化，另提供真實尺寸對照模式。
 - **UI 揭露**：物種詳情 3D 檢視器、`/3d-models` 精確度篩選、AR Hub 與 AR 資訊卡都會顯示精度等級與「代表模型」說明。
 - **真實尺寸對照**：3D 檢視器可切換以成人 1.7m 或 30cm／3cm／3mm 尺標對照的等比例模式；8th Wall AR 可切換 Real Size 1:1（依相機 FOV 自動調整觀察距離）。比較時使用 `species.size` 區間上限；7 種群落尺度物種停用。
 - **完整審計、代表模型分布與升級順序**：[docs/3D_MODEL_ACCURACY.md](docs/3D_MODEL_ACCURACY.md)
@@ -177,7 +178,7 @@ npm run preview
 ```bash
 npm run lint      # ESLint
 npm run validate  # 生物／模擬／導覽資料驗證
-npm test          # Node 內建 test runner（92 個）
+npm test          # Node 內建 test runner（95 個）
 npm run check     # lint + validate + unit tests + build
 npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能回歸）
 ```
@@ -189,7 +190,7 @@ npm run test:e2e  # build + Playwright E2E（15 個，含 axe 無障礙與效能
 
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
-3. `npm run check`（lint、資料驗證、92 個 Node 測試、build）
+3. `npm run check`（lint、資料驗證、95 個 Node 測試、build）
 4. `npx playwright test`（15 個 Playwright E2E，含 axe 無障礙與效能回歸）
 5. 失敗時上傳 `playwright-report/` 與 `test-results/`
 
@@ -341,13 +342,13 @@ VITE_SUPABASE_ANON_KEY=你的 anon public key
 
 第十六批：麋角珊瑚、柱珊瑚、指珊瑚、萵苣珊瑚、火珊瑚、海鞭、真海豚、條紋海豚、中華白海豚、環斑海豹、塞鯨、布氏鯨（部分使用相近物種代表）。
 
-第十七批：遠洋白鰭鯊、大青鯊、人字蝶、八帶蝶魚、北極燕鷗、燕鷗、北大西洋露脊鯨、北極露脊鯨、夏威夷僧海豹、髯海豹（使用相近物種模型代表）。
+第十七批：遠洋白鰭鯊、大青鯊、人字蝶、八帶蝶魚、北極燕鷗、燕鷗、北大西洋露脊鯨、北太平洋露脊鯨、夏威夷僧海豹、髯海豹（使用相近物種模型代表）。
 
 第十八批：海月水母、巨型魷魚、海兔、聖誕樹管蟲、深海等足類、太平洋巨型章魚、華麗墨魚、海牛、北海獅、海狗、躄魚、旗魚（多數使用相近物種代表）。
 
 第十九批：鮃魚、鰨魚、鰈魚、鰩魚、吉他魟、管口魚、䲗魚、單棘魨、沙丁魚、鯷魚、鯡魚、象牙鷗（使用相近物種代表）。
 
-第二十批：鮪魚、正鰹、扳機魚、刺尾魚、皇帝神仙魚、皇家伽馬魚、斑點鰻、園鰻、海蕁麻、螳螂蝦、羽海星、招潮蟹（使用相近物種代表）。
+第二十批：鮪魚、正鰹、扳機魚、刺尾魚、皇帝神仙魚、黑頂藍紋鱸、斑點鰻、園鰻、海蕁麻、螳螂蝦、羽海星、招潮蟹（使用相近物種代表）。
 
 第二十一批：長鰭鮪、大目鮪、印度洋金槍魚、鰹魚、竹筴魚、蛇鰻、電鰩、冠海豹、偽虎鯨、江豚、北極海星、北極海葵（使用相近物種代表）。
 
@@ -699,12 +700,13 @@ npm run dev
 
 ## 目前限制
 
-- **3D 模型**：4 個珊瑚使用掃描 GLB，150 種使用專屬低多邊形模型，202 種使用代表模型（以相近物種示意）；預設展示比例已正規化，3D 檢視器可切換真實尺寸對照（以體長區間上限與成人／尺標比較；7 種群落尺度物種停用）。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
+- **3D 模型**：4 個珊瑚使用掃描 GLB，149 種使用專屬低多邊形模型，203 種使用代表模型（以相近物種示意）；預設展示比例已正規化，3D 檢視器可切換真實尺寸對照（以體長區間上限與成人／尺標比較；7 種群落尺度物種停用）。詳見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 - **AR 模型**：356 種全部都有 AR 模型資料與 GLB；採代表模型者已在詳情頁標示。8th Wall 追蹤模式提供 Real Size 1:1 與依相機 FOV 計算的觀察距離；其他 AR 備援模式維持展示比例。AR Hub 在手機／reduced-motion／saveData 先顯示靜態預覽，按鈕才載入 3D 預覽（AR 啟動不受影響）。
 - **WebAR**：主要使用 8th Wall 6DoF SLAM 世界追蹤，Android Chrome 與 iPhone Safari 都可用；若引擎載入失敗才退回 WebXR / AR Quick Look / 相機平面預覽。8th Wall 引擎由 CDN 載入，首次啟動需下載；地面追蹤以水平面為主，anchor 不會跨重新載入保存。Real Size 1:1 的自動取景以 8th Wall 為準，尚待 Android／iPhone 實機驗證。
 - **AI 助手**：DeepSeek API 已於 Vercel 設定並啟用（`/api/chat` 回報 `configured: true`、`provider: "deepseek"`），`stream: true` 使用 SSE 逐字回覆；另支援智譜 GLM（`AI_PROVIDER=zhipu` 或只設定 `ZHIPU_API_KEY`），共用相同 SSE 協議與海洋主題限制。智譜路徑已以 mock 上游測試，尚未以真實金鑰線上驗證。未設定金鑰或 API 不可用時退回策劃好的示範模式；串流中斷會保留已收到的部分內容並顯示錯誤。`vite dev`／`npm run preview` 內建 `/api/chat` demo stub（configured:false）；要測真實 API 請用 `vercel dev`。
 - **後端 / 資料庫**：Supabase Auth 與 `user_state` 收藏／對話同步已設定並使用中；模擬情境、最近瀏覽與探索進度目前只存在瀏覽器本機（localStorage），尚未同步到 Supabase。
 - **無障礙**：axe 自動化檢查涵蓋 10 條路由與主要動態狀態（WCAG 2.1 A/AA + best-practice，含 heading-order）；2026-12-26 修掉 3D 圖鑑／物種列表缺 h2 的標題層級問題。尚未完成鍵盤、螢幕閱讀器與 200% 縮放的完整人工審查。
+- **內容校對**：2026-12-27 完成 AI 輔助編輯校對（GBIF／WoRMS／iNaturalist／Wikipedia 交叉核對），詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)。這不是具名海洋生物學家審定：`ice-algae` 尚無學名、類群層級保育標籤為概略、`red-coral` 的掃描模型與物種不一致、約 96 條 uncertain 仍待專家複審。
 
 ### 首頁效能（Lighthouse）
 - 2026-12-26 以 Lighthouse 13.9.1 行動版量測首頁：**Performance 38 → 58–61**、LCP **8.5s → 2.7–2.9s**、總下載量 **2.48MB → 398KB**（同一台機器、同一 preview 設定；desktop Performance 63）。
@@ -721,11 +723,11 @@ npm run dev
 ## 尚未完成 / 建議下一步
 
 1. **帳號與資料持久化**：Supabase 登入與收藏／對話雲端同步已完成並於線上驗證；最近瀏覽與探索進度已可本機持久化；模擬情境、最近瀏覽與探索進度的跨裝置同步尚未實作。
-2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 202 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
+2. **3D / AR 模型精確度**：已加入精度分級、3D 圖鑑篩選、AR 資訊揭露、3D 真實尺寸對照與 AR Real Size 1:1；實際替換 203 個代表模型仍需取得物種專屬 CC0／CC-BY 模型或進行掃描，優先順序見 [`docs/3D_MODEL_ACCURACY.md`](docs/3D_MODEL_ACCURACY.md)。
 3. **AR 多機型 QA**：Playwright 已覆蓋手機 AR 權限閘門、AR Hub 與桌面 QR fallback；Android／iPhone 實機、WebXR／AR Quick Look 備援、低階手機效能與不同光線仍待實測（清單：[`docs/QA_CHECKLIST.md`](docs/QA_CHECKLIST.md)）。Real Size 1:1 的自動取景、大尺度模型（如藍鯨約 65m）與相機 FOV 差異也需實機校正。
 4. **測試與 CI**：已加入 15 個 Playwright E2E（含 axe 與效能）與 GitHub Actions CI；Lighthouse mobile：首頁 Performance 38→58–61、物種詳情 47→78、AR Hub 68→73、Explore 67→74；首頁 TBT 仍待解。所有受測頁面 accessibility 100；AI 本機 demo stub 讓 Best Practices 96→100。尚無 AR 實機自動化、Lighthouse CI 門檻、人工螢幕閱讀器審查與 Supabase 登入 E2E。
 5. **模擬實驗室**：已提供本機情境庫（最多 10 個）、URL 分享、JSON 匯出與載入重播；仍為前端簡化公式推演，尚未提供跨裝置同步、圖片／影片匯出或公式校準。
-6. **內容校對**：356 種生物資料、學名與科普文案建議再做一輪專業審校。
+6. **內容校對**：已於 2026-12-27 做一輪 AI 輔助編輯校對（124 筆紀錄、50 個保育標籤、13 個學名新增／更新；2 組重複記錄改為新物種），詳見 [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md)。仍建議海洋生物學家、分類學者與台灣科普編輯複審：`ice-algae` 學名、類群層級保育標籤、`red-coral` 掃描模型、約 96 條 uncertain 備註。
 7. **AI 進階功能**：DeepSeek 已線上接通並支援 SSE 逐字串流、停止生成與保留部分回覆；智譜 GLM 已實作可切換供應商並通過 mock 測試，待有金鑰時線上實測。
 
 ## 授權

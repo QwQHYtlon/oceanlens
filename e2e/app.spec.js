@@ -62,7 +62,7 @@ test('species detail exposes model accuracy and true-size comparison', async ({ 
 
 test('3D model gallery filters by model accuracy', async ({ page }) => {
   await page.goto('/3d-models');
-  await expect(page.locator('.models-page__note')).toContainText('202 種使用代表模型');
+  await expect(page.locator('.models-page__note')).toContainText('203 種使用代表模型');
   await expect(page.locator('.models-page__count')).toContainText('顯示 356 個模型');
 
   await page.locator('[data-accuracy-filter="scan"]').click();
@@ -71,10 +71,10 @@ test('3D model gallery filters by model accuracy', async ({ page }) => {
   await expect(page.locator('[data-accuracy-filter="scan"]')).toHaveAttribute('aria-pressed', 'true');
 
   await page.locator('[data-accuracy-filter="dedicated"]').click();
-  await expect(page.locator('.models-page__count')).toContainText('顯示 150 個模型');
+  await expect(page.locator('.models-page__count')).toContainText('顯示 149 個模型');
 
   await page.locator('[data-accuracy-filter="representative"]').click();
-  await expect(page.locator('.models-page__count')).toContainText('顯示 202 個模型');
+  await expect(page.locator('.models-page__count')).toContainText('顯示 203 個模型');
   await expect(page.locator('.species-card')).toHaveCount(24);
 });
 

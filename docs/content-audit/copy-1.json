@@ -1,0 +1,796 @@
+{
+  "reviewer": "copy-1",
+  "slice": "1-72",
+  "reviewed": 72,
+  "findings": [
+    {
+      "index": 2,
+      "id": "jellyfish",
+      "field": "description",
+      "severity": "high",
+      "issue": "簡體字「脑」混入繁體文案，應作「腦」。",
+      "current": "沒有大脑、心臟或骨骼",
+      "proposed": "沒有大腦、心臟或骨骼",
+      "evidence": "OpenCC 簡繁檢查；同句其餘「心臟」均為繁體。",
+      "confidence": "high"
+    },
+    {
+      "index": 2,
+      "id": "jellyfish",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "簡體字「脑」混入繁體文案，應作「腦」。",
+      "current": "沒有大脑、心臟、骨骼或呼吸系統",
+      "proposed": "沒有大腦、心臟、骨骼或呼吸系統",
+      "evidence": "OpenCC 簡繁檢查。",
+      "confidence": "high"
+    },
+    {
+      "index": 25,
+      "id": "seahorse",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "簡體字「儿」混入繁體文案，應作「兒」。",
+      "current": "雄性的育儿袋",
+      "proposed": "雄性的育兒袋",
+      "evidence": "OpenCC 簡繁檢查。",
+      "confidence": "high"
+    },
+    {
+      "index": 11,
+      "id": "whale-shark",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "「鯨鯨」是重複錯字，依上下文（鯨鯊的嘴巴寬達1.5公尺）應為「鯨鯊」。",
+      "current": "鯨鯨的嘴巴寬達1.5公尺",
+      "proposed": "鯨鯊的嘴巴寬達1.5公尺",
+      "evidence": "本記錄 name=鯨鯊、englishName=Whale Shark；全資料其餘均作「鯨鯊」。",
+      "confidence": "high"
+    },
+    {
+      "index": 42,
+      "id": "tiger-shark",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "本記錄是虎鯊（Galeocerdo cuvier），末句卻誤寫成另一物種「虎鯨」（Orcinus orca，本資料 #8）；應作「虎鯊」。",
+      "current": "虎鯨可以長達5公尺，是危險的鯊魚之一。",
+      "proposed": "虎鯊可以長達5公尺，是危險的鯊魚之一。",
+      "evidence": "本記錄 name=虎鯊、englishName=Tiger Shark、學名 Galeocerdo cuvier；#8 才是虎鯨。",
+      "confidence": "high"
+    },
+    {
+      "index": 52,
+      "id": "greenland-shark",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "本記錄是格陵蘭鯊（Somniosus microcephalus），句中卻寫成「格陵蘭鯨」；應作「格陵蘭鯊」。",
+      "current": "格陵蘭鯨可長達7公尺",
+      "proposed": "格陵蘭鯊可長達7公尺",
+      "evidence": "本記錄 name=格陵蘭鯊、englishName=Greenland Shark。",
+      "confidence": "high"
+    },
+    {
+      "index": 58,
+      "id": "yellow-croaker",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "「鳔」為簡體字，繁體應作「鰾」（魚鰾）。",
+      "current": "牠們有鳔，可以發出聲音進行溝通。",
+      "proposed": "牠們有鰾，可以發出聲音進行溝通。",
+      "evidence": "OpenCC 簡繁檢查；#58 與 #59 均誤用「鳔」。",
+      "confidence": "high"
+    },
+    {
+      "index": 58,
+      "id": "yellow-croaker",
+      "field": "facts[1]",
+      "severity": "high",
+      "issue": "「鳔」為簡體字，繁體應作「鰾」。",
+      "current": "有鳔可以發出聲音",
+      "proposed": "有鰾可以發出聲音",
+      "evidence": "OpenCC 簡繁檢查。",
+      "confidence": "high"
+    },
+    {
+      "index": 59,
+      "id": "small-yellow-croaker",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "「鳔」為簡體字，繁體應作「鰾」（魚鰾）。",
+      "current": "牠們有鳔，可以發出聲音進行溝通。",
+      "proposed": "牠們有鰾，可以發出聲音進行溝通。",
+      "evidence": "OpenCC 簡繁檢查。",
+      "confidence": "high"
+    },
+    {
+      "index": 59,
+      "id": "small-yellow-croaker",
+      "field": "facts[2]",
+      "severity": "high",
+      "issue": "「鳔」為簡體字，繁體應作「鰾」。",
+      "current": "有鳔可以發出聲音",
+      "proposed": "有鰾可以發出聲音",
+      "evidence": "OpenCC 簡繁檢查。",
+      "confidence": "high"
+    },
+    {
+      "index": 69,
+      "id": "atlantic-mackerel",
+      "field": "name",
+      "severity": "medium",
+      "issue": "「鲛」是簡體字；另外 Scomber scombrus（Atlantic Mackerel）的標準中文名是「大西洋鯖」（大西洋鯖魚／鯖魚），而「馬鮫」通常指馬鮫屬 Scomberomorus（例如大西洋馬鮫 S. cavalla），屬不同魚種。建議改名「大西洋鯖」，並同步修正描述。",
+      "current": "大西洋馬鲛",
+      "proposed": "大西洋鯖",
+      "evidence": "國立海洋生物博物館：Scomber scombrus 中文名「大西洋鯖」 https://helloocean.nmmba.gov.tw/nmmba_front/SpecimenDetail.aspx?id=60598 ；FishBase common names: 鯖(大西洋鯖) https://www.fishbase.ca/ComNames/CommonNameSummary.php?autoctr=186914 ；「大西洋馬鮫」對應 Scomberomorus cavalla（King Mackerel）。",
+      "confidence": "high"
+    },
+    {
+      "index": 69,
+      "id": "atlantic-mackerel",
+      "field": "description",
+      "severity": "high",
+      "issue": "沿「大西洋馬鲛」錯名：簡體「鲛」且 Scomber scombrus 應作「大西洋鯖」（見 name 欄）。",
+      "current": "大西洋馬鲛是游速極快的魚類，以其鮮豔的條紋聞名。牠們是重要的經濟魚類。",
+      "proposed": "大西洋鯖是游速極快的魚類，以其鮮豔的條紋聞名。牠們是重要的經濟魚類。",
+      "evidence": "同 name 欄：Scomber scombrus = 大西洋鯖。",
+      "confidence": "high"
+    },
+    {
+      "index": 69,
+      "id": "atlantic-mackerel",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "沿「大西洋馬鲛」錯名（本欄出現兩次）：簡體「鲛」且 Scomber scombrus 應作「大西洋鯖」。",
+      "current": "大西洋馬鲛是游速極快的魚類，可長達60公分。牠們以其鮮豔的條紋聞名，背部有深色條紋。大西洋馬鲛是重要的經濟魚類，富含Omega-3脂肪酸。牠們會進行長距離洄游。",
+      "proposed": "大西洋鯖是游速極快的魚類，可長達60公分。牠們以其鮮豔的條紋聞名，背部有深色條紋。大西洋鯖是重要的經濟魚類，富含Omega-3脂肪酸。牠們會進行長距離洄游。",
+      "evidence": "同 name 欄：Scomber scombrus = 大西洋鯖。",
+      "confidence": "high"
+    },
+    {
+      "index": 70,
+      "id": "north-atlantic-right-whale",
+      "field": "detailedDescription",
+      "severity": "low",
+      "issue": "引號後漏逗號；另 right whale 的 right 原意是「適合（捕獵）」，直譯「正確的鯨」語意不通，可作「最適合捕獵的鯨」。",
+      "current": "曾被稱為「正確的鯨」因為容易捕獵。",
+      "proposed": "曾被稱為「最適合捕獵的鯨」，因為容易捕獵。",
+      "evidence": "原句缺逗號（「」因為）；right whale 命名由來係捕鯨者視為「right whale to hunt」。",
+      "confidence": "high"
+    },
+    {
+      "index": 9,
+      "id": "humpback-whale",
+      "field": "description",
+      "severity": "high",
+      "issue": "座頭鯨胸鰭最長約 5 公尺（16 英尺），不是 15 公尺；15 公尺超過其體長（12–16m）。",
+      "current": "長達15公尺的胸鰭",
+      "proposed": "長達5公尺的胸鰭",
+      "evidence": "The Guardian 2019：flippers up to 5 metres (16ft) https://www.theguardian.com/environment/2019/oct/16/humpback-whales-recorded-using-huge-fins-to-forage ；Science：up to 5 m https://www.science.org/content/article/bingo-remarkable-first-humpback-whales-spied-using-their-fins-scoop-fish ；Wikipedia：flippers about one-third of body length (14–17 m)。",
+      "confidence": "high"
+    },
+    {
+      "index": 9,
+      "id": "humpback-whale",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "同一 15 公尺胸鰭錯誤；座頭鯨胸鰭最長約 5 公尺。",
+      "current": "長達15公尺的胸鰭",
+      "proposed": "長達5公尺的胸鰭",
+      "evidence": "同 description：The Guardian／Science 均作 up to 5 m；Wikipedia 稱約體長三分之一。",
+      "confidence": "high"
+    },
+    {
+      "index": 9,
+      "id": "humpback-whale",
+      "field": "facts[0]",
+      "severity": "high",
+      "issue": "座頭鯨胸鰭可達約 5 公尺，不是 15 公尺。",
+      "current": "擁有最長的胸鰭，可達15公尺",
+      "proposed": "擁有最長的胸鰭，可達5公尺",
+      "evidence": "The Guardian 2019 https://www.theguardian.com/environment/2019/oct/16/humpback-whales-recorded-using-huge-fins-to-forage ；Science 2019 https://www.science.org/content/article/bingo-remarkable-first-humpback-whales-spied-using-their-fins-scoop-fish 。",
+      "confidence": "high"
+    },
+    {
+      "index": 20,
+      "id": "nautilus",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "鸚鵡螺有眼睛（構造簡單的針孔眼，沒有晶狀體），並非「沒有眼睛」。",
+      "current": "牠們有90多條觸手，但沒有眼睛。",
+      "proposed": "牠們有90多條觸手，但眼睛構造簡單，是沒有晶狀體的針孔眼。",
+      "evidence": "Wikipedia Nautilus：nautiluses have a simple pinhole eye ... lacks a solid lens（https://en.wikipedia.org/wiki/Nautilus#Senses）。",
+      "confidence": "high"
+    },
+    {
+      "index": 22,
+      "id": "blue-ringed-octopus",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "藍環章魚的毒液本身就含河豚毒素（tetrodotoxin, TTX），說「毒液是河豚毒素的1000倍強」是把「毒性約為氰化物的1000倍」訛傳成河豚毒素。",
+      "current": "牠們的毒液是河豚毒素的1000倍強，目前沒有解毒劑。",
+      "proposed": "牠們的毒液含有河豚毒素（毒性約為氰化物的1000倍），目前沒有解毒劑。",
+      "evidence": "Australian Museum：venom is tetrodotoxin https://australian.museum/learn/animals/molluscs/blue-lined-octopus/ ；Natural History Museum：TTX is over 1,000 times more powerful than cyanide https://www.nhm.ac.uk/discover/pufferfish-underwater-balloon-of-death.html 。",
+      "confidence": "high"
+    },
+    {
+      "index": 22,
+      "id": "blue-ringed-octopus",
+      "field": "facts[0]",
+      "severity": "high",
+      "issue": "同 detailedDescription：毒液含河豚毒素，是「約為氰化物的1000倍」，不是「河豚毒素的1000倍」。",
+      "current": "毒液是河豚毒素的1000倍強",
+      "proposed": "毒液含河豚毒素，毒性約為氰化物的1000倍",
+      "evidence": "Australian Museum；Natural History Museum（TTX over 1,000 times more powerful than cyanide）。",
+      "confidence": "high"
+    },
+    {
+      "index": 35,
+      "id": "manatee",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "海牛有牙齒：成體沒有門牙與犬齒，只有一組會不斷替換的頰齒（磨牙），並非「沒有真正的牙齒」。",
+      "current": "海牛沒有真正的牙齒，只有不斷更換的磨牙。",
+      "proposed": "海牛沒有門牙和犬齒，只有不斷更換的頰齒。",
+      "evidence": "Wikipedia Manatee：adults have no incisor or canine teeth, just a set of cheek teeth, which are repeatedly replaced（https://en.wikipedia.org/wiki/Manatee#Teeth）。",
+      "confidence": "high"
+    },
+    {
+      "index": 35,
+      "id": "manatee",
+      "field": "facts[3]",
+      "severity": "high",
+      "issue": "同 detailedDescription：海牛有頰齒，只是沒有門牙和犬齒。",
+      "current": "沒有真正的牙齒",
+      "proposed": "沒有門牙和犬齒",
+      "evidence": "Wikipedia Manatee：no incisor or canine teeth, but cheek teeth are repeatedly replaced。",
+      "confidence": "high"
+    },
+    {
+      "index": 48,
+      "id": "walrus",
+      "field": "description",
+      "severity": "high",
+      "issue": "海象的獠牙用於上冰、維持冰洞、防禦與爭奪地位；動物學界已指出獠牙並非用來挖掘食物（挖食由吻部進行）。",
+      "current": "海象以其長長的獠牙聞名，用於在冰上爬行和挖掘食物。",
+      "proposed": "海象以其長長的獠牙聞名，用於在冰上爬行、維持冰洞和爭奪地位。",
+      "evidence": "Wikipedia Walrus：tusks used to haul out onto ice, form/maintain holes, fighting; \"Tusks were once thought to be used to dig out prey... the upper edge of the snout is used for digging\"（https://en.wikipedia.org/wiki/Walrus#Anatomy）。",
+      "confidence": "high"
+    },
+    {
+      "index": 48,
+      "id": "walrus",
+      "field": "detailedDescription",
+      "severity": "high",
+      "issue": "同 description：獠牙不用於挖掘食物，主要用於上冰、維持冰洞、防禦與爭奪地位。",
+      "current": "海象以其長達1公尺的獠牙聞名，用於在冰上爬行和挖掘食物。",
+      "proposed": "海象以其長達1公尺的獠牙聞名，用於在冰上爬行、維持冰洞和爭奪地位。",
+      "evidence": "Wikipedia Walrus：tusks once thought to dig prey, but snout is used for digging（https://en.wikipedia.org/wiki/Walrus#Anatomy）。",
+      "confidence": "high"
+    },
+    {
+      "index": 57,
+      "id": "red-coral",
+      "field": "diet",
+      "severity": "high",
+      "issue": "紅珊瑚（Corallium rubrum）沒有共生藻（zooxanthellae），是底棲懸浮食性（濾食）的八放珊瑚，不是靠共生藻光合作用。",
+      "current": "共生藻類光合作用",
+      "proposed": "濾食性",
+      "evidence": "CITES CoP14 Prop.21：Corallium spp. are benthic suspension feeders ... All species lack symbiotic algae in their tissues (azooxanthellate) https://cites.org/sites/default/files/eng/cop/14/prop/E14-P21.pdf ；EOL Red Coral https://eol.org/pages/46546888 。",
+      "confidence": "high"
+    },
+    {
+      "index": 57,
+      "id": "red-coral",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "紅珊瑚（Corallium rubrum）分布於地中海及鄰近的東大西洋（直布羅陀、葡萄牙南部、佛得角），不在太平洋。",
+      "current": "太平洋",
+      "proposed": "地中海與東大西洋",
+      "evidence": "EOL Red Coral：lives in the Mediterranean Sea and adjacent Eastern Atlantic Ocean https://eol.org/pages/46546888 ；Wikipedia Precious coral：mainly Mediterranean; also Atlantic sites near Gibraltar, Cape Verde, southern Portugal（https://en.wikipedia.org/wiki/Precious_coral）。",
+      "confidence": "high"
+    },
+    {
+      "index": 67,
+      "id": "european-lobster",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "歐洲龍蝦（Homarus gammarus）標準最大約 60 公分、5–6 公斤，不是 1 公尺、10 公斤。",
+      "current": "歐洲龍蝦是大型甲殼類動物，可長達1公尺，重達10公斤。",
+      "proposed": "歐洲龍蝦是大型甲殼類動物，可長達60公分，重達6公斤。",
+      "evidence": "Wikipedia Homarus gammarus：up to 60 cm and 5–6 kg https://en.wikipedia.org/wiki/Homarus_gammarus ；FAO：maximum 60 cm (5–6 kg) https://www.fao.org/fishery/docs/CDrom/ARTFIMED/ArtFiWeb/descript/Species/NEPHOGAM.HTML 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 67,
+      "id": "european-lobster",
+      "field": "size",
+      "severity": "medium",
+      "issue": "同上：歐洲龍蝦最大約 60 公分（30–60cm），非 30–100cm。",
+      "current": "30-100cm",
+      "proposed": "30-60cm",
+      "evidence": "Wikipedia Homarus gammarus：body length up to 60 cm https://en.wikipedia.org/wiki/Homarus_gammarus ；FAO max 60 cm。",
+      "confidence": "medium"
+    },
+    {
+      "index": 67,
+      "id": "european-lobster",
+      "field": "facts[0]",
+      "severity": "medium",
+      "issue": "同上：歐洲龍蝦最大約 60 公分，不是 1 公尺。",
+      "current": "可長達1公尺",
+      "proposed": "可長達60公分",
+      "evidence": "Wikipedia Homarus gammarus：up to 60 cm https://en.wikipedia.org/wiki/Homarus_gammarus ；FAO。",
+      "confidence": "medium"
+    },
+    {
+      "index": 4,
+      "id": "shark",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "「幾公里外的一滴血」是常見的鯊魚嗅覺迷思；鯊魚雖能偵測極低濃度血液，但並非能在數公里外偵測一滴血（受水流、方向影響）。",
+      "current": "牠們的嗅覺極其靈敏，可以偵測到幾公里外的一滴血。",
+      "proposed": "牠們的嗅覺極其靈敏，可以偵測到極低濃度的血液。",
+      "evidence": "BBC Science Focus：It is a myth that sharks can smell a single drop of blood from a mile away https://www.sciencefocus.com/the-human-body/how-do-sharks-smell-blood-underwater ；Taronga 2014 回顧：一滴血在 1 公里外稀釋後無法被偵測 https://cdn.taronga.org.au/sites/default/files/content/pdf/Shark_Attack_Theories_Paper_2014.pdf 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 58,
+      "id": "yellow-croaker",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "大黃魚（Larimichthys crocea）為肉食性魚類，主要攝食蝦類、魚類與浮游動物，不是雜食性。",
+      "current": "雜食性",
+      "proposed": "肉食性",
+      "evidence": "FishBase／文獻：Larimichthys crocea 主要攝食十足類（%IRI 49.14%）、魚類（20.47%）、磷蝦類（18.31%），具肉食性攝食習性；FishBase trophic level 約 3.4。",
+      "confidence": "medium"
+    },
+    {
+      "index": 59,
+      "id": "small-yellow-croaker",
+      "field": "diet",
+      "severity": "medium",
+      "issue": "小黃魚（Larimichthys polyactis）以底棲甲殼類（蝦）、小魚等動物性餌料為主，屬肉食性（低階肉食者），不是雜食性。",
+      "current": "雜食性",
+      "proposed": "肉食性",
+      "evidence": "FishBase food & feeding：主要為 shrimps/prawns、bony fish 等；文獻稱其 trophic level 屬 lower carnivores（第三營養層）。",
+      "confidence": "medium"
+    },
+    {
+      "index": 10,
+      "id": "fin-whale",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2018）為易危 VU，不是瀕危 EN。",
+      "current": "瀕危",
+      "proposed": "易危",
+      "evidence": "IUCN Red List: Balaenoptera physalus VU (2018) https://www.iucnredlist.org/species/2478/50349982 ；Wikipedia Fin whale status=VU。",
+      "confidence": "high"
+    },
+    {
+      "index": 19,
+      "id": "giant-clam",
+      "field": "conservation",
+      "severity": "medium",
+      "issue": "本記錄描述的是巨硨磲蛤 Tridacna gigas（世界最大雙殼貝、1.2m/200kg）；IUCN 2024 已將其評為極危 CR。若維持 Tridacninae 亞科級，請與分類審查一併釐清。",
+      "current": "易危",
+      "proposed": "極危",
+      "evidence": "IUCN Red List: Tridacna gigas CR (2024) https://www.iucnredlist.org/species/22137/119167161 ；Wikipedia Giant clam status=CR (Neo & Li 2024)。",
+      "confidence": "medium"
+    },
+    {
+      "index": 27,
+      "id": "fur-seal",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2015）為易危 VU，不是資料不足 DD。",
+      "current": "資料不足",
+      "proposed": "易危",
+      "evidence": "IUCN Red List: Callorhinus ursinus VU https://www.iucnredlist.org/species/3590/45224953 ；Wikipedia Northern fur seal status=VU。",
+      "confidence": "high"
+    },
+    {
+      "index": 28,
+      "id": "bluefin-tuna",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2021）已下調為無危 LC（族群回升），不是瀕危 EN。",
+      "current": "瀕危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Thunnus thynnus LC (2021) https://www.iucnredlist.org/species/21860/46913402 ；Wikipedia Atlantic bluefin tuna status=LC；iNaturalist 全球 IUCN 亦為 LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 29,
+      "id": "basking-shark",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2019 修訂／2021）為瀕危 EN，不是易危 VU。",
+      "current": "易危",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List: Cetorhinus maximus EN https://www.iucnredlist.org/species/4292/194720078 ；Wikipedia Basking shark status=EN。",
+      "confidence": "high"
+    },
+    {
+      "index": 31,
+      "id": "european-eel",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2020）為極危 CR，不是瀕危 EN。",
+      "current": "瀕危",
+      "proposed": "極危",
+      "evidence": "IUCN Red List: Anguilla anguilla CR (2020) https://www.iucnredlist.org/species/60344/152845178 ；Wikipedia European eel status=CR。",
+      "confidence": "high"
+    },
+    {
+      "index": 33,
+      "id": "pilot-whale",
+      "field": "conservation",
+      "severity": "medium",
+      "issue": "領航鯨屬兩種（長肢領航鯨 G. melas、短肢領航鯨 G. macrorhynchus）的 IUCN 全球評估皆為無危 LC，非資料不足 DD。",
+      "current": "資料不足",
+      "proposed": "無危",
+      "evidence": "Wikipedia Long-finned pilot whale status=LC; Short-finned pilot whale status=LC（IUCN3.1, 2018）；IUCN 評估 G. melas https://www.iucnredlist.org/species/9250/50356171 。",
+      "confidence": "medium"
+    },
+    {
+      "index": 40,
+      "id": "scaly-foot-snail",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2019）為瀕危 EN，不是資料不足 DD。",
+      "current": "資料不足",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List: Chrysomallon squamiferum EN (2019) https://www.iucnredlist.org/species/103636217/103636261 ；Wikipedia Scaly-foot gastropod status=EN。",
+      "confidence": "high"
+    },
+    {
+      "index": 41,
+      "id": "manta-ray",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2020／2022 修訂）為瀕危 EN，不是易危 VU。",
+      "current": "易危",
+      "proposed": "瀕危",
+      "evidence": "IUCN Red List: Mobula birostris EN https://www.iucnredlist.org/species/198921/214397182 ；Wikipedia Giant oceanic manta ray status=EN。",
+      "confidence": "high"
+    },
+    {
+      "index": 42,
+      "id": "tiger-shark",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2019）為近危 NT，不是瀕危 EN。",
+      "current": "瀕危",
+      "proposed": "近危",
+      "evidence": "IUCN Red List: Galeocerdo cuvier NT (2019) https://www.iucnredlist.org/species/39378/2913541 ；Wikipedia Tiger shark status=NT。",
+      "confidence": "high"
+    },
+    {
+      "index": 45,
+      "id": "beluga-whale",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2017）為無危 LC，不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Delphinapterus leucas LC (2017) https://www.iucnredlist.org/species/6335/50352346 ；Wikipedia Beluga whale status=LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 46,
+      "id": "narwhal",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2017）為無危 LC，不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Monodon monoceros LC (2017) https://www.iucnredlist.org/species/13704/50367651 ；Wikipedia Narwhal status=LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 47,
+      "id": "bowhead-whale",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2018）為無危 LC（同資料 #91「北極露脊鯨」同為 Balaena mysticetus 卻標「瀕危」，互相矛盾），不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Balaena mysticetus LC (2018) https://www.iucnredlist.org/species/2467/50347659 ；Wikipedia Bowhead whale status=LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 53,
+      "id": "swordfish",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2022）為近危 NT，不是易危 VU。",
+      "current": "易危",
+      "proposed": "近危",
+      "evidence": "IUCN Red List: Xiphias gladius NT (2022) https://www.iucnredlist.org/species/23148/46625751 ；Wikipedia Swordfish status=NT。",
+      "confidence": "high"
+    },
+    {
+      "index": 54,
+      "id": "yellowfin-tuna",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2021）為無危 LC，不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Thunnus albacares LC (2021) https://www.iucnredlist.org/species/21857/46624561 ；Wikipedia Yellowfin tuna status=LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 58,
+      "id": "yellow-croaker",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "大黃魚 = Larimichthys crocea，IUCN 全球評估（2020）為極危 CR，不是易危 VU（本記錄學名現為屬級 Larimichthys，見 scientificName finding）。",
+      "current": "易危",
+      "proposed": "極危",
+      "evidence": "IUCN Red List: Larimichthys crocea CR (2020) https://www.iucnredlist.org/species/49182559/49239394 ；Wikipedia Larimichthys crocea status=CR。",
+      "confidence": "high"
+    },
+    {
+      "index": 59,
+      "id": "small-yellow-croaker",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "小黃魚（Larimichthys polyactis）IUCN 全球評估（2016）為無危 LC，不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Larimichthys polyactis LC (2016) https://www.iucnredlist.org/species/49182929/49229050 ；FishBase：LC https://www.fishbase.de/summary/SpeciesSummary.php?ID=416 。",
+      "confidence": "high"
+    },
+    {
+      "index": 67,
+      "id": "european-lobster",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估為無危 LC，不是易危 VU。",
+      "current": "易危",
+      "proposed": "無危",
+      "evidence": "IUCN Red List: Homarus gammarus LC (2011) https://www.iucnredlist.org/species/169955/69905303 ；Wikipedia Homarus gammarus status=LC。",
+      "confidence": "high"
+    },
+    {
+      "index": 70,
+      "id": "north-atlantic-right-whale",
+      "field": "conservation",
+      "severity": "high",
+      "issue": "IUCN 全球評估（2020）為極危 CR，不是瀕危 EN。",
+      "current": "瀕危",
+      "proposed": "極危",
+      "evidence": "IUCN Red List: Eubalaena glacialis CR (2020) https://www.iucnredlist.org/species/41712/178589687 ；Wikipedia North Atlantic right whale status=CR。",
+      "confidence": "high"
+    },
+    {
+      "index": 29,
+      "id": "basking-shark",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "姥鯊是環球分布的溫帶／寒帶鯊魚（大西洋、太平洋、印度洋都有），不是只在大西洋。",
+      "current": "大西洋",
+      "proposed": "全球溫帶與寒帶海洋",
+      "evidence": "Wikipedia Basking shark：cosmopolitan ... found in all the world's temperate oceans; worldwide in boreal to warm-temperate waters https://en.wikipedia.org/wiki/Basking_shark 。",
+      "confidence": "high"
+    },
+    {
+      "index": 39,
+      "id": "cleaner-wrasse",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "裂唇魚（Labroides dimidiatus）分布自東非、紅海至法屬波利尼西亞，屬印度-太平洋，不只印度洋。",
+      "current": "印度洋",
+      "proposed": "印度-太平洋",
+      "evidence": "Wikipedia Bluestreak cleaner wrasse：coral reefs from Eastern Africa and the Red Sea to French Polynesia https://en.wikipedia.org/wiki/Bluestreak_cleaner_wrasse 。",
+      "confidence": "high"
+    },
+    {
+      "index": 41,
+      "id": "manta-ray",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "鬼蝠魟（Mobula birostris）為環球分布，熱帶／亞熱帶三大洋皆有，不是只限印度洋。",
+      "current": "印度洋",
+      "proposed": "全球熱帶與亞熱帶海洋",
+      "evidence": "Wikipedia Giant oceanic manta ray：It is circumglobal and is typically found in tropical and subtropical waters https://en.wikipedia.org/wiki/Giant_oceanic_manta_ray 。",
+      "confidence": "high"
+    },
+    {
+      "index": 42,
+      "id": "tiger-shark",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "虎鯊（Galeocerdo cuvier）環球分布於熱帶與亞熱帶海域，不是只限印度洋。",
+      "current": "印度洋",
+      "proposed": "全球熱帶與亞熱帶海洋",
+      "evidence": "Wikipedia Tiger shark：found ... mainly in tropical and subtropical waters throughout the world https://en.wikipedia.org/wiki/Tiger_shark 。",
+      "confidence": "high"
+    },
+    {
+      "index": 44,
+      "id": "sea-snake",
+      "field": "habitat",
+      "severity": "high",
+      "issue": "海蛇分布熱帶印度洋至太平洋；本記錄自己的 detailedDescription 也寫「熱帶印度洋和太平洋」，與 habitat 欄「熱帶印度洋」矛盾。",
+      "current": "熱帶印度洋",
+      "proposed": "熱帶印度洋和太平洋",
+      "evidence": "Wikipedia Sea snake：found in warm coastal waters from the Indian Ocean to the Pacific；本記錄 detailedDescription「海蛇主要分布在熱帶印度洋和太平洋」 https://en.wikipedia.org/wiki/Sea_snake 。",
+      "confidence": "high"
+    },
+    {
+      "index": 58,
+      "id": "yellow-croaker",
+      "field": "scientificName",
+      "severity": "medium",
+      "issue": "「大黃魚」與描述（可達80公分）對應的是 Larimichthys crocea（Large Yellow Croaker）；同資料 #59 小黃魚另有 L. polyactis。現時學名欄只到屬級 Larimichthys，會把兩種混為一談，建議改為 L. crocea（species）。",
+      "current": "Larimichthys",
+      "proposed": "Larimichthys crocea",
+      "evidence": "Wikipedia Larimichthys crocea（large yellow croaker）https://en.wikipedia.org/wiki/Larimichthys_crocea ；GBIF 接受 L. crocea；IUCN 2020 將其評為 CR。",
+      "confidence": "medium"
+    },
+    {
+      "index": 28,
+      "id": "bluefin-tuna",
+      "field": "description",
+      "severity": "medium",
+      "issue": "大西洋黑鮪 2021 年 IUCN 全球評估已為無危 LC（族群回升）；「瀕臨絕跡」與現況不符。",
+      "current": "但因過度捕撈而瀕臨絕跡",
+      "proposed": "但因過度捕撈而數量大幅下降",
+      "evidence": "IUCN 2021：Thunnus thynnus LC；Wikipedia Atlantic bluefin tuna：population recovered。",
+      "confidence": "medium"
+    },
+    {
+      "index": 28,
+      "id": "bluefin-tuna",
+      "field": "detailedDescription",
+      "severity": "medium",
+      "issue": "同 description：大西洋黑鮪現為 IUCN 無危 LC，「瀕臨絕跡」過時。",
+      "current": "但因過度捕撈而瀕臨絕跡",
+      "proposed": "但因過度捕撈而數量大幅下降",
+      "evidence": "IUCN 2021：Thunnus thynnus LC。",
+      "confidence": "medium"
+    }
+  ],
+  "uncertain": [
+    {
+      "index": 6,
+      "id": "coral",
+      "field": "conservation",
+      "note": "「極度瀕危」是全資料唯一非標準寫法（其他 CR 記錄都用「極危」）；Anthozoa 全綱沒有全球 IUCN 評估，建議改「資料不足」或移除，不宜直接改「極危」。"
+    },
+    {
+      "index": 13,
+      "id": "leatherback-turtle",
+      "field": "detailedDescription",
+      "note": "「重達900公斤」：Wikipedia 目前列 250–700kg，並指著名的 916kg「Harlech turtle」標本重新量測後僅約 1.5m CCL；但 900kg 仍常見於科普來源，故未列為確定修正。"
+    },
+    {
+      "index": 14,
+      "id": "oarfish",
+      "field": "detailedDescription",
+      "note": "「可長達11公尺」：Wikipedia 稱已發表最大 8m，11m 屬未確認報告；未列為確定錯誤。"
+    },
+    {
+      "index": 18,
+      "id": "giant-kelp",
+      "field": "habitat",
+      "note": "「北太平洋」：Macrocystis pyrifera 亦分布南半球（南美、南非、澳紐），棲地不只北太平洋。"
+    },
+    {
+      "index": 20,
+      "id": "nautilus",
+      "field": "detailedDescription",
+      "note": "「調節殼內氣體來控制浮力」：鸚鵡螺主要透過殼室液體的滲透壓調節浮力，氣體並非主動泵入；科普說法常簡化，未列確定。"
+    },
+    {
+      "index": 24,
+      "id": "grouper",
+      "field": "habitat",
+      "note": "「熱帶太平洋」：石斑魚科 Epinephelidae 為全球熱帶／亞熱帶（含大西洋、印度洋），欄位過窄。"
+    },
+    {
+      "index": 25,
+      "id": "seahorse",
+      "field": "description",
+      "note": "「唯一雄性懷孕的動物」：海龍科 pipefish、海龍等亦由雄性孵育；「唯一」不嚴格（common claim）。另 habitat「熱帶太平洋」對 Hippocampus 屬（全球）過窄。"
+    },
+    {
+      "index": 30,
+      "id": "horseshoe-crab",
+      "field": "name",
+      "note": "中文名「美洲鱟」對應 Limulus polyphemus，但學名欄是 Limulidae 科（含亞洲鱟）；分類審查可一併釐清。"
+    },
+    {
+      "index": 36,
+      "id": "sawfish",
+      "field": "conservation",
+      "note": "「瀕危」對 Pristis 屬：多數種 CR（P. pristis 等），亦有 EN；「易危」→「瀕危」未必足夠，但為群組級未改。habitat「大西洋」亦漏印度-太平洋。"
+    },
+    {
+      "index": 38,
+      "id": "coelacanth",
+      "field": "conservation",
+      "note": "「瀕危」對 Latimeria 屬：L. chalumnae CR、L. menadoensis VU；habitat「西印度洋」漏印尼種。"
+    },
+    {
+      "index": 44,
+      "id": "sea-snake",
+      "field": "conservation",
+      "note": "「易危」：Hydrophiini 無全球 IUCN 評估。"
+    },
+    {
+      "index": 49,
+      "id": "ringed-seal",
+      "field": "conservation",
+      "note": "IUCN 最新評估為近危 NT（Wikipedia 引 2026 評估）；「普遍」不符，但「普遍」非正式 IUCN 分級，未列確定。"
+    },
+    {
+      "index": 50,
+      "id": "bearded-seal",
+      "field": "conservation",
+      "note": "IUCN 最新評估（2025）為近危 NT；「普遍」不符。"
+    },
+    {
+      "index": 51,
+      "id": "arctic-cod",
+      "field": "detailedDescription",
+      "note": "「北極熊的重要食物來源」：Wikipedia 的主要捕食者為海豹、鯨魚與海鳥，北極熊僅偶爾吃北極鱈（FAO: sometimes eat arctic cod），「重要」可能過譽。"
+    },
+    {
+      "index": 57,
+      "id": "red-coral",
+      "field": "category",
+      "note": "「珊瑚礁」：Corallium rubrum 是深水八放珊瑚，並非造礁珊瑚；category 是否應改「無脊椎動物」待整體分類口徑決定。"
+    },
+    {
+      "index": 61,
+      "id": "butterflyfish",
+      "field": "habitat",
+      "note": "「熱帶太平洋」：Chaetodontidae 為全球熱帶珊瑚礁（含大西洋、印度洋）；欄位過窄。"
+    },
+    {
+      "index": 62,
+      "id": "damselfish",
+      "field": "habitat",
+      "note": "「熱帶太平洋」：Pomacentridae 為全球熱帶／亞熱帶（含大西洋）；欄位過窄。"
+    },
+    {
+      "index": 63,
+      "id": "sea-cucumber",
+      "field": "conservation",
+      "note": "「易危」：Holothuroidea 全綱無全球 IUCN 評估；同資料 #87 北極海參（同綱）標「普遍」，兩者矛盾。habitat「太平洋」亦漏其他洋。"
+    },
+    {
+      "index": 65,
+      "id": "sturgeon",
+      "field": "habitat",
+      "note": "「大西洋」：鱘科分布北半球（歐洲、亞洲、北美，含太平洋水系）；欄位過窄。"
+    },
+    {
+      "index": 66,
+      "id": "hagfish",
+      "field": "habitat",
+      "note": "「大西洋」：Myxinidae 全球分布；另「沒有眼睛」不精確（有退化眼點）。"
+    },
+    {
+      "index": 68,
+      "id": "spiny-dogfish",
+      "field": "habitat",
+      "note": "「大西洋」：Squalus acanthias 分布全球溫帶海域（北太平洋另列 S. suckleyi）；欄位過窄。"
+    },
+    {
+      "index": 70,
+      "id": "north-atlantic-right-whale",
+      "field": "detailedDescription",
+      "note": "「正確的鯨」是 right whale 的直譯；right 意為「適合捕獵」，可改「最適合捕獵的鯨」（已在 punctuation finding 提出合併修法）。"
+    },
+    {
+      "index": 71,
+      "id": "puffin",
+      "field": "name",
+      "note": "中文維基／常用名為「北極海鸚」（大西洋角嘴海雀）；「海雀」是海雀科 Alcidae 的科名，作種名偏泛。"
+    }
+  ]
+}

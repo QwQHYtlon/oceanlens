@@ -4,10 +4,11 @@
 
 ## 1. 已自動化
 
-### Node 資料與單元測試（`npm test`，92 個）
+### Node 資料與單元測試（`npm test`，95 個）
 - 356 種物種資料結構、導覽、分類與模型資料
 - 收藏／對話本機持久化與合併邏輯
 - 最近瀏覽排序、去重、重新瀏覽置頂與清除
+- 內容品質：356 筆欄位完整性、無簡體混字／已知錯字、學名覆蓋 355/356、species-rank 學名唯一、重複記錄改寫與模型準確度統計
 - Supabase 同步合併與 RLS 相關規則
 - 模型精度分級、真實尺寸解析與對照佈局
 - 首頁行動版海報、圖片大小、字體與 backdrop-filter 預算
@@ -23,7 +24,7 @@
 | --- | --- |
 | 首頁 → 物種搜尋 → 收藏 → 重新整理 → 我的收藏 | 搜尋、收藏持久化、物種卡片 |
 | 物種詳情 | 精度徽章、代表模型說明、真實尺寸對照開關、HUD、珊瑚群落尺度停用 |
-| 3D 模型圖鑑 | 精度篩選：掃描 4／專屬 150／代表 202、卡片數量 |
+| 3D 模型圖鑑 | 精度篩選：掃描 4／專屬 149／代表 203、卡片數量 |
 | 模擬實驗室情境 | 分享 URL 載入、儲存、重新整理保留、滑桿 URL 同步、分享按鈕、重播、JSON 下載與欄位、刪除 |
 | AI 頁（Vite preview 無 Serverless API） | 示範模式、示範回覆、海洋限定拒答、對話持久化 |
 | 手機 viewport（390×844、iPhone UA） | 物種詳情權限閘門、AR Hub 精度顯示、無水平溢出 |
@@ -34,6 +35,7 @@
 | AR Hub 行動版 | 先顯示輕量預覽、按鈕才 lazy load 3D；accuracy 揭露與 AR 啟動仍可用 |
 | Explore 行動版 | 先顯示輕量深度預覽、按鈕才 lazy load OceanScene；深度控制仍可用 |
 | 最近瀏覽與學習進度 | 詳情頁記錄順序、`?recent=1` 篩選與排序、N 種已探索、帳號頁進度條/連結/清除與空狀態 |
+| 內容校對回歸（Node） | 已知錯字／簡體字不再出現、學名格式與重複、2 個改寫物種、3D accuracy 149／203 |
 
 E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測試使用獨立 browser context。CI 失敗時上傳 `playwright-report/` 與 `test-results/`。
 
@@ -54,7 +56,9 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 - AR Hub Lighthouse mobile：Performance 68→73、TBT 5.2→1.58s、bytes 634→299KB、Speed Index 4.0→2.2s；3D 預覽改為按需載入
 - Explore Lighthouse mobile：Performance 67→74、TBT 9.25→1.40s、bytes 442→281KB；3D 場景改為按需載入
 - AI Best Practices：96→100（本機 preview 的 /api/chat demo stub 移除 console 404）
+- 內容校對（2026-12-27）：356 筆逐筆審閱、355/356 學名、124 筆紀錄變更、50 個保育標籤與 13 個學名新增／更新；詳見 `docs/CONTENT_AUDIT.md`。**尚未由具名海洋生物學家複審**
 - 串流中按「停止」的實機行為（以本地 mock SSE 已手動驗證：保留 partial、停止後 1.6 秒無新訊息、Send 恢復；正式部署可再抽測）
+- 內容校對：`ice-algae` 學名、類群層級保育標籤（如 Anthozoa 綱）、`red-coral` 掃描模型與物種不一致、約 96 條不確定項目；需海洋生物學／分類學者與台灣科普編輯簽署
 - 完整鍵盤焦點巡覽、螢幕閱讀器（VoiceOver／TalkBack）、200% 縮放與對比度人工審查
 - Lighthouse 效能／無障礙分數（尚未跑正式 baseline）
 
@@ -86,7 +90,7 @@ E2E 使用 Chromium headless（SwiftShader WebGL）與 Vite preview；每個測�
 ```bash
 npm ci
 npx playwright install chromium
-npm run check        # lint + validate + 92 unit tests + build
+npm run check        # lint + validate + 95 unit tests + build
 npm run test:e2e     # build + 15 Playwright tests（含 axe、效能）
 ```
 
